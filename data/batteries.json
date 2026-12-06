@@ -1,38 +1,69 @@
 [
   {
-    "id": "paakaupungit",
-    "name": "Pääkaupungit",
-    "description": "Tunnista, mitkä vaihtoehdoista ovat maiden pääkaupunkeja.",
+    "id": "patteri-1",
+    "name": "Suomen kaupungit #1",
     "questions": [
       {
-        "prompt": "Mitkä näistä ovat Euroopan maiden pääkaupunkeja?",
+        "prompt": "Mitkä näistä ovat Suomen kaupunkeja?",
         "options": [
           {
-            "text": "Helsinki",
+            "text": "Vaasa",
             "correct": true
           },
           {
-            "text": "Tukholma",
+            "text": "Kuopio",
             "correct": true
           },
           {
-            "text": "Göteborg",
+            "text": "Porvoo",
+            "correct": true
+          },
+          {
+            "text": "Trondheim",
             "correct": false
           },
           {
-            "text": "Oslo",
+            "text": "Rovaniemi",
             "correct": true
           },
           {
-            "text": "Zürich",
+            "text": "Tampere",
+            "correct": true
+          },
+          {
+            "text": "Tallinna",
             "correct": false
           },
           {
-            "text": "Varsova",
+            "text": "Sundsvall",
+            "correct": false
+          },
+          {
+            "text": "Oulu",
             "correct": true
           },
           {
-            "text": "Milano",
+            "text": "Tartto",
+            "correct": false
+          }
+        ],
+        "explanation": "Suomen kaupunkeja ovat esimerkiksi Tampere, Oulu, Kuopio, Jyväskylä, Lahti, Porvoo, Rovaniemi ja Vaasa."
+      }
+    ]
+  },
+  {
+    "id": "patteri-2",
+    "name": "Euroopan pääkaupungit #2",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat Euroopan maiden pääkaupunkien nimiä?",
+        "options": [
+          {
+            "text": "Lissabon",
+            "correct": true
+          },
+          {
+            "text": "Lyon",
             "correct": false
           },
           {
@@ -40,201 +71,103 @@
             "correct": true
           },
           {
-            "text": "Barcelona",
+            "text": "Göteborg",
             "correct": false
+          },
+          {
+            "text": "Porto",
+            "correct": false
+          },
+          {
+            "text": "Zürich",
+            "correct": false
+          },
+          {
+            "text": "Bern",
+            "correct": true
           },
           {
             "text": "Wien",
             "correct": true
-          }
-        ],
-        "explanation": "Euroopan pääkaupunkeja näistä ovat Helsinki, Tukholma, Oslo, Varsova, Praha ja Wien."
-      },
-      {
-        "prompt": "Mitkä näistä ovat Aasian maiden pääkaupunkeja?",
-        "options": [
+          },
           {
-            "text": "Tokio",
+            "text": "Ateena",
             "correct": true
           },
           {
-            "text": "Shanghai",
-            "correct": false
-          },
-          {
-            "text": "Bangkok",
-            "correct": true
-          },
-          {
-            "text": "Istanbul",
-            "correct": false
-          },
-          {
-            "text": "New Delhi",
-            "correct": true
-          },
-          {
-            "text": "Jakarta",
-            "correct": true
-          },
-          {
-            "text": "Dubai",
-            "correct": false
-          },
-          {
-            "text": "Seoul",
-            "correct": true
-          },
-          {
-            "text": "Osaka",
-            "correct": false
-          },
-          {
-            "text": "Hanoi",
+            "text": "Varsova",
             "correct": true
           }
         ],
-        "explanation": "Aasian pääkaupunkeja näistä ovat Tokio, Bangkok, New Delhi, Jakarta, Seoul ja Hanoi."
+        "explanation": "Euroopan pääkaupungeiksi luetaan esimerkiksi Wien, Praha, Lissabon, Varsova, Ateena, Dublin, Bern ja Oslo."
       }
     ]
   },
   {
-    "id": "elaimet",
-    "name": "Eläimet",
-    "description": "Valitse väittämään sopivat eläimet.",
+    "id": "patteri-3",
+    "name": "Alkuaineet #3",
     "questions": [
       {
-        "prompt": "Mitkä näistä eläimistä ovat nisäkkäitä?",
+        "prompt": "Mitkä näistä ovat jaksollisen järjestelmän alkuaineita?",
         "options": [
           {
-            "text": "Delfiini",
+            "text": "Kulta",
             "correct": true
           },
           {
-            "text": "Hauki",
+            "text": "Hopea",
+            "correct": true
+          },
+          {
+            "text": "Suola",
             "correct": false
           },
           {
-            "text": "Lepakko",
+            "text": "Typpi",
             "correct": true
           },
           {
-            "text": "Pingviini",
+            "text": "Pronssi",
             "correct": false
           },
           {
-            "text": "Kenguru",
+            "text": "Kupari",
             "correct": true
           },
           {
-            "text": "Krokotiili",
+            "text": "Ammoniakki",
             "correct": false
           },
           {
-            "text": "Valas",
+            "text": "Helium",
             "correct": true
           },
           {
-            "text": "Sammakko",
+            "text": "Kvartsi",
             "correct": false
           },
           {
-            "text": "Siili",
-            "correct": true
-          },
-          {
-            "text": "Kotka",
+            "text": "Marmori",
             "correct": false
           }
         ],
-        "explanation": "Nisäkkäitä näistä ovat delfiini, lepakko, kenguru, valas ja siili."
-      },
-      {
-        "prompt": "Mitkä näistä eläimistä elävät luonnostaan Suomessa?",
-        "options": [
-          {
-            "text": "Karhu",
-            "correct": true
-          },
-          {
-            "text": "Leijona",
-            "correct": false
-          },
-          {
-            "text": "Orava",
-            "correct": true
-          },
-          {
-            "text": "Kameli",
-            "correct": false
-          },
-          {
-            "text": "Susi",
-            "correct": true
-          },
-          {
-            "text": "Virtahepo",
-            "correct": false
-          },
-          {
-            "text": "Ilves",
-            "correct": true
-          },
-          {
-            "text": "Kirahvi",
-            "correct": false
-          },
-          {
-            "text": "Hirvi",
-            "correct": true
-          },
-          {
-            "text": "Seepra",
-            "correct": false
-          }
-        ],
-        "explanation": "Suomessa luonnostaan eläviä näistä ovat karhu, orava, susi, ilves ja hirvi."
+        "explanation": "Alkuaineet koostuvat vain yhdenlaisista atomeista, toisin kuin seokset (messinki, pronssi, teräs) ja yhdisteet."
       }
     ]
   },
   {
-    "id": "yleistieto",
-    "name": "Yleistieto",
-    "description": "Sekalaisia yleistietokysymyksiä.",
+    "id": "patteri-4",
+    "name": "Planeetat #4",
     "questions": [
       {
-        "prompt": "Mitkä näistä ovat planeettoja aurinkokunnassamme?",
+        "prompt": "Mitkä näistä ovat aurinkokuntamme planeettoja?",
         "options": [
           {
-            "text": "Merkurius",
-            "correct": true
-          },
-          {
-            "text": "Pluto",
+            "text": "Eris",
             "correct": false
           },
           {
-            "text": "Mars",
-            "correct": true
-          },
-          {
-            "text": "Kuu",
-            "correct": false
-          },
-          {
-            "text": "Jupiter",
-            "correct": true
-          },
-          {
-            "text": "Sirius",
-            "correct": false
-          },
-          {
-            "text": "Venus",
-            "correct": true
-          },
-          {
-            "text": "Aurinko",
+            "text": "Io",
             "correct": false
           },
           {
@@ -242,29 +175,211 @@
             "correct": true
           },
           {
-            "text": "Andromeda",
+            "text": "Europa",
+            "correct": false
+          },
+          {
+            "text": "Ceres",
+            "correct": false
+          },
+          {
+            "text": "Ganymedes",
+            "correct": false
+          },
+          {
+            "text": "Makemake",
+            "correct": false
+          },
+          {
+            "text": "Merkurius",
+            "correct": true
+          },
+          {
+            "text": "Phobos",
+            "correct": false
+          },
+          {
+            "text": "Kuu",
             "correct": false
           }
         ],
-        "explanation": "Aurinkokunnan planeettoja näistä ovat Merkurius, Mars, Jupiter, Venus ja Neptunus."
-      },
+        "explanation": "Aurinkokunnassa on kahdeksan planeettaa; Pluto ja Ceres ovat kääpiöplaneettoja ja Europa sekä Titan kuita."
+      }
+    ]
+  },
+  {
+    "id": "patteri-5",
+    "name": "Suomen järvet #5",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat Suomen suurimpia järviä?",
+        "options": [
+          {
+            "text": "Inarijärvi",
+            "correct": true
+          },
+          {
+            "text": "Päijänne",
+            "correct": true
+          },
+          {
+            "text": "Vänern",
+            "correct": false
+          },
+          {
+            "text": "Laatokka",
+            "correct": false
+          },
+          {
+            "text": "Oulujärvi",
+            "correct": true
+          },
+          {
+            "text": "Siljan",
+            "correct": false
+          },
+          {
+            "text": "Balaton",
+            "correct": false
+          },
+          {
+            "text": "Näsijärvi",
+            "correct": true
+          },
+          {
+            "text": "Ääninen",
+            "correct": false
+          },
+          {
+            "text": "Peipsijärvi",
+            "correct": false
+          }
+        ],
+        "explanation": "Saimaa, Päijänne, Inarijärvi, Pielinen, Oulujärvi, Näsijärvi ja Kallavesi sijaitsevat Suomessa."
+      }
+    ]
+  },
+  {
+    "id": "patteri-6",
+    "name": "Nisäkkäät #6",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä eläimistä ovat nisäkkäitä?",
+        "options": [
+          {
+            "text": "Mustekala",
+            "correct": false
+          },
+          {
+            "text": "Lepakko",
+            "correct": true
+          },
+          {
+            "text": "Saukko",
+            "correct": true
+          },
+          {
+            "text": "Siili",
+            "correct": true
+          },
+          {
+            "text": "Krokotiili",
+            "correct": false
+          },
+          {
+            "text": "Kobra",
+            "correct": false
+          },
+          {
+            "text": "Delfiini",
+            "correct": true
+          },
+          {
+            "text": "Sammakko",
+            "correct": false
+          },
+          {
+            "text": "Kilpikonna",
+            "correct": false
+          },
+          {
+            "text": "Lohi",
+            "correct": false
+          }
+        ],
+        "explanation": "Valaat, delfiinit, lepakot ja vesinokkaeläimet ovat nisäkkäitä, vaikka ne lentävät tai elävät vedessä."
+      }
+    ]
+  },
+  {
+    "id": "patteri-7",
+    "name": "Pohjoismaat #7",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä maista kuuluvat Pohjoismaihin?",
+        "options": [
+          {
+            "text": "Latvia",
+            "correct": false
+          },
+          {
+            "text": "Alankomaat",
+            "correct": false
+          },
+          {
+            "text": "Irlanti",
+            "correct": false
+          },
+          {
+            "text": "Puola",
+            "correct": false
+          },
+          {
+            "text": "Skotlanti",
+            "correct": false
+          },
+          {
+            "text": "Saksa",
+            "correct": false
+          },
+          {
+            "text": "Belgia",
+            "correct": false
+          },
+          {
+            "text": "Liettua",
+            "correct": false
+          },
+          {
+            "text": "Ruotsi",
+            "correct": true
+          },
+          {
+            "text": "Sveitsi",
+            "correct": false
+          }
+        ],
+        "explanation": "Pohjoismaihin kuuluvat vain Suomi, Ruotsi, Norja, Tanska ja Islanti."
+      }
+    ]
+  },
+  {
+    "id": "patteri-8",
+    "name": "Ohjelmointikielet #8",
+    "questions": [
       {
         "prompt": "Mitkä näistä ovat ohjelmointikieliä?",
         "options": [
           {
-            "text": "Python",
-            "correct": true
-          },
-          {
-            "text": "HTML",
+            "text": "Nginx",
             "correct": false
           },
           {
-            "text": "Java",
-            "correct": true
+            "text": "JSON",
+            "correct": false
           },
           {
-            "text": "Linux",
+            "text": "CSS",
             "correct": false
           },
           {
@@ -272,38 +387,981 @@
             "correct": true
           },
           {
-            "text": "Photoshop",
+            "text": "YAML",
             "correct": false
           },
           {
-            "text": "Go",
+            "text": "C++",
             "correct": true
           },
           {
-            "text": "Excel",
+            "text": "Git",
             "correct": false
           },
           {
-            "text": "C#",
+            "text": "Python",
             "correct": true
           },
           {
-            "text": "Docker",
+            "text": "Ruby",
+            "correct": true
+          },
+          {
+            "text": "Linux",
             "correct": false
           }
         ],
-        "explanation": "Ohjelmointikieliä näistä ovat Python, Java, Rust, Go ja C#."
+        "explanation": "Python, JavaScript, Rust, C++, Java, Go, Kotlin ja Ruby ovat varsinaisia ohjelmointikieliä."
       }
     ]
   },
   {
-    "id": "maantieto",
-    "name": "Maantieto",
-    "description": "Tunnista maat, meret ja maantieteelliset faktat.",
+    "id": "patteri-9",
+    "name": "Suomalaiset kirjailijat #9",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä henkilöistä ovat tunnettuja suomalaisia kirjailijoita?",
+        "options": [
+          {
+            "text": "Aleksis Kivi",
+            "correct": true
+          },
+          {
+            "text": "Stieg Larsson",
+            "correct": false
+          },
+          {
+            "text": "Selma Lagerlöf",
+            "correct": false
+          },
+          {
+            "text": "Jon Fosse",
+            "correct": false
+          },
+          {
+            "text": "Minna Canth",
+            "correct": true
+          },
+          {
+            "text": "Astrid Lindgren",
+            "correct": false
+          },
+          {
+            "text": "August Strindberg",
+            "correct": false
+          },
+          {
+            "text": "Tove Jansson",
+            "correct": true
+          },
+          {
+            "text": "Eino Leino",
+            "correct": true
+          },
+          {
+            "text": "Knut Hamsun",
+            "correct": false
+          }
+        ],
+        "explanation": "Aleksis Kivi, Väinö Linna, Tove Jansson, Mika Waltari, Minna Canth, Sofi Oksanen ja Eino Leino ovat suomalaisia kirjailijoita."
+      }
+    ]
+  },
+  {
+    "id": "patteri-10",
+    "name": "Välimeren maat #10",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä maista rajoittuvat Välimereen?",
+        "options": [
+          {
+            "text": "Serbia",
+            "correct": false
+          },
+          {
+            "text": "Slovakia",
+            "correct": false
+          },
+          {
+            "text": "Bulgaria",
+            "correct": false
+          },
+          {
+            "text": "Portugali",
+            "correct": false
+          },
+          {
+            "text": "Tšekki",
+            "correct": false
+          },
+          {
+            "text": "Romania",
+            "correct": false
+          },
+          {
+            "text": "Ranska",
+            "correct": true
+          },
+          {
+            "text": "Unkari",
+            "correct": false
+          },
+          {
+            "text": "Turkki",
+            "correct": true
+          },
+          {
+            "text": "Jordania",
+            "correct": false
+          }
+        ],
+        "explanation": "Espanja, Italia, Kreikka, Ranska, Kroatia, Turkki, Egypti ja Marokko sijaitsevat Välimeren rannalla."
+      }
+    ]
+  },
+  {
+    "id": "patteri-11",
+    "name": "Jousisoittimet #11",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat jousisoittimia?",
+        "options": [
+          {
+            "text": "Mandoliini",
+            "correct": false
+          },
+          {
+            "text": "Kitara",
+            "correct": false
+          },
+          {
+            "text": "Viulu",
+            "correct": true
+          },
+          {
+            "text": "Klarinetti",
+            "correct": false
+          },
+          {
+            "text": "Ukulele",
+            "correct": false
+          },
+          {
+            "text": "Oboe",
+            "correct": false
+          },
+          {
+            "text": "Piano",
+            "correct": false
+          },
+          {
+            "text": "Huilu",
+            "correct": false
+          },
+          {
+            "text": "Banjo",
+            "correct": false
+          },
+          {
+            "text": "Harppu",
+            "correct": false
+          }
+        ],
+        "explanation": "Viulu, alttoviulu, sello, kontrabasso ja perinteinen jouhikko ovat jousisoittimia."
+      }
+    ]
+  },
+  {
+    "id": "patteri-12",
+    "name": "Talviolympialajit #12",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä lajeista kuuluvat talviolympialaisten ohjelmaan?",
+        "options": [
+          {
+            "text": "Pikaluistelu",
+            "correct": true
+          },
+          {
+            "text": "Potkukelkkailu",
+            "correct": false
+          },
+          {
+            "text": "Sulkapallo",
+            "correct": false
+          },
+          {
+            "text": "Jääpallo",
+            "correct": false
+          },
+          {
+            "text": "Frisbeegolf",
+            "correct": false
+          },
+          {
+            "text": "Alppihiihto",
+            "correct": true
+          },
+          {
+            "text": "Soutu",
+            "correct": false
+          },
+          {
+            "text": "Pesäpallo",
+            "correct": false
+          },
+          {
+            "text": "Curling",
+            "correct": true
+          },
+          {
+            "text": "Ampumahiihto",
+            "correct": true
+          }
+        ],
+        "explanation": "Ampumahiihto, curling, mäkihyppy, pikaluistelu, lumilautailu, alppihiihto ja jääkiekko ovat talviolympialajeja."
+      }
+    ]
+  },
+  {
+    "id": "patteri-13",
+    "name": "Suomen kansallispuistot #13",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat Suomen kansallispuistoja?",
+        "options": [
+          {
+            "text": "Lahemaa",
+            "correct": false
+          },
+          {
+            "text": "Seitseminen",
+            "correct": true
+          },
+          {
+            "text": "Repovesi",
+            "correct": true
+          },
+          {
+            "text": "Oulanka",
+            "correct": true
+          },
+          {
+            "text": "Plitvice",
+            "correct": false
+          },
+          {
+            "text": "Hardangervidda",
+            "correct": false
+          },
+          {
+            "text": "Abisko",
+            "correct": false
+          },
+          {
+            "text": "Triglav",
+            "correct": false
+          },
+          {
+            "text": "Pallas-Yllästunturi",
+            "correct": true
+          },
+          {
+            "text": "Koli",
+            "correct": true
+          }
+        ],
+        "explanation": "Nuuksio, Koli, Urho Kekkosen kansallispuisto, Pallas-Yllästunturi, Repovesi, Oulanka ja Seitseminen sijaitsevat Suomessa."
+      }
+    ]
+  },
+  {
+    "id": "patteri-14",
+    "name": "Kemialliset jalokaasut #14",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä alkuaineista ovat jalokaasuja?",
+        "options": [
+          {
+            "text": "Vety",
+            "correct": false
+          },
+          {
+            "text": "Rikki",
+            "correct": false
+          },
+          {
+            "text": "Kloori",
+            "correct": false
+          },
+          {
+            "text": "Krypton",
+            "correct": true
+          },
+          {
+            "text": "Jodi",
+            "correct": false
+          },
+          {
+            "text": "Typpi",
+            "correct": false
+          },
+          {
+            "text": "Helium",
+            "correct": true
+          },
+          {
+            "text": "Happi",
+            "correct": false
+          },
+          {
+            "text": "Bromi",
+            "correct": false
+          },
+          {
+            "text": "Hiili",
+            "correct": false
+          }
+        ],
+        "explanation": "Jalokaasuja ovat helium, neon, argon, krypton, ksenon ja radon."
+      }
+    ]
+  },
+  {
+    "id": "patteri-15",
+    "name": "Etelä-Amerikan maat #15",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä maista sijaitsevat Etelä-Amerikassa?",
+        "options": [
+          {
+            "text": "Meksiko",
+            "correct": false
+          },
+          {
+            "text": "Ecuador",
+            "correct": true
+          },
+          {
+            "text": "Angola",
+            "correct": false
+          },
+          {
+            "text": "Chile",
+            "correct": true
+          },
+          {
+            "text": "Peru",
+            "correct": true
+          },
+          {
+            "text": "Honduras",
+            "correct": false
+          },
+          {
+            "text": "Kolumbia",
+            "correct": true
+          },
+          {
+            "text": "Kuuba",
+            "correct": false
+          },
+          {
+            "text": "Brasilia",
+            "correct": true
+          },
+          {
+            "text": "Uruguay",
+            "correct": true
+          }
+        ],
+        "explanation": "Brasilia, Argentiina, Chile, Peru, Kolumbia, Uruguay ja Ecuador ovat Etelä-Amerikan valtioita."
+      }
+    ]
+  },
+  {
+    "id": "patteri-16",
+    "name": "Suomalaiset säveltäjät #16",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat suomalaisia säveltäjiä?",
+        "options": [
+          {
+            "text": "Antonín Dvořák",
+            "correct": false
+          },
+          {
+            "text": "Johann Sebastian Bach",
+            "correct": false
+          },
+          {
+            "text": "Jean Sibelius",
+            "correct": true
+          },
+          {
+            "text": "Béla Bartók",
+            "correct": false
+          },
+          {
+            "text": "Oskar Merikanto",
+            "correct": true
+          },
+          {
+            "text": "Carl Nielsen",
+            "correct": false
+          },
+          {
+            "text": "Kaija Saariaho",
+            "correct": true
+          },
+          {
+            "text": "Einojuhani Rautavaara",
+            "correct": true
+          },
+          {
+            "text": "Toivo Kuula",
+            "correct": true
+          },
+          {
+            "text": "Wolfgang Amadeus Mozart",
+            "correct": false
+          }
+        ],
+        "explanation": "Jean Sibelius, Kaija Saariaho, Einojuhani Rautavaara, Aulis Sallinen, Oskar Merikanto ja Toivo Kuula ovat suomalaisia säveltäjiä."
+      }
+    ]
+  },
+  {
+    "id": "patteri-17",
+    "name": "Aasian valtiot #17",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä valtioista sijaitsevat Aasiassa?",
+        "options": [
+          {
+            "text": "Australia",
+            "correct": false
+          },
+          {
+            "text": "Algeria",
+            "correct": false
+          },
+          {
+            "text": "Fidži",
+            "correct": false
+          },
+          {
+            "text": "Vietnam",
+            "correct": true
+          },
+          {
+            "text": "Marokko",
+            "correct": false
+          },
+          {
+            "text": "Egypti",
+            "correct": false
+          },
+          {
+            "text": "Kenia",
+            "correct": false
+          },
+          {
+            "text": "Ukraina",
+            "correct": false
+          },
+          {
+            "text": "Tunisia",
+            "correct": false
+          },
+          {
+            "text": "Brasilia",
+            "correct": false
+          }
+        ],
+        "explanation": "Japani, Etelä-Korea, Thaimaa, Vietnam, Intia, Indonesia, Malesia ja Mongolia sijaitsevat Aasiassa."
+      }
+    ]
+  },
+  {
+    "id": "patteri-18",
+    "name": "Hedelmät ja marjat (ruusukasvit) #18",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä kuuluvat ruusukasvien heimoon?",
+        "options": [
+          {
+            "text": "Ananas",
+            "correct": false
+          },
+          {
+            "text": "Päärynä",
+            "correct": true
+          },
+          {
+            "text": "Kiivi",
+            "correct": false
+          },
+          {
+            "text": "Omena",
+            "correct": true
+          },
+          {
+            "text": "Mansikka",
+            "correct": true
+          },
+          {
+            "text": "Viinirypäle",
+            "correct": false
+          },
+          {
+            "text": "Papaija",
+            "correct": false
+          },
+          {
+            "text": "Vadelma",
+            "correct": true
+          },
+          {
+            "text": "Persikka",
+            "correct": true
+          },
+          {
+            "text": "Kirsikka",
+            "correct": true
+          }
+        ],
+        "explanation": "Omena, päärynä, mansikka, vadelma, kirsikka, luumu ja persikka kuuluvat kaikki ruusukasvien heimoon."
+      }
+    ]
+  },
+  {
+    "id": "patteri-19",
+    "name": "Maailman pisimmät joet #19",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä joista ovat yli 4 000 kilometriä pitkiä?",
+        "options": [
+          {
+            "text": "Jangtse",
+            "correct": true
+          },
+          {
+            "text": "Kemijoki",
+            "correct": false
+          },
+          {
+            "text": "Thames",
+            "correct": false
+          },
+          {
+            "text": "Seine",
+            "correct": false
+          },
+          {
+            "text": "Tornionjoki",
+            "correct": false
+          },
+          {
+            "text": "Oder",
+            "correct": false
+          },
+          {
+            "text": "Volga",
+            "correct": false
+          },
+          {
+            "text": "Kongo",
+            "correct": true
+          },
+          {
+            "text": "Niili",
+            "correct": true
+          },
+          {
+            "text": "Elbe",
+            "correct": false
+          }
+        ],
+        "explanation": "Niili, Amazon, Jangtse, Mississippi-Missouri, Jenisei, Keltainenjoki ja Kongo ylittävät 4 000 kilometrin pituuden."
+      }
+    ]
+  },
+  {
+    "id": "patteri-20",
+    "name": "Suomen saaret #20",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä saarista kuuluvat Suomelle?",
+        "options": [
+          {
+            "text": "Lauttasaari",
+            "correct": true
+          },
+          {
+            "text": "Hailuoto",
+            "correct": true
+          },
+          {
+            "text": "Kemiönsaari",
+            "correct": true
+          },
+          {
+            "text": "Fyn",
+            "correct": false
+          },
+          {
+            "text": "Ahvenanmanner",
+            "correct": true
+          },
+          {
+            "text": "Falster",
+            "correct": false
+          },
+          {
+            "text": "Gotlanti",
+            "correct": false
+          },
+          {
+            "text": "Hiidenmaa",
+            "correct": false
+          },
+          {
+            "text": "Öölanti",
+            "correct": false
+          },
+          {
+            "text": "Lofootit",
+            "correct": false
+          }
+        ],
+        "explanation": "Ahvenanmanner, Kemiönsaari, Hailuoto, Suomenlinna, Lauttasaari, Ruissalo ja Soisalo sijaitsevat Suomessa."
+      }
+    ]
+  },
+  {
+    "id": "patteri-21",
+    "name": "Suomen kaupungit #21",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat Suomen kaupunkeja?",
+        "options": [
+          {
+            "text": "Narva",
+            "correct": false
+          },
+          {
+            "text": "Uppsala",
+            "correct": false
+          },
+          {
+            "text": "Luulaja",
+            "correct": false
+          },
+          {
+            "text": "Porvoo",
+            "correct": true
+          },
+          {
+            "text": "Kuopio",
+            "correct": true
+          },
+          {
+            "text": "Uumaja",
+            "correct": false
+          },
+          {
+            "text": "Oulu",
+            "correct": true
+          },
+          {
+            "text": "Tallinna",
+            "correct": false
+          },
+          {
+            "text": "Tampere",
+            "correct": true
+          },
+          {
+            "text": "Trondheim",
+            "correct": false
+          }
+        ],
+        "explanation": "Suomen kaupunkeja ovat esimerkiksi Tampere, Oulu, Kuopio, Jyväskylä, Lahti, Porvoo, Rovaniemi ja Vaasa."
+      }
+    ]
+  },
+  {
+    "id": "patteri-22",
+    "name": "Euroopan pääkaupungit #22",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat Euroopan maiden pääkaupunkien nimiä?",
+        "options": [
+          {
+            "text": "Antwerpen",
+            "correct": false
+          },
+          {
+            "text": "Göteborg",
+            "correct": false
+          },
+          {
+            "text": "Porto",
+            "correct": false
+          },
+          {
+            "text": "Dublin",
+            "correct": true
+          },
+          {
+            "text": "München",
+            "correct": false
+          },
+          {
+            "text": "Lyon",
+            "correct": false
+          },
+          {
+            "text": "Wien",
+            "correct": true
+          },
+          {
+            "text": "Zürich",
+            "correct": false
+          },
+          {
+            "text": "Barcelona",
+            "correct": false
+          },
+          {
+            "text": "Krakova",
+            "correct": false
+          }
+        ],
+        "explanation": "Euroopan pääkaupungeiksi luetaan esimerkiksi Wien, Praha, Lissabon, Varsova, Ateena, Dublin, Bern ja Oslo."
+      }
+    ]
+  },
+  {
+    "id": "patteri-23",
+    "name": "Alkuaineet #23",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat jaksollisen järjestelmän alkuaineita?",
+        "options": [
+          {
+            "text": "Messinki",
+            "correct": false
+          },
+          {
+            "text": "Kvartsi",
+            "correct": false
+          },
+          {
+            "text": "Marmori",
+            "correct": false
+          },
+          {
+            "text": "Ammoniakki",
+            "correct": false
+          },
+          {
+            "text": "Teräs",
+            "correct": false
+          },
+          {
+            "text": "Suola",
+            "correct": false
+          },
+          {
+            "text": "Pronssi",
+            "correct": false
+          },
+          {
+            "text": "Vesi",
+            "correct": false
+          },
+          {
+            "text": "Rauta",
+            "correct": true
+          },
+          {
+            "text": "Graniitti",
+            "correct": false
+          }
+        ],
+        "explanation": "Alkuaineet koostuvat vain yhdenlaisista atomeista, toisin kuin seokset (messinki, pronssi, teräs) ja yhdisteet."
+      }
+    ]
+  },
+  {
+    "id": "patteri-24",
+    "name": "Planeetat #24",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat aurinkokuntamme planeettoja?",
+        "options": [
+          {
+            "text": "Uranus",
+            "correct": true
+          },
+          {
+            "text": "Titan",
+            "correct": false
+          },
+          {
+            "text": "Makemake",
+            "correct": false
+          },
+          {
+            "text": "Ceres",
+            "correct": false
+          },
+          {
+            "text": "Phobos",
+            "correct": false
+          },
+          {
+            "text": "Ganymedes",
+            "correct": false
+          },
+          {
+            "text": "Eris",
+            "correct": false
+          },
+          {
+            "text": "Io",
+            "correct": false
+          },
+          {
+            "text": "Kuu",
+            "correct": false
+          },
+          {
+            "text": "Europa",
+            "correct": false
+          }
+        ],
+        "explanation": "Aurinkokunnassa on kahdeksan planeettaa; Pluto ja Ceres ovat kääpiöplaneettoja ja Europa sekä Titan kuita."
+      }
+    ]
+  },
+  {
+    "id": "patteri-25",
+    "name": "Suomen järvet #25",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat Suomen suurimpia järviä?",
+        "options": [
+          {
+            "text": "Kallavesi",
+            "correct": true
+          },
+          {
+            "text": "Näsijärvi",
+            "correct": true
+          },
+          {
+            "text": "Oulujärvi",
+            "correct": true
+          },
+          {
+            "text": "Peipsijärvi",
+            "correct": false
+          },
+          {
+            "text": "Päijänne",
+            "correct": true
+          },
+          {
+            "text": "Mälaren",
+            "correct": false
+          },
+          {
+            "text": "Inarijärvi",
+            "correct": true
+          },
+          {
+            "text": "Hjälmaren",
+            "correct": false
+          },
+          {
+            "text": "Saimaa",
+            "correct": true
+          },
+          {
+            "text": "Genevenjärvi",
+            "correct": false
+          }
+        ],
+        "explanation": "Saimaa, Päijänne, Inarijärvi, Pielinen, Oulujärvi, Näsijärvi ja Kallavesi sijaitsevat Suomessa."
+      }
+    ]
+  },
+  {
+    "id": "patteri-26",
+    "name": "Nisäkkäät #26",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä eläimistä ovat nisäkkäitä?",
+        "options": [
+          {
+            "text": "Orava",
+            "correct": true
+          },
+          {
+            "text": "Delfiini",
+            "correct": true
+          },
+          {
+            "text": "Siili",
+            "correct": true
+          },
+          {
+            "text": "Kilpikonna",
+            "correct": false
+          },
+          {
+            "text": "Lohi",
+            "correct": false
+          },
+          {
+            "text": "Vesinokkaeläin",
+            "correct": true
+          },
+          {
+            "text": "Sammakko",
+            "correct": false
+          },
+          {
+            "text": "Saukko",
+            "correct": true
+          },
+          {
+            "text": "Hai",
+            "correct": false
+          },
+          {
+            "text": "Sinivalas",
+            "correct": true
+          }
+        ],
+        "explanation": "Valaat, delfiinit, lepakot ja vesinokkaeläimet ovat nisäkkäitä, vaikka ne lentävät tai elävät vedessä."
+      }
+    ]
+  },
+  {
+    "id": "patteri-27",
+    "name": "Pohjoismaat #27",
     "questions": [
       {
         "prompt": "Mitkä näistä maista kuuluvat Pohjoismaihin?",
         "options": [
+          {
+            "text": "Latvia",
+            "correct": false
+          },
           {
             "text": "Suomi",
             "correct": true
@@ -313,11 +1371,19 @@
             "correct": false
           },
           {
-            "text": "Ruotsi",
+            "text": "Islanti",
             "correct": true
           },
           {
-            "text": "Latvia",
+            "text": "Puola",
+            "correct": false
+          },
+          {
+            "text": "Irlanti",
+            "correct": false
+          },
+          {
+            "text": "Skotlanti",
             "correct": false
           },
           {
@@ -325,37 +1391,603 @@
             "correct": true
           },
           {
-            "text": "Saksa",
-            "correct": false
-          },
-          {
             "text": "Tanska",
             "correct": true
           },
           {
-            "text": "Alankomaat",
-            "correct": false
-          },
-          {
-            "text": "Islanti",
-            "correct": true
-          },
-          {
-            "text": "Irlanti",
+            "text": "Belgia",
             "correct": false
           }
         ],
-        "explanation": "Pohjoismaita ovat Suomi, Ruotsi, Norja, Tanska ja Islanti."
-      },
+        "explanation": "Pohjoismaihin kuuluvat vain Suomi, Ruotsi, Norja, Tanska ja Islanti."
+      }
+    ]
+  },
+  {
+    "id": "patteri-28",
+    "name": "Ohjelmointikielet #28",
+    "questions": [
       {
-        "prompt": "Mitkä näistä ovat jokia?",
+        "prompt": "Mitkä näistä ovat ohjelmointikieliä?",
         "options": [
           {
-            "text": "Tonava",
+            "text": "Ubuntu",
+            "correct": false
+          },
+          {
+            "text": "Ruby",
             "correct": true
           },
           {
-            "text": "Sahara",
+            "text": "JSON",
+            "correct": false
+          },
+          {
+            "text": "YAML",
+            "correct": false
+          },
+          {
+            "text": "Kotlin",
+            "correct": true
+          },
+          {
+            "text": "Git",
+            "correct": false
+          },
+          {
+            "text": "Java",
+            "correct": true
+          },
+          {
+            "text": "C++",
+            "correct": true
+          },
+          {
+            "text": "Nginx",
+            "correct": false
+          },
+          {
+            "text": "CSS",
+            "correct": false
+          }
+        ],
+        "explanation": "Python, JavaScript, Rust, C++, Java, Go, Kotlin ja Ruby ovat varsinaisia ohjelmointikieliä."
+      }
+    ]
+  },
+  {
+    "id": "patteri-29",
+    "name": "Suomalaiset kirjailijat #29",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä henkilöistä ovat tunnettuja suomalaisia kirjailijoita?",
+        "options": [
+          {
+            "text": "Knut Hamsun",
+            "correct": false
+          },
+          {
+            "text": "Stieg Larsson",
+            "correct": false
+          },
+          {
+            "text": "Tove Jansson",
+            "correct": true
+          },
+          {
+            "text": "Selma Lagerlöf",
+            "correct": false
+          },
+          {
+            "text": "H.C. Andersen",
+            "correct": false
+          },
+          {
+            "text": "Jon Fosse",
+            "correct": false
+          },
+          {
+            "text": "Aleksis Kivi",
+            "correct": true
+          },
+          {
+            "text": "Henrik Ibsen",
+            "correct": false
+          },
+          {
+            "text": "Leo Tolstoi",
+            "correct": false
+          },
+          {
+            "text": "Minna Canth",
+            "correct": true
+          }
+        ],
+        "explanation": "Aleksis Kivi, Väinö Linna, Tove Jansson, Mika Waltari, Minna Canth, Sofi Oksanen ja Eino Leino ovat suomalaisia kirjailijoita."
+      }
+    ]
+  },
+  {
+    "id": "patteri-30",
+    "name": "Välimeren maat #30",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä maista rajoittuvat Välimereen?",
+        "options": [
+          {
+            "text": "Slovakia",
+            "correct": false
+          },
+          {
+            "text": "Egypti",
+            "correct": true
+          },
+          {
+            "text": "Jordania",
+            "correct": false
+          },
+          {
+            "text": "Itävalta",
+            "correct": false
+          },
+          {
+            "text": "Kroatia",
+            "correct": true
+          },
+          {
+            "text": "Marokko",
+            "correct": true
+          },
+          {
+            "text": "Portugali",
+            "correct": false
+          },
+          {
+            "text": "Espanja",
+            "correct": true
+          },
+          {
+            "text": "Romania",
+            "correct": false
+          },
+          {
+            "text": "Serbia",
+            "correct": false
+          }
+        ],
+        "explanation": "Espanja, Italia, Kreikka, Ranska, Kroatia, Turkki, Egypti ja Marokko sijaitsevat Välimeren rannalla."
+      }
+    ]
+  },
+  {
+    "id": "patteri-31",
+    "name": "Jousisoittimet #31",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat jousisoittimia?",
+        "options": [
+          {
+            "text": "Piano",
+            "correct": false
+          },
+          {
+            "text": "Jouhikko",
+            "correct": true
+          },
+          {
+            "text": "Mandoliini",
+            "correct": false
+          },
+          {
+            "text": "Klarinetti",
+            "correct": false
+          },
+          {
+            "text": "Huilu",
+            "correct": false
+          },
+          {
+            "text": "Viulu",
+            "correct": true
+          },
+          {
+            "text": "Trumpetti",
+            "correct": false
+          },
+          {
+            "text": "Kitara",
+            "correct": false
+          },
+          {
+            "text": "Kontrabasso",
+            "correct": true
+          },
+          {
+            "text": "Sello",
+            "correct": true
+          }
+        ],
+        "explanation": "Viulu, alttoviulu, sello, kontrabasso ja perinteinen jouhikko ovat jousisoittimia."
+      }
+    ]
+  },
+  {
+    "id": "patteri-32",
+    "name": "Talviolympialajit #32",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä lajeista kuuluvat talviolympialaisten ohjelmaan?",
+        "options": [
+          {
+            "text": "Käsipallo",
+            "correct": false
+          },
+          {
+            "text": "Pesäpallo",
+            "correct": false
+          },
+          {
+            "text": "Sulkapallo",
+            "correct": false
+          },
+          {
+            "text": "Soutu",
+            "correct": false
+          },
+          {
+            "text": "Jääpallo",
+            "correct": false
+          },
+          {
+            "text": "Pikaluistelu",
+            "correct": true
+          },
+          {
+            "text": "Mäkihyppy",
+            "correct": true
+          },
+          {
+            "text": "Salibandy",
+            "correct": false
+          },
+          {
+            "text": "Curling",
+            "correct": true
+          },
+          {
+            "text": "Potkukelkkailu",
+            "correct": false
+          }
+        ],
+        "explanation": "Ampumahiihto, curling, mäkihyppy, pikaluistelu, lumilautailu, alppihiihto ja jääkiekko ovat talviolympialajeja."
+      }
+    ]
+  },
+  {
+    "id": "patteri-33",
+    "name": "Suomen kansallispuistot #33",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat Suomen kansallispuistoja?",
+        "options": [
+          {
+            "text": "Sarek",
+            "correct": false
+          },
+          {
+            "text": "Białowieża",
+            "correct": false
+          },
+          {
+            "text": "Jotunheimen",
+            "correct": false
+          },
+          {
+            "text": "Nuuksio",
+            "correct": true
+          },
+          {
+            "text": "Seitseminen",
+            "correct": true
+          },
+          {
+            "text": "Plitvice",
+            "correct": false
+          },
+          {
+            "text": "Dovrefjell",
+            "correct": false
+          },
+          {
+            "text": "Rondane",
+            "correct": false
+          },
+          {
+            "text": "Abisko",
+            "correct": false
+          },
+          {
+            "text": "Lahemaa",
+            "correct": false
+          }
+        ],
+        "explanation": "Nuuksio, Koli, Urho Kekkosen kansallispuisto, Pallas-Yllästunturi, Repovesi, Oulanka ja Seitseminen sijaitsevat Suomessa."
+      }
+    ]
+  },
+  {
+    "id": "patteri-34",
+    "name": "Kemialliset jalokaasut #34",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä alkuaineista ovat jalokaasuja?",
+        "options": [
+          {
+            "text": "Typpi",
+            "correct": false
+          },
+          {
+            "text": "Hiili",
+            "correct": false
+          },
+          {
+            "text": "Jodi",
+            "correct": false
+          },
+          {
+            "text": "Kloori",
+            "correct": false
+          },
+          {
+            "text": "Neon",
+            "correct": true
+          },
+          {
+            "text": "Radon",
+            "correct": true
+          },
+          {
+            "text": "Krypton",
+            "correct": true
+          },
+          {
+            "text": "Helium",
+            "correct": true
+          },
+          {
+            "text": "Argon",
+            "correct": true
+          },
+          {
+            "text": "Happi",
+            "correct": false
+          }
+        ],
+        "explanation": "Jalokaasuja ovat helium, neon, argon, krypton, ksenon ja radon."
+      }
+    ]
+  },
+  {
+    "id": "patteri-35",
+    "name": "Etelä-Amerikan maat #35",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä maista sijaitsevat Etelä-Amerikassa?",
+        "options": [
+          {
+            "text": "Costa Rica",
+            "correct": false
+          },
+          {
+            "text": "Ecuador",
+            "correct": true
+          },
+          {
+            "text": "Angola",
+            "correct": false
+          },
+          {
+            "text": "Mosambik",
+            "correct": false
+          },
+          {
+            "text": "Meksiko",
+            "correct": false
+          },
+          {
+            "text": "Nicaragua",
+            "correct": false
+          },
+          {
+            "text": "Kuuba",
+            "correct": false
+          },
+          {
+            "text": "Honduras",
+            "correct": false
+          },
+          {
+            "text": "Panama",
+            "correct": false
+          },
+          {
+            "text": "Guatemala",
+            "correct": false
+          }
+        ],
+        "explanation": "Brasilia, Argentiina, Chile, Peru, Kolumbia, Uruguay ja Ecuador ovat Etelä-Amerikan valtioita."
+      }
+    ]
+  },
+  {
+    "id": "patteri-36",
+    "name": "Suomalaiset säveltäjät #36",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat suomalaisia säveltäjiä?",
+        "options": [
+          {
+            "text": "Einojuhani Rautavaara",
+            "correct": true
+          },
+          {
+            "text": "Maurice Ravel",
+            "correct": false
+          },
+          {
+            "text": "Bedřich Smetana",
+            "correct": false
+          },
+          {
+            "text": "Antonín Dvořák",
+            "correct": false
+          },
+          {
+            "text": "Carl Nielsen",
+            "correct": false
+          },
+          {
+            "text": "Edvard Grieg",
+            "correct": false
+          },
+          {
+            "text": "Arvo Pärt",
+            "correct": false
+          },
+          {
+            "text": "Johann Sebastian Bach",
+            "correct": false
+          },
+          {
+            "text": "Wolfgang Amadeus Mozart",
+            "correct": false
+          },
+          {
+            "text": "Igor Stravinsky",
+            "correct": false
+          }
+        ],
+        "explanation": "Jean Sibelius, Kaija Saariaho, Einojuhani Rautavaara, Aulis Sallinen, Oskar Merikanto ja Toivo Kuula ovat suomalaisia säveltäjiä."
+      }
+    ]
+  },
+  {
+    "id": "patteri-37",
+    "name": "Aasian valtiot #37",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä valtioista sijaitsevat Aasiassa?",
+        "options": [
+          {
+            "text": "Indonesia",
+            "correct": true
+          },
+          {
+            "text": "Ukraina",
+            "correct": false
+          },
+          {
+            "text": "Brasilia",
+            "correct": false
+          },
+          {
+            "text": "Mongolia",
+            "correct": true
+          },
+          {
+            "text": "Intia",
+            "correct": true
+          },
+          {
+            "text": "Etelä-Korea",
+            "correct": true
+          },
+          {
+            "text": "Kenia",
+            "correct": false
+          },
+          {
+            "text": "Japani",
+            "correct": true
+          },
+          {
+            "text": "Algeria",
+            "correct": false
+          },
+          {
+            "text": "Uusi-Seelanti",
+            "correct": false
+          }
+        ],
+        "explanation": "Japani, Etelä-Korea, Thaimaa, Vietnam, Intia, Indonesia, Malesia ja Mongolia sijaitsevat Aasiassa."
+      }
+    ]
+  },
+  {
+    "id": "patteri-38",
+    "name": "Hedelmät ja marjat (ruusukasvit) #38",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä kuuluvat ruusukasvien heimoon?",
+        "options": [
+          {
+            "text": "Ananas",
+            "correct": false
+          },
+          {
+            "text": "Avokado",
+            "correct": false
+          },
+          {
+            "text": "Mustikka",
+            "correct": false
+          },
+          {
+            "text": "Luumu",
+            "correct": true
+          },
+          {
+            "text": "Kirsikka",
+            "correct": true
+          },
+          {
+            "text": "Viinirypäle",
+            "correct": false
+          },
+          {
+            "text": "Mansikka",
+            "correct": true
+          },
+          {
+            "text": "Mango",
+            "correct": false
+          },
+          {
+            "text": "Papaija",
+            "correct": false
+          },
+          {
+            "text": "Kiivi",
+            "correct": false
+          }
+        ],
+        "explanation": "Omena, päärynä, mansikka, vadelma, kirsikka, luumu ja persikka kuuluvat kaikki ruusukasvien heimoon."
+      }
+    ]
+  },
+  {
+    "id": "patteri-39",
+    "name": "Maailman pisimmät joet #39",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä joista ovat yli 4 000 kilometriä pitkiä?",
+        "options": [
+          {
+            "text": "Loire",
+            "correct": false
+          },
+          {
+            "text": "Oder",
             "correct": false
           },
           {
@@ -363,233 +1995,1127 @@
             "correct": true
           },
           {
-            "text": "Alpit",
+            "text": "Elbe",
             "correct": false
           },
           {
-            "text": "Amazon",
+            "text": "Seine",
+            "correct": false
+          },
+          {
+            "text": "Jenisei",
             "correct": true
           },
           {
-            "text": "Välimeri",
+            "text": "Thames",
             "correct": false
           },
           {
-            "text": "Rein",
+            "text": "Tornionjoki",
+            "correct": false
+          },
+          {
+            "text": "Kemijoki",
+            "correct": false
+          },
+          {
+            "text": "Keltainenjoki",
             "correct": true
-          },
-          {
-            "text": "Andit",
-            "correct": false
-          },
-          {
-            "text": "Mississippi",
-            "correct": true
-          },
-          {
-            "text": "Grönlanti",
-            "correct": false
           }
         ],
-        "explanation": "Jokia näistä ovat Tonava, Niili, Amazon, Rein ja Mississippi."
+        "explanation": "Niili, Amazon, Jangtse, Mississippi-Missouri, Jenisei, Keltainenjoki ja Kongo ylittävät 4 000 kilometrin pituuden."
       }
     ]
   },
   {
-    "id": "historia",
-    "name": "Historia",
-    "description": "Poimi oikeat historialliset väittämät ja henkilöt.",
+    "id": "patteri-40",
+    "name": "Suomen saaret #40",
     "questions": [
       {
-        "prompt": "Ketkä näistä olivat Rooman valtakunnan keisareita?",
+        "prompt": "Mitkä näistä saarista kuuluvat Suomelle?",
         "options": [
           {
-            "text": "Julius Caesar",
+            "text": "Bornholm",
             "correct": false
           },
           {
-            "text": "Aleksanteri Suuri",
+            "text": "Saarenmaa",
             "correct": false
           },
           {
-            "text": "Augustus",
+            "text": "Rügen",
+            "correct": false
+          },
+          {
+            "text": "Gotlanti",
+            "correct": false
+          },
+          {
+            "text": "Ahvenanmanner",
             "correct": true
           },
           {
-            "text": "Napoleon Bonaparte",
-            "correct": false
-          },
-          {
-            "text": "Nero",
+            "text": "Soisalo",
             "correct": true
           },
           {
-            "text": "Kleopatra",
-            "correct": false
-          },
-          {
-            "text": "Trajanus",
+            "text": "Lauttasaari",
             "correct": true
           },
           {
-            "text": "Tutankhamon",
+            "text": "Falster",
             "correct": false
           },
           {
-            "text": "Marcus Aurelius",
-            "correct": true
+            "text": "Fyn",
+            "correct": false
           },
           {
-            "text": "Jeanne d'Arc",
+            "text": "Sjælland",
             "correct": false
           }
         ],
-        "explanation": "Rooman keisareita näistä olivat Augustus, Nero, Trajanus ja Marcus Aurelius. (Julius Caesar ei ollut keisari.)"
-      },
-      {
-        "prompt": "Mitkä näistä tapahtumista sijoittuvat 1900-luvulle?",
-        "options": [
-          {
-            "text": "Ensimmäinen maailmansota",
-            "correct": true
-          },
-          {
-            "text": "Ranskan suuri vallankumous",
-            "correct": false
-          },
-          {
-            "text": "Kuulento",
-            "correct": true
-          },
-          {
-            "text": "Kolumbuksen matka Amerikkaan",
-            "correct": false
-          },
-          {
-            "text": "Suomen itsenäistyminen",
-            "correct": true
-          },
-          {
-            "text": "Viikingtien retket",
-            "correct": false
-          },
-          {
-            "text": "Berliinin muurin murtuminen",
-            "correct": true
-          },
-          {
-            "text": "Musta surma Euroopassa",
-            "correct": false
-          },
-          {
-            "text": "Toinen maailmansota",
-            "correct": true
-          },
-          {
-            "text": "Pyramideiden rakentaminen",
-            "correct": false
-          }
-        ],
-        "explanation": "1900-luvulle sijoittuvat ensimmäinen maailmansota, kuulento (1969), Suomen itsenäistyminen (1917), Berliinin muurin murtuminen (1989) ja toinen maailmansota."
+        "explanation": "Ahvenanmanner, Kemiönsaari, Hailuoto, Suomenlinna, Lauttasaari, Ruissalo ja Soisalo sijaitsevat Suomessa."
       }
     ]
   },
   {
-    "id": "kieli-ja-kulttuuri",
-    "name": "Kieli ja kulttuuri",
-    "description": "Kirjallisuutta, musiikkia ja kieltä.",
+    "id": "patteri-41",
+    "name": "Suomen kaupungit #41",
     "questions": [
       {
-        "prompt": "Mitkä näistä ovat soittimia?",
+        "prompt": "Mitkä näistä ovat Suomen kaupunkeja?",
         "options": [
+          {
+            "text": "Rovaniemi",
+            "correct": true
+          },
+          {
+            "text": "Uumaja",
+            "correct": false
+          },
+          {
+            "text": "Tallinna",
+            "correct": false
+          },
+          {
+            "text": "Luulaja",
+            "correct": false
+          },
+          {
+            "text": "Narva",
+            "correct": false
+          },
+          {
+            "text": "Tartto",
+            "correct": false
+          },
+          {
+            "text": "Sundsvall",
+            "correct": false
+          },
+          {
+            "text": "Trondheim",
+            "correct": false
+          },
+          {
+            "text": "Pärnu",
+            "correct": false
+          },
+          {
+            "text": "Bergen",
+            "correct": false
+          }
+        ],
+        "explanation": "Suomen kaupunkeja ovat esimerkiksi Tampere, Oulu, Kuopio, Jyväskylä, Lahti, Porvoo, Rovaniemi ja Vaasa."
+      }
+    ]
+  },
+  {
+    "id": "patteri-42",
+    "name": "Euroopan pääkaupungit #42",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat Euroopan maiden pääkaupunkien nimiä?",
+        "options": [
+          {
+            "text": "Barcelona",
+            "correct": false
+          },
+          {
+            "text": "Göteborg",
+            "correct": false
+          },
+          {
+            "text": "Varsova",
+            "correct": true
+          },
+          {
+            "text": "Oslo",
+            "correct": true
+          },
+          {
+            "text": "Porto",
+            "correct": false
+          },
+          {
+            "text": "Milano",
+            "correct": false
+          },
+          {
+            "text": "Hampuri",
+            "correct": false
+          },
+          {
+            "text": "Ateena",
+            "correct": true
+          },
+          {
+            "text": "Lissabon",
+            "correct": true
+          },
+          {
+            "text": "Krakova",
+            "correct": false
+          }
+        ],
+        "explanation": "Euroopan pääkaupungeiksi luetaan esimerkiksi Wien, Praha, Lissabon, Varsova, Ateena, Dublin, Bern ja Oslo."
+      }
+    ]
+  },
+  {
+    "id": "patteri-43",
+    "name": "Alkuaineet #43",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat jaksollisen järjestelmän alkuaineita?",
+        "options": [
+          {
+            "text": "Vesi",
+            "correct": false
+          },
+          {
+            "text": "Sinkki",
+            "correct": true
+          },
+          {
+            "text": "Kvartsi",
+            "correct": false
+          },
+          {
+            "text": "Marmori",
+            "correct": false
+          },
+          {
+            "text": "Suola",
+            "correct": false
+          },
+          {
+            "text": "Messinki",
+            "correct": false
+          },
+          {
+            "text": "Kupari",
+            "correct": true
+          },
+          {
+            "text": "Helium",
+            "correct": true
+          },
+          {
+            "text": "Hopea",
+            "correct": true
+          },
+          {
+            "text": "Teräs",
+            "correct": false
+          }
+        ],
+        "explanation": "Alkuaineet koostuvat vain yhdenlaisista atomeista, toisin kuin seokset (messinki, pronssi, teräs) ja yhdisteet."
+      }
+    ]
+  },
+  {
+    "id": "patteri-44",
+    "name": "Planeetat #44",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat aurinkokuntamme planeettoja?",
+        "options": [
+          {
+            "text": "Pluto",
+            "correct": false
+          },
+          {
+            "text": "Eris",
+            "correct": false
+          },
+          {
+            "text": "Uranus",
+            "correct": true
+          },
+          {
+            "text": "Ceres",
+            "correct": false
+          },
+          {
+            "text": "Neptunus",
+            "correct": true
+          },
+          {
+            "text": "Mars",
+            "correct": true
+          },
+          {
+            "text": "Venus",
+            "correct": true
+          },
+          {
+            "text": "Europa",
+            "correct": false
+          },
+          {
+            "text": "Merkurius",
+            "correct": true
+          },
+          {
+            "text": "Phobos",
+            "correct": false
+          }
+        ],
+        "explanation": "Aurinkokunnassa on kahdeksan planeettaa; Pluto ja Ceres ovat kääpiöplaneettoja ja Europa sekä Titan kuita."
+      }
+    ]
+  },
+  {
+    "id": "patteri-45",
+    "name": "Suomen järvet #45",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat Suomen suurimpia järviä?",
+        "options": [
+          {
+            "text": "Mälaren",
+            "correct": false
+          },
+          {
+            "text": "Vänern",
+            "correct": false
+          },
+          {
+            "text": "Kallavesi",
+            "correct": true
+          },
+          {
+            "text": "Pielinen",
+            "correct": true
+          },
+          {
+            "text": "Oulujärvi",
+            "correct": true
+          },
+          {
+            "text": "Vättern",
+            "correct": false
+          },
+          {
+            "text": "Genevenjärvi",
+            "correct": false
+          },
+          {
+            "text": "Ääninen",
+            "correct": false
+          },
+          {
+            "text": "Saimaa",
+            "correct": true
+          },
+          {
+            "text": "Siljan",
+            "correct": false
+          }
+        ],
+        "explanation": "Saimaa, Päijänne, Inarijärvi, Pielinen, Oulujärvi, Näsijärvi ja Kallavesi sijaitsevat Suomessa."
+      }
+    ]
+  },
+  {
+    "id": "patteri-46",
+    "name": "Nisäkkäät #46",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä eläimistä ovat nisäkkäitä?",
+        "options": [
+          {
+            "text": "Lepakko",
+            "correct": true
+          },
+          {
+            "text": "Kilpikonna",
+            "correct": false
+          },
+          {
+            "text": "Hai",
+            "correct": false
+          },
+          {
+            "text": "Strutsi",
+            "correct": false
+          },
+          {
+            "text": "Krokotiili",
+            "correct": false
+          },
+          {
+            "text": "Sammakko",
+            "correct": false
+          },
+          {
+            "text": "Kobra",
+            "correct": false
+          },
+          {
+            "text": "Kameleontti",
+            "correct": false
+          },
+          {
+            "text": "Delfiini",
+            "correct": true
+          },
+          {
+            "text": "Orava",
+            "correct": true
+          }
+        ],
+        "explanation": "Valaat, delfiinit, lepakot ja vesinokkaeläimet ovat nisäkkäitä, vaikka ne lentävät tai elävät vedessä."
+      }
+    ]
+  },
+  {
+    "id": "patteri-47",
+    "name": "Pohjoismaat #47",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä maista kuuluvat Pohjoismaihin?",
+        "options": [
+          {
+            "text": "Alankomaat",
+            "correct": false
+          },
+          {
+            "text": "Norja",
+            "correct": true
+          },
+          {
+            "text": "Latvia",
+            "correct": false
+          },
+          {
+            "text": "Islanti",
+            "correct": true
+          },
+          {
+            "text": "Tanska",
+            "correct": true
+          },
+          {
+            "text": "Puola",
+            "correct": false
+          },
+          {
+            "text": "Ruotsi",
+            "correct": true
+          },
+          {
+            "text": "Skotlanti",
+            "correct": false
+          },
+          {
+            "text": "Irlanti",
+            "correct": false
+          },
+          {
+            "text": "Suomi",
+            "correct": true
+          }
+        ],
+        "explanation": "Pohjoismaihin kuuluvat vain Suomi, Ruotsi, Norja, Tanska ja Islanti."
+      }
+    ]
+  },
+  {
+    "id": "patteri-48",
+    "name": "Ohjelmointikielet #48",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat ohjelmointikieliä?",
+        "options": [
+          {
+            "text": "Python",
+            "correct": true
+          },
+          {
+            "text": "Linux",
+            "correct": false
+          },
+          {
+            "text": "JavaScript",
+            "correct": true
+          },
+          {
+            "text": "JSON",
+            "correct": false
+          },
+          {
+            "text": "Ubuntu",
+            "correct": false
+          },
+          {
+            "text": "Rust",
+            "correct": true
+          },
+          {
+            "text": "C++",
+            "correct": true
+          },
+          {
+            "text": "Ruby",
+            "correct": true
+          },
+          {
+            "text": "Kotlin",
+            "correct": true
+          },
+          {
+            "text": "Docker",
+            "correct": false
+          }
+        ],
+        "explanation": "Python, JavaScript, Rust, C++, Java, Go, Kotlin ja Ruby ovat varsinaisia ohjelmointikieliä."
+      }
+    ]
+  },
+  {
+    "id": "patteri-49",
+    "name": "Suomalaiset kirjailijat #49",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä henkilöistä ovat tunnettuja suomalaisia kirjailijoita?",
+        "options": [
+          {
+            "text": "Väinö Linna",
+            "correct": true
+          },
+          {
+            "text": "Mika Waltari",
+            "correct": true
+          },
+          {
+            "text": "August Strindberg",
+            "correct": false
+          },
+          {
+            "text": "Aleksis Kivi",
+            "correct": true
+          },
+          {
+            "text": "Henrik Ibsen",
+            "correct": false
+          },
+          {
+            "text": "Sofi Oksanen",
+            "correct": true
+          },
+          {
+            "text": "Leo Tolstoi",
+            "correct": false
+          },
+          {
+            "text": "H.C. Andersen",
+            "correct": false
+          },
+          {
+            "text": "Minna Canth",
+            "correct": true
+          },
+          {
+            "text": "Stieg Larsson",
+            "correct": false
+          }
+        ],
+        "explanation": "Aleksis Kivi, Väinö Linna, Tove Jansson, Mika Waltari, Minna Canth, Sofi Oksanen ja Eino Leino ovat suomalaisia kirjailijoita."
+      }
+    ]
+  },
+  {
+    "id": "patteri-50",
+    "name": "Välimeren maat #50",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä maista rajoittuvat Välimereen?",
+        "options": [
+          {
+            "text": "Egypti",
+            "correct": true
+          },
+          {
+            "text": "Kroatia",
+            "correct": true
+          },
+          {
+            "text": "Serbia",
+            "correct": false
+          },
+          {
+            "text": "Italia",
+            "correct": true
+          },
+          {
+            "text": "Bulgaria",
+            "correct": false
+          },
+          {
+            "text": "Itävalta",
+            "correct": false
+          },
+          {
+            "text": "Jordania",
+            "correct": false
+          },
+          {
+            "text": "Tšekki",
+            "correct": false
+          },
+          {
+            "text": "Sveitsi",
+            "correct": false
+          },
+          {
+            "text": "Ranska",
+            "correct": true
+          }
+        ],
+        "explanation": "Espanja, Italia, Kreikka, Ranska, Kroatia, Turkki, Egypti ja Marokko sijaitsevat Välimeren rannalla."
+      }
+    ]
+  },
+  {
+    "id": "patteri-51",
+    "name": "Jousisoittimet #51",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat jousisoittimia?",
+        "options": [
+          {
+            "text": "Trumpetti",
+            "correct": false
+          },
+          {
+            "text": "Banjo",
+            "correct": false
+          },
+          {
+            "text": "Sello",
+            "correct": true
+          },
           {
             "text": "Viulu",
             "correct": true
           },
           {
-            "text": "Sivellin",
+            "text": "Mandoliini",
             "correct": false
           },
           {
-            "text": "Piano",
+            "text": "Klarinetti",
+            "correct": false
+          },
+          {
+            "text": "Alttoviulu",
             "correct": true
           },
           {
-            "text": "Paletti",
-            "correct": false
+            "text": "Kontrabasso",
+            "correct": true
           },
           {
             "text": "Huilu",
-            "correct": true
-          },
-          {
-            "text": "Teline",
             "correct": false
           },
           {
-            "text": "Rummut",
+            "text": "Jouhikko",
             "correct": true
-          },
-          {
-            "text": "Vernissa",
-            "correct": false
-          },
-          {
-            "text": "Kitara",
-            "correct": true
-          },
-          {
-            "text": "Kangas",
-            "correct": false
           }
         ],
-        "explanation": "Soittimia näistä ovat viulu, piano, huilu, rummut ja kitara."
-      },
+        "explanation": "Viulu, alttoviulu, sello, kontrabasso ja perinteinen jouhikko ovat jousisoittimia."
+      }
+    ]
+  },
+  {
+    "id": "patteri-52",
+    "name": "Talviolympialajit #52",
+    "questions": [
       {
-        "prompt": "Mitkä näistä teoksista ovat suomalaisia?",
+        "prompt": "Mitkä näistä lajeista kuuluvat talviolympialaisten ohjelmaan?",
         "options": [
           {
-            "text": "Tuntematon sotilas",
-            "correct": true
-          },
-          {
-            "text": "Sinuhe egyptiläinen",
-            "correct": true
-          },
-          {
-            "text": "Harry Potter ja viisasten kivi",
+            "text": "Potkukelkkailu",
             "correct": false
           },
           {
-            "text": "Seitsemän veljestä",
+            "text": "Curling",
             "correct": true
           },
           {
-            "text": "Taru sormusten herrasta",
+            "text": "Purjehdus",
             "correct": false
           },
           {
-            "text": "Kalevala",
+            "text": "Ringette",
+            "correct": false
+          },
+          {
+            "text": "Käsipallo",
+            "correct": false
+          },
+          {
+            "text": "Mäkihyppy",
             "correct": true
           },
           {
-            "text": "1984",
-            "correct": false
-          },
-          {
-            "text": "Muumipeikko ja pyrstötähti",
+            "text": "Ampumahiihto",
             "correct": true
           },
           {
-            "text": "Don Quijote",
+            "text": "Jääpallo",
             "correct": false
           },
           {
-            "text": "Ylpeys ja ennakkoluulo",
+            "text": "Frisbeegolf",
+            "correct": false
+          },
+          {
+            "text": "Lumilautailu",
+            "correct": true
+          }
+        ],
+        "explanation": "Ampumahiihto, curling, mäkihyppy, pikaluistelu, lumilautailu, alppihiihto ja jääkiekko ovat talviolympialajeja."
+      }
+    ]
+  },
+  {
+    "id": "patteri-53",
+    "name": "Suomen kansallispuistot #53",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat Suomen kansallispuistoja?",
+        "options": [
+          {
+            "text": "Repovesi",
+            "correct": true
+          },
+          {
+            "text": "Sarek",
+            "correct": false
+          },
+          {
+            "text": "Plitvice",
+            "correct": false
+          },
+          {
+            "text": "Triglav",
+            "correct": false
+          },
+          {
+            "text": "Oulanka",
+            "correct": true
+          },
+          {
+            "text": "Nuuksio",
+            "correct": true
+          },
+          {
+            "text": "Abisko",
+            "correct": false
+          },
+          {
+            "text": "Urho Kekkosen kansallispuisto",
+            "correct": true
+          },
+          {
+            "text": "Pallas-Yllästunturi",
+            "correct": true
+          },
+          {
+            "text": "Koli",
+            "correct": true
+          }
+        ],
+        "explanation": "Nuuksio, Koli, Urho Kekkosen kansallispuisto, Pallas-Yllästunturi, Repovesi, Oulanka ja Seitseminen sijaitsevat Suomessa."
+      }
+    ]
+  },
+  {
+    "id": "patteri-54",
+    "name": "Kemialliset jalokaasut #54",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä alkuaineista ovat jalokaasuja?",
+        "options": [
+          {
+            "text": "Kloori",
+            "correct": false
+          },
+          {
+            "text": "Rikki",
+            "correct": false
+          },
+          {
+            "text": "Typpi",
+            "correct": false
+          },
+          {
+            "text": "Fluori",
+            "correct": false
+          },
+          {
+            "text": "Happi",
+            "correct": false
+          },
+          {
+            "text": "Helium",
+            "correct": true
+          },
+          {
+            "text": "Hiili",
+            "correct": false
+          },
+          {
+            "text": "Bromi",
+            "correct": false
+          },
+          {
+            "text": "Vety",
+            "correct": false
+          },
+          {
+            "text": "Otsoni",
             "correct": false
           }
         ],
-        "explanation": "Suomalaisia teoksia näistä ovat Tuntematon sotilas, Sinuhe egyptiläinen, Seitsemän veljestä, Kalevala ja Muumipeikko ja pyrstötähti."
+        "explanation": "Jalokaasuja ovat helium, neon, argon, krypton, ksenon ja radon."
+      }
+    ]
+  },
+  {
+    "id": "patteri-55",
+    "name": "Etelä-Amerikan maat #55",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä maista sijaitsevat Etelä-Amerikassa?",
+        "options": [
+          {
+            "text": "Nicaragua",
+            "correct": false
+          },
+          {
+            "text": "Argentiina",
+            "correct": true
+          },
+          {
+            "text": "Mosambik",
+            "correct": false
+          },
+          {
+            "text": "Panama",
+            "correct": false
+          },
+          {
+            "text": "Espanja",
+            "correct": false
+          },
+          {
+            "text": "Peru",
+            "correct": true
+          },
+          {
+            "text": "Kolumbia",
+            "correct": true
+          },
+          {
+            "text": "Uruguay",
+            "correct": true
+          },
+          {
+            "text": "Meksiko",
+            "correct": false
+          },
+          {
+            "text": "Guatemala",
+            "correct": false
+          }
+        ],
+        "explanation": "Brasilia, Argentiina, Chile, Peru, Kolumbia, Uruguay ja Ecuador ovat Etelä-Amerikan valtioita."
+      }
+    ]
+  },
+  {
+    "id": "patteri-56",
+    "name": "Suomalaiset säveltäjät #56",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat suomalaisia säveltäjiä?",
+        "options": [
+          {
+            "text": "Aulis Sallinen",
+            "correct": true
+          },
+          {
+            "text": "Wolfgang Amadeus Mozart",
+            "correct": false
+          },
+          {
+            "text": "Carl Nielsen",
+            "correct": false
+          },
+          {
+            "text": "Toivo Kuula",
+            "correct": true
+          },
+          {
+            "text": "Jean Sibelius",
+            "correct": true
+          },
+          {
+            "text": "Antonín Dvořák",
+            "correct": false
+          },
+          {
+            "text": "Einojuhani Rautavaara",
+            "correct": true
+          },
+          {
+            "text": "Igor Stravinsky",
+            "correct": false
+          },
+          {
+            "text": "Kaija Saariaho",
+            "correct": true
+          },
+          {
+            "text": "Oskar Merikanto",
+            "correct": true
+          }
+        ],
+        "explanation": "Jean Sibelius, Kaija Saariaho, Einojuhani Rautavaara, Aulis Sallinen, Oskar Merikanto ja Toivo Kuula ovat suomalaisia säveltäjiä."
+      }
+    ]
+  },
+  {
+    "id": "patteri-57",
+    "name": "Aasian valtiot #57",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä valtioista sijaitsevat Aasiassa?",
+        "options": [
+          {
+            "text": "Kenia",
+            "correct": false
+          },
+          {
+            "text": "Indonesia",
+            "correct": true
+          },
+          {
+            "text": "Uusi-Seelanti",
+            "correct": false
+          },
+          {
+            "text": "Tunisia",
+            "correct": false
+          },
+          {
+            "text": "Fidži",
+            "correct": false
+          },
+          {
+            "text": "Etelä-Korea",
+            "correct": true
+          },
+          {
+            "text": "Brasilia",
+            "correct": false
+          },
+          {
+            "text": "Mongolia",
+            "correct": true
+          },
+          {
+            "text": "Malesia",
+            "correct": true
+          },
+          {
+            "text": "Thaimaa",
+            "correct": true
+          }
+        ],
+        "explanation": "Japani, Etelä-Korea, Thaimaa, Vietnam, Intia, Indonesia, Malesia ja Mongolia sijaitsevat Aasiassa."
+      }
+    ]
+  },
+  {
+    "id": "patteri-58",
+    "name": "Hedelmät ja marjat (ruusukasvit) #58",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä kuuluvat ruusukasvien heimoon?",
+        "options": [
+          {
+            "text": "Viinirypäle",
+            "correct": false
+          },
+          {
+            "text": "Mustikka",
+            "correct": false
+          },
+          {
+            "text": "Kiivi",
+            "correct": false
+          },
+          {
+            "text": "Mansikka",
+            "correct": true
+          },
+          {
+            "text": "Mango",
+            "correct": false
+          },
+          {
+            "text": "Papaija",
+            "correct": false
+          },
+          {
+            "text": "Ananas",
+            "correct": false
+          },
+          {
+            "text": "Avokado",
+            "correct": false
+          },
+          {
+            "text": "Appelsiini",
+            "correct": false
+          },
+          {
+            "text": "Vesimeloni",
+            "correct": false
+          }
+        ],
+        "explanation": "Omena, päärynä, mansikka, vadelma, kirsikka, luumu ja persikka kuuluvat kaikki ruusukasvien heimoon."
+      }
+    ]
+  },
+  {
+    "id": "patteri-59",
+    "name": "Maailman pisimmät joet #59",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä joista ovat yli 4 000 kilometriä pitkiä?",
+        "options": [
+          {
+            "text": "Kongo",
+            "correct": true
+          },
+          {
+            "text": "Loire",
+            "correct": false
+          },
+          {
+            "text": "Seine",
+            "correct": false
+          },
+          {
+            "text": "Elbe",
+            "correct": false
+          },
+          {
+            "text": "Volga",
+            "correct": false
+          },
+          {
+            "text": "Tornionjoki",
+            "correct": false
+          },
+          {
+            "text": "Kemijoki",
+            "correct": false
+          },
+          {
+            "text": "Tonava",
+            "correct": false
+          },
+          {
+            "text": "Oder",
+            "correct": false
+          },
+          {
+            "text": "Amazon",
+            "correct": true
+          }
+        ],
+        "explanation": "Niili, Amazon, Jangtse, Mississippi-Missouri, Jenisei, Keltainenjoki ja Kongo ylittävät 4 000 kilometrin pituuden."
+      }
+    ]
+  },
+  {
+    "id": "patteri-60",
+    "name": "Suomen saaret #60",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä saarista kuuluvat Suomelle?",
+        "options": [
+          {
+            "text": "Gotlanti",
+            "correct": false
+          },
+          {
+            "text": "Rügen",
+            "correct": false
+          },
+          {
+            "text": "Sjælland",
+            "correct": false
+          },
+          {
+            "text": "Lofootit",
+            "correct": false
+          },
+          {
+            "text": "Fyn",
+            "correct": false
+          },
+          {
+            "text": "Hiidenmaa",
+            "correct": false
+          },
+          {
+            "text": "Ruissalo",
+            "correct": true
+          },
+          {
+            "text": "Saarenmaa",
+            "correct": false
+          },
+          {
+            "text": "Bornholm",
+            "correct": false
+          },
+          {
+            "text": "Öölanti",
+            "correct": false
+          }
+        ],
+        "explanation": "Ahvenanmanner, Kemiönsaari, Hailuoto, Suomenlinna, Lauttasaari, Ruissalo ja Soisalo sijaitsevat Suomessa."
       }
     ]
   }
