@@ -503,10 +503,8 @@ def reveal():
     if same_question_remaining:
         question = battery["questions"][order[position]] if position < len(order) else None
         taken = {idx for ans in room.get("question_answers", []) for idx in ans.get("selected", [])}
-        correct_indexes = {i for i, o in enumerate(question["options"]) if o["correct"]} if question else set()
-        all_correct_found = correct_indexes.issubset(taken) if correct_indexes else False
         options_left = question and len(taken) < len(question["options"])
-        if all_correct_found or not options_left:
+        if not options_left:
             same_question_remaining = False
 
     next_position = position if same_question_remaining else position + 1
@@ -559,10 +557,8 @@ def next_question():
         battery = get_battery(room.get("battery_id", ""))
         question = battery["questions"][order[position]] if battery and position < len(order) else None
         taken = {idx for ans in room.get("question_answers", []) for idx in ans.get("selected", [])}
-        correct_indexes = {i for i, o in enumerate(question["options"]) if o["correct"]} if question else set()
-        all_correct_found = correct_indexes.issubset(taken) if correct_indexes else False
         options_left = question and len(taken) < len(question["options"])
-        if (not all_correct_found) and options_left:
+        if options_left:
             room["current_player"] = nxt_same
             save_room(room)
             return redirect(url_for("play"))
