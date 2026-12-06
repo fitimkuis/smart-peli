@@ -104,18 +104,25 @@ def get_player_index(room: dict[str, Any]) -> int | None:
     return value
 
 
-def played_battery_ids() -> list[str]:
-    played = session.get("played_batteries", [])
-    if not isinstance(played, list):
-        return []
-    return [str(item) for item in played]
+def played_battery_ids(room: dict[str, Any] | None = None) -> list[str]:
+    played = set()
+    sess_played = session.get("played_batteries", [])
+    if isinstance(sess_played, list):
+        played.update(str(item) for item in sess_played)
+    if room and isinstance(room.get("played_batteries"), list):
+        played.update(str(item) for item in room["played_batteries"])
+    return list(played)
 
 
-def mark_battery_played(battery_id: str) -> None:
-    played = played_battery_ids()
-    if battery_id and battery_id not in played:
+def mark_battery_played(battery_id: str, room: dict[str, Any] | None = None) -> None:
+    if not battery_id:
+        return
+    played = played_battery_ids(room)
+    if battery_id not in played:
         played.append(battery_id)
-        session["played_batteries"] = played
+    session["played_batteries"] = played
+    if room is not None:
+        room["played_batteries"] = played
 
 
 def question_score(selected: list[int], options: list[dict[str, Any]]) -> dict[str, int | bool]:
@@ -157,72 +164,93 @@ def all_players_joined(room: dict[str, Any]) -> bool:
     return all(p.get("joined") for p in room.get("players", []))
 
 
-def start_next_battery_in_room(room: dict[str, Any]) -> bool:
-    all_batteries = load_batteries()
-    played = set(played_battery_ids())
-    current_id = str(room.get("battery_id", ""))
-    if current_id:
-        played.add(current_id)
-        mark_battery_played(current_id)
+def has_reached_target_score(room: dict[str, Any]) -> bool:
+    target = int(room.get("target_score", 15))
+    if target <= 0:
+        return False
+    return any(int(p.get("score", 0)) >= target for p in room.get("players", []))
 
+
+def advance_to_next_battery(room: dict[str, Any]) -> bool:
+    current_id = str(room.get("battery_id", ""))
+    mark_battery_played(current_id, room)
+
+    all_batteries = load_batteries()
+    played = set(played_battery_ids(room))
     available = [b for b in all_batteries if str(b["id"]) not in played]
+
     if not available:
+        room["finished"] = True
+        save_room(room)
         return False
 
-    battery = random.choice(available)
-    question_order = list(range(len(battery["questions"])))
+    next_battery = random.choice(available)
+    question_order = list(range(len(next_battery["questions"])))
     random.shuffle(question_order)
 
     for p in room.get("players", []):
-        p["score"] = 0
-        p["max_score"] = 0
         p["eliminated_battery"] = False
         p["quit_battery"] = False
+        p["battery_score"] = 0
 
-    room["battery_id"] = battery["id"]
-    room["battery_name"] = battery["name"]
+    room["battery_id"] = next_battery["id"]
+    room["battery_name"] = next_battery["name"]
     room["question_order"] = question_order
     room["position"] = 0
-    room["current_player"] = 0
     room["question_answers"] = []
-    room["history"] = []
     room["last_result"] = None
+    room["current_player"] = 0
+    nxt = next_eligible_player(room, after_index=-1)
+    if nxt is not None:
+        room["current_player"] = nxt
     room["finished"] = False
-    room["started"] = True
+    save_room(room)
     return True
 
 
 @app.after_request
-def ensure_utf8_and_auto_refresh(response):
+def postprocess_response(response):
     content_type = response.headers.get("Content-Type", "")
     if content_type.startswith("text/html"):
         if "charset=" not in content_type.lower():
             response.headers["Content-Type"] = "text/html; charset=utf-8"
-
-        try:
+        if response.status_code == 200:
             html = response.get_data(as_text=True)
-            room = get_room()
-            my_index = get_player_index(room) if room else None
-            should_refresh = False
 
-            if room and my_index is not None:
-                if not room.get("started") and request.path == "/lobby":
-                    should_refresh = True
-                elif room.get("started") and not room.get("finished"):
-                    current_player = int(room.get("current_player", 0))
-                    is_eliminated = room.get("players", [])[my_index].get("eliminated_battery", False)
-                    if request.path in ("/play", "/reveal") and (current_player != my_index or is_eliminated):
-                        should_refresh = True
+            # Lisää pistetavoitteen valinta (15 tai 30 pistettä) aulan luojan lomakkeeseen (index.html)
+            if request.path == "/" and 'name="player_count"' in html and 'name="target_score"' not in html:
+                target_selector = (
+                    '<div style="margin: 14px 0;">'
+                    '<label for="target_score" style="display:block; font-weight:600; margin-bottom:6px;">'
+                    'Pistetavoite (lopettaa koko pelin):</label>'
+                    '<select id="target_score" name="target_score" '
+                    'style="padding:10px 12px; border-radius:10px; border:1px solid #cbd5e1; font-size:1rem; width:100%; max-width:260px;">'
+                    '<option value="15" selected>15 pistettä</option>'
+                    '<option value="30">30 pistettä</option>'
+                    '</select>'
+                    '</div>'
+                )
+                marker = '<button type="submit"'
+                if marker in html:
+                    html = html.replace(marker, target_selector + marker, 1)
+                elif "</form>" in html:
+                    html = html.replace("</form>", target_selector + "</form>", 1)
 
-            if should_refresh and "http-equiv=\"refresh\"" not in html:
-                refresh_tag = '<meta http-equiv="refresh" content="1.5">'
-                if "</head>" in html:
-                    html = html.replace("</head>", f"{refresh_tag}\n</head>", 1)
+            # Automaattinen päivitys odottaville pelaajille (/play ja /reveal)
+            if request.path in ("/play", "/reveal") and (
+                    "Odota vuoroasi" in html or "Odota seuraavaa vuoroa" in html
+            ):
+                refresh_script = (
+                    "<script>"
+                    "setTimeout(function() { window.location.href = '/play'; }, 1500);"
+                    "</script>"
+                )
+                if "</body>" in html:
+                    html = html.replace("</body>", refresh_script + "</body>")
                 else:
-                    html = refresh_tag + html
-                response.set_data(html)
-        except Exception:
-            pass
+                    html += refresh_script
+
+            response.set_data(html)
     return response
 
 
@@ -230,7 +258,7 @@ def ensure_utf8_and_auto_refresh(response):
 def index():
     room = get_room()
     all_batteries = load_batteries()
-    played = set(played_battery_ids())
+    played = set(played_battery_ids(room))
     if room and not room.get("finished"):
         batteries = [b for b in all_batteries if b["id"] == room.get("battery_id")]
     else:
@@ -260,6 +288,13 @@ def create_room():
         player_count = 2
     player_count = max(2, min(8, player_count))
 
+    try:
+        target_score = int(request.form.get("target_score", "15"))
+    except ValueError:
+        target_score = 15
+    if target_score not in (15, 30):
+        target_score = 15
+
     players = []
     for i in range(player_count):
         raw_name = (request.form.get(f"player_name_{i}") or "").strip()
@@ -267,8 +302,10 @@ def create_room():
         players.append({
             "name": name,
             "score": 0,
+            "battery_score": 0,
             "max_score": 0,
             "eliminated_battery": False,
+            "quit_battery": False,
             "joined": False,
         })
 
@@ -279,6 +316,8 @@ def create_room():
         "code": code,
         "battery_id": battery["id"],
         "battery_name": battery["name"],
+        "target_score": target_score,
+        "played_batteries": list(played),
         "question_order": question_order,
         "position": 0,
         "players": players,
@@ -388,52 +427,35 @@ def play():
         return redirect(url_for("index"))
     if not room.get("started"):
         return redirect(url_for("lobby"))
-    if room.get("finished"):
-        return redirect(url_for("result"))
-
-    position = int(room.get("position", 0))
-    order = room.get("question_order", [])
-    if position >= len(order):
-        if start_next_battery_in_room(room):
-            save_room(room)
-            return redirect(url_for("play"))
+    if room.get("finished") or has_reached_target_score(room):
         room["finished"] = True
         save_room(room)
         return redirect(url_for("result"))
 
     players = room.get("players", [])
+    # Jos kaikki ovat pudonneet tästä patterista, siirrytään automaattisesti seuraavaan patteriin
     if players and not any(not p.get("eliminated_battery") for p in players):
-        if start_next_battery_in_room(room):
-            save_room(room)
+        if advance_to_next_battery(room):
             return redirect(url_for("play"))
-        room["finished"] = True
-        save_room(room)
+        return redirect(url_for("result"))
+
+    position = int(room.get("position", 0))
+    order = room.get("question_order", [])
+    if position >= len(order):
+        if advance_to_next_battery(room):
+            return redirect(url_for("play"))
         return redirect(url_for("result"))
 
     question = battery["questions"][order[position]]
-    taken_options = sorted({
-        idx for ans in room.get("question_answers", []) for idx in ans.get("selected", [])
-    })
-    if len(taken_options) >= len(question["options"]):
+    taken = {idx for ans in room.get("question_answers", []) for idx in ans.get("selected", [])}
+    if len(taken) >= len(question["options"]):
+        # Nykyisen kysymyksen kaikki vastaukset on käyty läpi -> seuraava kysymys tai patteri
         room["position"] = position + 1
         room["question_answers"] = []
-        room["last_result"] = None
         if room["position"] >= len(order):
-            if start_next_battery_in_room(room):
-                save_room(room)
+            if advance_to_next_battery(room):
                 return redirect(url_for("play"))
-            room["finished"] = True
-            save_room(room)
             return redirect(url_for("result"))
-        nxt_q_player = next_eligible_player(room, after_index=-1)
-        if nxt_q_player is None:
-            if start_next_battery_in_room(room):
-                save_room(room)
-                return redirect(url_for("play"))
-            room["finished"] = True
-            save_room(room)
-            return redirect(url_for("result"))
-        room["current_player"] = nxt_q_player
         save_room(room)
         return redirect(url_for("play"))
 
@@ -441,17 +463,15 @@ def play():
     if current_player >= len(players) or players[current_player].get("eliminated_battery"):
         nxt = next_eligible_player(room, after_index=current_player)
         if nxt is None:
-            if start_next_battery_in_room(room):
-                save_room(room)
+            if advance_to_next_battery(room):
                 return redirect(url_for("play"))
-            room["finished"] = True
-            save_room(room)
             return redirect(url_for("result"))
         current_player = nxt
         room["current_player"] = current_player
         save_room(room)
 
     total = len(order)
+    taken_options = sorted(taken)
     my_index = get_player_index(room)
     return render_template(
         "play.html",
@@ -483,6 +503,8 @@ def answer():
     position = int(room.get("position", 0))
     order = room.get("question_order", [])
     if position >= len(order):
+        if advance_to_next_battery(room):
+            return redirect(url_for("play"))
         return redirect(url_for("result"))
 
     players = room.get("players", [])
@@ -518,9 +540,14 @@ def answer():
 
     if is_correct:
         players[current_player]["score"] = int(players[current_player].get("score", 0)) + 1
+        players[current_player]["battery_score"] = int(players[current_player].get("battery_score", 0)) + 1
     else:
-        players[current_player]["score"] = 0
+        # Menettää vain tässä patterissa kerätyt pisteet ja putoaa tästä patterista
+        lost = int(players[current_player].get("battery_score", 0))
+        players[current_player]["score"] = max(0, int(players[current_player].get("score", 0)) - lost)
+        players[current_player]["battery_score"] = 0
         players[current_player]["eliminated_battery"] = True
+
     players[current_player]["max_score"] = int(players[current_player].get("max_score", 0)) + 1
 
     result["perfect"] = is_correct
@@ -565,28 +592,36 @@ def answer():
     })
     room["history"] = history
 
-    # Siirretään vuoro heti seuraavalle mukana olevalle pelaajalle (2-8 pelaajaa),
-    # jotta odottavan pelaajan ruutu siirtyy automaattisesti SINUN VUOROSI -näkymään.
-    all_taken = {idx for ans in answers for idx in ans.get("selected", [])}
-    options_left = len(all_taken) < len(question["options"])
+    # Tarkista täyttyikö koko pelin pistetavoite (15 tai 30 pistettä)
+    if has_reached_target_score(room):
+        mark_battery_played(str(room.get("battery_id", "")), room)
+        room["finished"] = True
+        save_room(room)
+        return redirect(url_for("reveal"))
+
+    # Tarkista jäikö tähän patteriin enää ketään tai jäikö tähän kysymykseen vaihtoehtoja
+    taken_after = {idx for ans in answers for idx in ans.get("selected", [])}
+    options_left = len(taken_after) < len(question["options"])
     nxt = next_eligible_player(room, after_index=current_player)
 
     if nxt is None:
-        # Kaikki pelaajat pudonneet tästä patterista -> siirrytään seuraavaan patteriin
-        if not start_next_battery_in_room(room):
-            room["finished"] = True
-    elif options_left:
-        room["current_player"] = nxt
-    else:
-        # Kysymyksen kaikki vaihtoehdot on valittu -> siirrytään seuraavaan kysymykseen
+        # Kaikki pelaajat ovat vastanneet väärin / pudonneet tästä patterista -> siirry seuraavaan patteriin
+        advance_to_next_battery(room)
+        return redirect(url_for("reveal"))
+
+    if not options_left:
+        # Kysymyksen kaikki vaihtoehdot on käyty läpi -> siirry seuraavaan kysymykseen tai patteriin
         room["position"] = position + 1
         room["question_answers"] = []
+        room["current_player"] = nxt
         if room["position"] >= len(order):
-            if not start_next_battery_in_room(room):
-                room["finished"] = True
+            advance_to_next_battery(room)
         else:
-            room["current_player"] = nxt
+            save_room(room)
+        return redirect(url_for("reveal"))
 
+    # Kysymyksessä on vielä vaihtoehtoja ja mukana olevia pelaajia -> vuoro siirtyy automaattisesti seuraavalle
+    room["current_player"] = nxt
     save_room(room)
     return redirect(url_for("reveal"))
 
@@ -598,42 +633,28 @@ def reveal():
     if not room or not battery:
         return redirect(url_for("index"))
 
+    last = room.get("last_result")
+    my_index = get_player_index(room)
+    players = room.get("players", [])
+    current_player = int(room.get("current_player", 0))
+
     if room.get("finished"):
         return redirect(url_for("result"))
 
-    my_index = get_player_index(room)
-    current_player = int(room.get("current_player", 0))
-    players = room.get("players", [])
-
-    # Jos vuoro on palannut takaisin tälle pelaajalle (esim. 2-8 pelaajan kierros palasi
-    # tai toinen pelaaja vastasi väärin ja vuoro siirtyi takaisin), ohjataan suoraan SINUN VUOROSI -ruudulle.
-    if (
-            my_index is not None
-            and my_index == current_player
-            and not players[my_index].get("eliminated_battery")
-    ):
-        return redirect(url_for("play"))
-
-    last = room.get("last_result")
-    if not last:
+    # Jos vuoro on jo siirtynyt takaisin tälle pelaajalle (tai uusi patteri/kysymys alkoi), ohjaa suoraan /play-ruutuun
+    if last is None or (my_index is not None and my_index == current_player and last.get("for_player_index") != my_index):
         return redirect(url_for("play"))
 
     position = int(room.get("position", 0))
     order = room.get("question_order", [])
     total = len(order)
 
-    question = battery["questions"][order[position]] if position < len(order) else None
-    taken = {idx for ans in room.get("question_answers", []) for idx in ans.get("selected", [])}
-    options_left = question is not None and len(taken) < len(question["options"])
     any_eligible_left = any(not p.get("eliminated_battery") for p in players) if players else True
-    same_question_remaining = options_left and any_eligible_left
-
-    next_position = position if same_question_remaining else position + 1
-    has_next_question = next_position < total
-    finished = (not same_question_remaining and not has_next_question) or (not any_eligible_left)
+    same_question_remaining = any_eligible_left and len(room.get("question_answers", [])) > 0
+    finished = bool(room.get("finished"))
 
     can_see_answer = (my_index == last.get("for_player_index"))
-    taken_options = sorted(taken)
+    taken_options = sorted({idx for ans in room.get("question_answers", []) for idx in ans.get("selected", [])})
     return render_template(
         "reveal.html",
         battery=battery,
@@ -657,24 +678,13 @@ def next_question():
     room = get_room()
     if not room:
         return redirect(url_for("index"))
-    if room.get("finished"):
-        return redirect(url_for("result"))
-
-    my_index = get_player_index(room)
-    players = room.get("players", [])
-    current_player = int(room.get("current_player", 0))
-
-    if my_index is not None and my_index == current_player and not players[my_index].get("eliminated_battery"):
-        return redirect(url_for("play"))
-
-    if not any(not p.get("eliminated_battery") for p in players):
-        if start_next_battery_in_room(room):
-            save_room(room)
-            return redirect(url_for("play"))
+    if room.get("finished") or has_reached_target_score(room):
         room["finished"] = True
         save_room(room)
         return redirect(url_for("result"))
 
+    # Koska vuoronvaihto, kysymyksen vaihto ja uuteen patteriin siirtyminen tehdään jo automaattisesti /answer-reitillä,
+    # "Seuraava pelaaja / Seuraava kysymys" -painike vie pelaajan suoraan ajantasaiseen /play-näkymään.
     return redirect(url_for("play"))
 
 
@@ -689,16 +699,18 @@ def quit_battery():
         players[my_index]["eliminated_battery"] = True
         players[my_index]["quit_battery"] = True
 
-    nxt = next_eligible_player(room, after_index=my_index if my_index is not None else -1)
-    if nxt is None:
-        if not start_next_battery_in_room(room):
-            room["finished"] = True
-        save_room(room)
-        if room.get("finished"):
-            return redirect(url_for("result"))
-        return redirect(url_for("play"))
+    # Jos kaikki pelaajat ovat poistuneet tästä patterista, siirrytään automaattisesti seuraavaan patteriin
+    if not any(not p.get("eliminated_battery") for p in players):
+        if advance_to_next_battery(room):
+            return redirect(url_for("play"))
+        return redirect(url_for("result"))
 
-    room["current_player"] = nxt
+    # Muuten siirretään vuoro seuraavalle mukana olevalle pelaajalle
+    current_player = int(room.get("current_player", 0))
+    if my_index == current_player:
+        nxt = next_eligible_player(room, after_index=current_player)
+        if nxt is not None:
+            room["current_player"] = nxt
     save_room(room)
     return redirect(url_for("play"))
 
@@ -709,14 +721,14 @@ def result():
     battery = get_battery(room.get("battery_id", "")) if room else None
     if not room or not battery:
         return redirect(url_for("index"))
-    if not any(not p.get("eliminated_battery") for p in room.get("players", [])):
-        if start_next_battery_in_room(room):
-            save_room(room)
-            return redirect(url_for("play"))
+
+    # Peli päättyy lopullisesti vain jos pistetavoite (15 tai 30) on saavutettu tai patterit loppuivat
+    if has_reached_target_score(room):
         room["finished"] = True
         save_room(room)
+
     if room.get("finished"):
-        mark_battery_played(str(room.get("battery_id", "")))
+        mark_battery_played(str(room.get("battery_id", "")), room)
     return render_template("result.html", battery=battery, room=room, game=room, my_index=get_player_index(room))
 
 
