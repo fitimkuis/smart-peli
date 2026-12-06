@@ -50,6 +50,7 @@ def init_db() -> None:
 
 
 def save_room(room: dict[str, Any]) -> None:
+    room["version"] = int(room.get("version", 0)) + 1
     db = get_db()
     db.execute(
         "INSERT INTO rooms(code, data, updated_at) VALUES(?, ?, CURRENT_TIMESTAMP) "
@@ -104,28 +105,18 @@ def get_player_index(room: dict[str, Any]) -> int | None:
     return value
 
 
-def played_battery_ids(room: dict[str, Any] | None = None) -> list[str]:
+def played_battery_ids() -> list[str]:
     played = session.get("played_batteries", [])
-    res = [str(item) for item in played] if isinstance(played, list) else []
-    if room and isinstance(room.get("played_batteries"), list):
-        for b in room["played_batteries"]:
-            if str(b) not in res:
-                res.append(str(b))
-    return res
+    if not isinstance(played, list):
+        return []
+    return [str(item) for item in played]
 
 
-def mark_battery_played(battery_id: str, room: dict[str, Any] | None = None) -> None:
-    played = played_battery_ids(room)
+def mark_battery_played(battery_id: str) -> None:
+    played = played_battery_ids()
     if battery_id and battery_id not in played:
         played.append(battery_id)
         session["played_batteries"] = played
-    if room is not None:
-        r_played = room.get("played_batteries", [])
-        if not isinstance(r_played, list):
-            r_played = []
-        if battery_id and battery_id not in r_played:
-            r_played.append(battery_id)
-        room["played_batteries"] = r_played
 
 
 def question_score(selected: list[int], options: list[dict[str, Any]]) -> dict[str, int | bool]:
@@ -153,6 +144,7 @@ def next_eligible_player(room: dict[str, Any], after_index: int = -1) -> int | N
     total = len(players)
     if total == 0:
         return None
+
     for offset in range(1, total + 1):
         idx = (after_index + offset) % total
         player = players[idx]
@@ -166,26 +158,30 @@ def all_players_joined(room: dict[str, Any]) -> bool:
     return all(p.get("joined") for p in room.get("players", []))
 
 
-def compute_room_state_token(room: dict[str, Any]) -> str:
-    return (
-        f"{room.get('code')}:{room.get('started')}:{room.get('finished')}:"
-        f"{room.get('battery_id')}:{room.get('position')}:{room.get('current_player')}:"
-        f"{len(room.get('question_answers', []))}:{sum(1 for p in room.get('players', []) if p.get('joined'))}"
-    )
-
-
-def advance_to_next_battery_or_finish(room: dict[str, Any]) -> bool:
-    target = int(room.get("target_score", 15))
-    players = room.get("players", [])
-    if any(int(p.get("score", 0)) >= target for p in players):
-        room["finished"] = True
-        mark_battery_played(str(room.get("battery_id", "")), room)
+def has_remaining_options(room: dict[str, Any], battery: dict[str, Any]) -> bool:
+    position = int(room.get("position", 0))
+    order = room.get("question_order", [])
+    if position >= len(order):
         return False
+    question = battery["questions"][order[position]]
+    taken = {idx for ans in room.get("question_answers", []) for idx in ans.get("selected", [])}
+    return len(taken) < len(question["options"])
 
-    mark_battery_played(str(room.get("battery_id", "")), room)
+
+def check_target_reached(room: dict[str, Any]) -> bool:
+    target = int(room.get("target_score", 15))
+    return any(int(p.get("score", 0)) >= target for p in room.get("players", []))
+
+
+def advance_to_next_battery(room: dict[str, Any]) -> bool:
+    used = set(room.get("used_batteries", []))
+    current_bat = str(room.get("battery_id", ""))
+    if current_bat:
+        used.add(current_bat)
+    room["used_batteries"] = sorted(used)
+
     all_batteries = load_batteries()
-    played = set(played_battery_ids(room))
-    available = [b for b in all_batteries if b["id"] not in played]
+    available = [b for b in all_batteries if b["id"] not in used]
     if not available:
         room["finished"] = True
         return False
@@ -194,7 +190,7 @@ def advance_to_next_battery_or_finish(room: dict[str, Any]) -> bool:
     question_order = list(range(len(battery["questions"])))
     random.shuffle(question_order)
 
-    for p in players:
+    for p in room.get("players", []):
         p["eliminated_battery"] = False
         p["quit_battery"] = False
 
@@ -205,91 +201,147 @@ def advance_to_next_battery_or_finish(room: dict[str, Any]) -> bool:
     room["question_answers"] = []
     room["last_result"] = None
     room["current_player"] = 0
-    room["finished"] = False
+    nxt = next_eligible_player(room, after_index=-1)
+    if nxt is not None:
+        room["current_player"] = nxt
     return True
 
 
-@app.after_request
-def ensure_utf8_charset(response):
-    content_type = response.headers.get("Content-Type", "")
-    if content_type.startswith("text/html") and "charset=" not in content_type.lower():
-        response.headers["Content-Type"] = "text/html; charset=utf-8"
+def advance_game_flow(room: dict[str, Any], battery: dict[str, Any]) -> str:
+    if check_target_reached(room):
+        room["finished"] = True
+        return "result"
 
-    if content_type.startswith("text/html") and response.status_code == 200:
-        try:
-            html = response.get_data(as_text=True)
-            if request.path == "/":
-                target_block = (
-                    '<div style="margin: 14px 0;">'
-                    '<label for="target_score" style="display:block;font-weight:600;margin-bottom:6px;">'
-                    'Pistetavoite (lopettaa koko pelin):</label>'
-                    '<select id="target_score" name="target_score" '
-                    'style="padding:8px 12px;border-radius:8px;border:1px solid #cbd5e1;font-size:1rem;width:100%;max-width:260px;">'
-                    '<option value="15" selected>15 pistettä</option>'
-                    '<option value="30">30 pistettä</option>'
-                    '</select></div>'
-                )
-                if 'action="/create-room"' in html and 'name="target_score"' not in html:
-                    idx = html.find('action="/create-room"')
-                    btn_idx = html.find("<button", idx)
-                    if btn_idx != -1:
-                        html = html[:btn_idx] + target_block + html[btn_idx:]
-                        response.set_data(html)
-            elif request.path in ("/lobby", "/play", "/reveal"):
-                room = get_room()
-                if room and "</body>" in html and "smartpeli-poller" not in html:
-                    initial_state = compute_room_state_token(room)
-                    poll_script = (
-                        f'<script id="smartpeli-poller" data-state="{initial_state}">'
-                        "(function(){"
-                        "var el=document.getElementById('smartpeli-poller');"
-                        "var initialState=el?el.getAttribute('data-state'):'';"
-                        "function checkState(){"
-                        "fetch('/api/state',{cache:'no-store'})"
-                        ".then(function(r){return r.json();})"
-                        ".then(function(d){"
-                        "if(!d||!d.ok)return;"
-                        "if(d.finished&&window.location.pathname!=='/result'){window.location.replace('/result');return;}"
-                        "if(d.started&&window.location.pathname==='/lobby'){window.location.replace('/play');return;}"
-                        "if(d.is_my_turn&&window.location.pathname!=='/play'){window.location.replace('/play');return;}"
-                        "if(d.state!==initialState){window.location.reload();}"
-                        "}).catch(function(){});"
-                        "}"
-                        "setTimeout(checkState,250);"
-                        "setInterval(checkState,800);"
-                        "})();"
-                        "</script>"
-                    )
-                    html = html.replace("</body>", poll_script + "\n</body>")
-                    response.set_data(html)
-        except Exception:
-            pass
-    return response
+    players = room.get("players", [])
+    any_eligible = any(not p.get("eliminated_battery") for p in players)
+
+    if not any_eligible:
+        if advance_to_next_battery(room):
+            return "play"
+        return "result"
+
+    if not has_remaining_options(room, battery):
+        position = int(room.get("position", 0)) + 1
+        room["position"] = position
+        room["question_answers"] = []
+        if position >= len(room.get("question_order", [])):
+            if advance_to_next_battery(room):
+                return "play"
+            return "result"
+
+    current_player = int(room.get("current_player", 0))
+    if current_player >= len(players) or players[current_player].get("eliminated_battery"):
+        nxt = next_eligible_player(room, after_index=current_player)
+        if nxt is None:
+            if advance_to_next_battery(room):
+                return "play"
+            return "result"
+        room["current_player"] = nxt
+
+    return "play"
+
+
+def room_state_token(room: dict[str, Any]) -> str:
+    return (
+        f"{room.get('version', 0)}:"
+        f"{room.get('started')}:"
+        f"{room.get('finished')}:"
+        f"{room.get('battery_id')}:"
+        f"{room.get('position')}:"
+        f"{room.get('current_player')}:"
+        f"{len(room.get('question_answers', []))}"
+    )
 
 
 @app.get("/api/state")
 def api_state():
     room = get_room()
     if not room:
-        return jsonify({"ok": False})
+        return jsonify({"active": False})
     my_index = get_player_index(room)
     current_player = int(room.get("current_player", 0))
     return jsonify({
-        "ok": True,
-        "state": compute_room_state_token(room),
+        "active": True,
+        "state": room_state_token(room),
         "started": bool(room.get("started")),
         "finished": bool(room.get("finished")),
         "current_player": current_player,
         "my_index": my_index,
-        "is_my_turn": (my_index is not None and my_index == current_player and bool(room.get("started")) and not bool(room.get("finished"))),
+        "is_my_turn": (my_index is not None and my_index == current_player),
+        "eliminated": (
+            bool(room["players"][my_index].get("eliminated_battery"))
+            if my_index is not None and 0 <= my_index < len(room.get("players", []))
+            else False
+        ),
     })
+
+
+@app.after_request
+def enhance_html_response(response):
+    content_type = response.headers.get("Content-Type", "")
+    if content_type.startswith("text/html"):
+        if "charset=" not in content_type.lower():
+            response.headers["Content-Type"] = "text/html; charset=utf-8"
+
+        html = response.get_data(as_text=True)
+        path = request.path
+
+        if path == "/" and 'name="target_score"' not in html:
+            target_field = (
+                '<div style="margin: 14px 0;">'
+                '<label for="target_score" style="display:block;font-weight:600;margin-bottom:6px;">'
+                'Pistetavoite (lopettaa koko pelin):</label>'
+                '<select id="target_score" name="target_score" '
+                'style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:16px;">'
+                '<option value="15" selected>15 pistettä</option>'
+                '<option value="30">30 pistettä</option>'
+                '</select></div>'
+            )
+            marker = '<button type="submit"'
+            if marker in html:
+                html = html.replace(marker, target_field + marker, 1)
+
+        room = get_room()
+        if room and path in ("/lobby", "/play", "/reveal", "/result"):
+            initial_state = room_state_token(room)
+            poll_script = (
+                f'<div id="sp-sync" data-state="{initial_state}" data-path="{path}" style="display:none;"></div>'
+                "<script>(function(){"
+                "var el=document.getElementById('sp-sync');"
+                "if(!el)return;"
+                "var initState=el.getAttribute('data-state');"
+                "var curPath=el.getAttribute('data-path');"
+                "function check(){"
+                "fetch('/api/state',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){"
+                "if(!d||!d.active)return;"
+                "if(d.finished && curPath!=='/result'){window.location.href='/result';return;}"
+                "if(d.started && !d.finished && d.is_my_turn && !d.eliminated && curPath!=='/play'){"
+                "window.location.href='/play';return;"
+                "}"
+                "if(d.state!==initState){"
+                "if(curPath==='/lobby' && d.started){window.location.href='/play';return;}"
+                "if(curPath==='/play' || curPath==='/reveal'){window.location.reload();}"
+                "}"
+                "}).catch(function(){});"
+                "}"
+                "setTimeout(check, 250);"
+                "setInterval(check, 900);"
+                "})();</script>"
+            )
+            if "</body>" in html:
+                html = html.replace("</body>", poll_script + "\n</body>")
+            else:
+                html += poll_script
+
+        response.set_data(html)
+    return response
 
 
 @app.get("/")
 def index():
     room = get_room()
     all_batteries = load_batteries()
-    played = set(played_battery_ids(room))
+    played = set(played_battery_ids())
     if room and not room.get("finished"):
         batteries = [b for b in all_batteries if b["id"] == room.get("battery_id")]
     else:
@@ -309,9 +361,6 @@ def create_room():
     all_batteries = load_batteries()
     played = set(played_battery_ids())
     available = [b for b in all_batteries if b["id"] not in played]
-    if not available:
-        session.pop("played_batteries", None)
-        available = all_batteries
     if not available:
         return redirect(url_for("index"))
     battery = random.choice(available)
@@ -348,6 +397,8 @@ def create_room():
         "code": code,
         "battery_id": battery["id"],
         "battery_name": battery["name"],
+        "used_batteries": [battery["id"]],
+        "target_score": target_score,
         "question_order": question_order,
         "position": 0,
         "players": players,
@@ -356,8 +407,7 @@ def create_room():
         "history": [],
         "finished": False,
         "started": False,
-        "target_score": target_score,
-        "played_batteries": [],
+        "version": 1,
     }
 
     session["room_code"] = code
@@ -373,13 +423,10 @@ def join_room(code: str):
     if not room:
         return render_template("join.html", room=None, code=(code or "").upper(), error="Huonetta ei löytynyt."), 404
 
-    # Jos pelaaja on jo samalla selaimella tässä huoneessa, ohjataan suoraan aulaan/peliin
-    current_room_code = (session.get("room_code") or "").upper()
-    existing_idx = get_player_index(room)
-    if current_room_code == room["code"] and existing_idx is not None:
-        if room.get("started"):
-            return redirect(url_for("play"))
-        return redirect(url_for("lobby"))
+    current_room_code = session.get("room_code")
+    my_idx = get_player_index(room)
+    if current_room_code and current_room_code.upper() == room["code"] and my_idx is not None:
+        return redirect(url_for("play") if room.get("started") else url_for("lobby"))
 
     return render_template("join.html", room=room, code=room["code"], error=None)
 
@@ -390,21 +437,18 @@ def join_room_post(code: str):
     if not room:
         return render_template("join.html", room=None, code=(code or "").upper(), error="Huonetta ei löytynyt."), 404
 
-    current_room_code = (session.get("room_code") or "").upper()
     raw_name = (request.form.get("player_name") or "").strip()[:30]
+    current_room_code = session.get("room_code")
+    existing_idx = get_player_index(room)
 
-    # Jos sama selain on jo liittynyt tähän huoneeseen (esim. tuplaklikkaus mobiililla tai huoneen luoja)
-    if current_room_code == room["code"]:
-        existing_idx = get_player_index(room)
-        if existing_idx is not None:
-            if raw_name and existing_idx != 0:
-                room["players"][existing_idx]["name"] = raw_name
-            room["players"][existing_idx]["joined"] = True
-            save_room(room)
-            if room.get("started"):
-                return redirect(url_for("play"))
-            return redirect(url_for("lobby"))
-    elif current_room_code:
+    if current_room_code and current_room_code.upper() == room["code"] and existing_idx is not None:
+        if raw_name and existing_idx != 0:
+            room["players"][existing_idx]["name"] = raw_name
+        room["players"][existing_idx]["joined"] = True
+        save_room(room)
+        return redirect(url_for("play") if room.get("started") else url_for("lobby"))
+
+    if current_room_code and current_room_code.upper() != room["code"]:
         session.pop("room_code", None)
         session.pop("player_index", None)
 
@@ -433,9 +477,7 @@ def join_room_post(code: str):
     session["room_code"] = room["code"]
     session["player_index"] = player_index
     save_room(room)
-    if room.get("started"):
-        return redirect(url_for("play"))
-    return redirect(url_for("lobby"))
+    return redirect(url_for("play") if room.get("started") else url_for("lobby"))
 
 
 @app.get("/lobby")
@@ -485,51 +527,26 @@ def play():
     if room.get("finished"):
         return redirect(url_for("result"))
 
-    target = int(room.get("target_score", 15))
-    players = room.get("players", [])
-    if any(int(p.get("score", 0)) >= target for p in players):
-        room["finished"] = True
-        mark_battery_played(str(room.get("battery_id", "")), room)
+    dest = advance_game_flow(room, battery)
+    if dest == "result":
         save_room(room)
         return redirect(url_for("result"))
+
+    battery = get_battery(room.get("battery_id", ""))
+    if not battery:
+        return redirect(url_for("index"))
 
     position = int(room.get("position", 0))
     order = room.get("question_order", [])
-    if position >= len(order) or not any(not p.get("eliminated_battery") for p in players):
-        if advance_to_next_battery_or_finish(room):
-            save_room(room)
-            return redirect(url_for("play"))
-        save_room(room)
-        return redirect(url_for("result"))
-
+    players = room.get("players", [])
     current_player = int(room.get("current_player", 0))
-    if current_player >= len(players) or players[current_player].get("eliminated_battery"):
-        nxt = next_eligible_player(room, after_index=current_player)
-        if nxt is None:
-            if advance_to_next_battery_or_finish(room):
-                save_room(room)
-                return redirect(url_for("play"))
-            save_room(room)
-            return redirect(url_for("result"))
-        current_player = nxt
-        room["current_player"] = current_player
-        save_room(room)
+    save_room(room)
 
     question = battery["questions"][order[position]]
+    total = len(order)
     taken_options = sorted({
         idx for ans in room.get("question_answers", []) for idx in ans.get("selected", [])
     })
-    if len(taken_options) >= len(question["options"]):
-        room["position"] = position + 1
-        room["question_answers"] = []
-        if int(room.get("position", 0)) >= len(order):
-            advance_to_next_battery_or_finish(room)
-        save_room(room)
-        if room.get("finished"):
-            return redirect(url_for("result"))
-        return redirect(url_for("play"))
-
-    total = len(order)
     my_index = get_player_index(room)
     return render_template(
         "play.html",
@@ -561,10 +578,6 @@ def answer():
     position = int(room.get("position", 0))
     order = room.get("question_order", [])
     if position >= len(order):
-        if advance_to_next_battery_or_finish(room):
-            save_room(room)
-            return redirect(url_for("play"))
-        save_room(room)
         return redirect(url_for("result"))
 
     players = room.get("players", [])
@@ -643,36 +656,33 @@ def answer():
     })
     room["history"] = history
 
-    target = int(room.get("target_score", 15))
-    if any(int(p.get("score", 0)) >= target for p in players):
+    if check_target_reached(room):
         room["finished"] = True
-        mark_battery_played(str(room.get("battery_id", "")), room)
         save_room(room)
         return redirect(url_for("result"))
 
-    all_taken = {idx for ans in room.get("question_answers", []) for idx in ans.get("selected", [])}
-    options_left = len(all_taken) < len(question["options"])
-    nxt = next_eligible_player(room, after_index=current_player)
-
-    if nxt is None:
-        if advance_to_next_battery_or_finish(room):
+    any_eligible = any(not p.get("eliminated_battery") for p in players)
+    if not any_eligible:
+        if advance_to_next_battery(room):
             save_room(room)
             return redirect(url_for("play"))
         save_room(room)
         return redirect(url_for("result"))
 
-    if options_left:
-        room["current_player"] = nxt
-    else:
-        room["position"] = position + 1
+    if not has_remaining_options(room, battery):
+        next_pos = position + 1
+        room["position"] = next_pos
         room["question_answers"] = []
-        room["current_player"] = nxt
-        if int(room.get("position", 0)) >= len(order):
-            if advance_to_next_battery_or_finish(room):
+        if next_pos >= len(order):
+            if advance_to_next_battery(room):
                 save_room(room)
                 return redirect(url_for("play"))
             save_room(room)
             return redirect(url_for("result"))
+
+    nxt = next_eligible_player(room, after_index=current_player)
+    if nxt is not None:
+        room["current_player"] = nxt
 
     save_room(room)
     return redirect(url_for("reveal"))
@@ -684,14 +694,20 @@ def reveal():
     battery = get_battery(room.get("battery_id", "")) if room else None
     if not room or not battery:
         return redirect(url_for("index"))
+
     if room.get("finished"):
         return redirect(url_for("result"))
 
     my_index = get_player_index(room)
     current_player = int(room.get("current_player", 0))
     players = room.get("players", [])
+    my_eliminated = (
+        bool(players[my_index].get("eliminated_battery"))
+        if my_index is not None and 0 <= my_index < len(players)
+        else False
+    )
 
-    if my_index is not None and my_index == current_player and not players[my_index].get("eliminated_battery"):
+    if my_index is not None and my_index == current_player and not my_eliminated:
         return redirect(url_for("play"))
 
     last = room.get("last_result")
@@ -702,14 +718,12 @@ def reveal():
     order = room.get("question_order", [])
     total = len(order)
 
-    question = battery["questions"][order[position]] if position < len(order) else None
-    taken = {idx for ans in room.get("question_answers", []) for idx in ans.get("selected", [])}
-    options_left = bool(question and len(taken) < len(question["options"]))
-    any_eligible_left = any(not p.get("eliminated_battery") for p in players) if players else False
-    same_question_remaining = options_left and any_eligible_left
+    any_eligible_left = any(not p.get("eliminated_battery") for p in players) if players else True
+    same_question_remaining = any_eligible_left and has_remaining_options(room, battery)
+    finished = bool(room.get("finished"))
 
     can_see_answer = (my_index == last.get("for_player_index"))
-    taken_options = sorted(taken)
+    taken_options = sorted({idx for ans in room.get("question_answers", []) for idx in ans.get("selected", [])})
     return render_template(
         "reveal.html",
         battery=battery,
@@ -720,7 +734,7 @@ def reveal():
         room=room,
         my_index=my_index,
         can_see_answer=can_see_answer,
-        finished=False,
+        finished=finished,
         same_question_remaining=same_question_remaining,
         taken_options=taken_options,
         score=players[my_index]["score"] if my_index is not None else 0,
@@ -736,12 +750,13 @@ def next_question():
     if room.get("finished"):
         return redirect(url_for("result"))
 
-    my_index = get_player_index(room)
-    current_player = int(room.get("current_player", 0))
-    if my_index is not None and my_index == current_player:
-        return redirect(url_for("play"))
+    battery = get_battery(room.get("battery_id", ""))
+    if not battery:
+        return redirect(url_for("index"))
 
-    return redirect(url_for("reveal"))
+    dest = advance_game_flow(room, battery)
+    save_room(room)
+    return redirect(url_for(dest))
 
 
 @app.post("/quit-battery")
@@ -749,24 +764,27 @@ def quit_battery():
     room = get_room()
     if not room:
         return redirect(url_for("index"))
-    my_index = get_player_index(room)
+
     players = room.get("players", [])
+    my_index = get_player_index(room)
     if my_index is not None and 0 <= my_index < len(players):
         players[my_index]["eliminated_battery"] = True
         players[my_index]["quit_battery"] = True
 
-    if not any(not p.get("eliminated_battery") for p in players):
-        if advance_to_next_battery_or_finish(room):
+    any_eligible = any(not p.get("eliminated_battery") for p in players)
+    if not any_eligible:
+        if advance_to_next_battery(room):
             save_room(room)
             return redirect(url_for("play"))
         save_room(room)
         return redirect(url_for("result"))
 
     current_player = int(room.get("current_player", 0))
-    if current_player == my_index:
+    if current_player == my_index or players[current_player].get("eliminated_battery"):
         nxt = next_eligible_player(room, after_index=current_player)
         if nxt is not None:
             room["current_player"] = nxt
+
     save_room(room)
     return redirect(url_for("play"))
 
@@ -778,7 +796,9 @@ def result():
     if not room or not battery:
         return redirect(url_for("index"))
     if room.get("finished"):
-        mark_battery_played(str(room.get("battery_id", "")), room)
+        for bid in room.get("used_batteries", []):
+            mark_battery_played(str(bid))
+        mark_battery_played(str(room.get("battery_id", "")))
     return render_template("result.html", battery=battery, room=room, game=room, my_index=get_player_index(room))
 
 
