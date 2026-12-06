@@ -381,6 +381,14 @@ def reveal():
     # Onko samaan kysymykseen vielä vastaamattomia (ei-pudonneita) pelaajia?
     nxt_same = next_eligible_player(game, after_index=current_player)
     same_question_remaining = nxt_same is not None
+    if same_question_remaining:
+        question = battery["questions"][order[position]] if position < len(order) else None
+        taken = {idx for ans in game.get("question_answers", []) for idx in ans.get("selected", [])}
+        correct_indexes = {i for i, o in enumerate(question["options"]) if o["correct"]} if question else set()
+        correct_already_found = bool(correct_indexes & taken)
+        options_left = question and len(taken) < len(question["options"])
+        if correct_already_found or not options_left:
+            same_question_remaining = False
 
     # Jos sama kysymys jatkuu, ei olla valmiita. Jos ei, tarkista onko seuraavaa kysymystä.
     next_position = position if same_question_remaining else position + 1
@@ -414,11 +422,21 @@ def next_question():
     current_player = int(game.get("current_player", 0))
 
     # Jos samaan kysymykseen on vielä vastaamattomia kelvollisia pelaajia, jatka samaa kysymystä.
+    # Mutta jos oikea vastaus on jo valittu tai vaihtoehdot loppuivat, siirry seuraavaan kysymykseen.
     nxt_same = next_eligible_player(game, after_index=current_player)
     if nxt_same is not None:
-        game["current_player"] = nxt_same
-        session["game"] = game
-        return redirect(url_for("play"))
+        order = game.get("question_order", [])
+        position = int(game.get("position", 0))
+        battery = get_battery(game.get("battery_id", ""))
+        question = battery["questions"][order[position]] if battery and position < len(order) else None
+        taken = {idx for ans in game.get("question_answers", []) for idx in ans.get("selected", [])}
+        correct_indexes = {i for i, o in enumerate(question["options"]) if o["correct"]} if question else set()
+        correct_already_found = bool(correct_indexes & taken)
+        options_left = question and len(taken) < len(question["options"])
+        if (not correct_already_found) and options_left:
+            game["current_player"] = nxt_same
+            session["game"] = game
+            return redirect(url_for("play"))
 
     # Kysymys valmis -> siirry seuraavaan.
     game["position"] = position + 1
@@ -455,6 +473,16 @@ def result():
         battery=battery,
         game=game,
     )
+
+
+@app.post("/quit-battery")
+def quit_battery():
+    game = ensure_game()
+    if not game.get("battery_id"):
+        return redirect(url_for("index"))
+    game["finished"] = True
+    session["game"] = game
+    return redirect(url_for("result"))
 
 
 @app.post("/reset")

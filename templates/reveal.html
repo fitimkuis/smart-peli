@@ -67,6 +67,11 @@
       {% else %}
         <a class="button primary" href="{{ url_for('next_question') }}">Seuraava kysymys</a>
       {% endif %}
+      {% if not finished %}
+        <form method="post" action="{{ url_for('quit_battery') }}">
+          <button class="button ghost" type="submit">Lopeta tämä patteri</button>
+        </form>
+      {% endif %}
       <a class="button ghost" href="{{ url_for('index') }}">Etusivulle</a>
     </div>
 

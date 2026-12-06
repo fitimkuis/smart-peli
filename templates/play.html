@@ -52,6 +52,9 @@
         <a class="button ghost" href="{{ url_for('index') }}">Keskeytä</a>
       </div>
     </form>
+    <form method="post" action="{{ url_for('quit_battery') }}" class="actions" style="margin-top:8px;">
+      <button class="button ghost" type="submit">Lopeta tämä patteri</button>
+    </form>
 
     {% if players|length > 1 %}
       <div class="scoreboard">
