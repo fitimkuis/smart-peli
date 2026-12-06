@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import json
 import os
@@ -250,9 +250,16 @@ def join_room_post(code: str):
     if not room:
         return render_template("join.html", room=None, code=(code or "").upper(), error="Huonetta ei löytynyt."), 404
 
+    # Tyhjennä session jos pelaaja yrittää liittyä eri huoneeseen
+    current_room_code = session.get("room_code")
+    if current_room_code and current_room_code.upper() != room["code"]:
+        session.pop("room_code", None)
+        session.pop("player_index", None)
+
     raw_name = (request.form.get("player_name") or "").strip()[:30]
     slot = request.form.get("slot")
     player_index = None
+    
     if slot is not None and slot != "":
         try:
             idx = int(slot)
@@ -265,6 +272,7 @@ def join_room_post(code: str):
             if not p.get("joined"):
                 player_index = i
                 break
+    
     if player_index is None:
         return render_template("join.html", room=room, code=room["code"], error="Huone on täynnä."), 400
 
