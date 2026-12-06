@@ -3,7 +3,10 @@
 {% block content %}
   <section class="card">
     <p class="eyebrow">{{ battery.name }} · Huone {{ room.code }}</p>
-    <h1>Peli päättyi</h1>
+    <h1>{% if room.finished %}Peli päättyi{% else %}Patteri kesken{% endif %}</h1>
+    {% if not room.finished %}
+      <p class="hint">Lopetit tämän patterin. Muut pelaajat voivat jatkaa vielä.</p>
+    {% endif %}
 
     <p class="lead">{{ room.players|length }} pelaajaa.</p>
     <div class="scoreboard">
@@ -11,7 +14,7 @@
       <div class="scoreboard-list">
         {% for player in room.players|sort(attribute='score', reverse=true) %}
           <div class="scoreboard-item {% if loop.index0 == 0 %}winner{% endif %} {% if player.eliminated_battery %}eliminated{% endif %}">
-            <span>{{ loop.index }}. {{ player.name }}{% if loop.index0 == my_index %} (sinä){% endif %}{% if player.eliminated_battery %} (pois pelistä tässä patterissa){% endif %}</span>
+            <span>{{ loop.index }}. {{ player.name }}{% if loop.index0 == my_index %} (sinä){% endif %} {% if player.eliminated_battery %} ({% if player.quit_battery %}lopetti patterin{% else %}pois pelistä tässä patterissa{% endif %}){% endif %}</span>
             <strong>{{ player.score }} pistettä</strong>
           </div>
         {% endfor %}

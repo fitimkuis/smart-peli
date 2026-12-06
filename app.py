@@ -576,7 +576,13 @@ def quit_battery():
     room = get_room()
     if not room:
         return redirect(url_for("index"))
-    room["finished"] = True
+    my_index = get_player_index(room)
+    if my_index is not None and 0 <= my_index < len(room.get("players", [])):
+        room["players"][my_index]["eliminated_battery"] = True
+        room["players"][my_index]["quit_battery"] = True
+    # Jos kukaan ei ole enää mukana, lopeta patteri.
+    if not any(not p.get("eliminated_battery") for p in room.get("players", [])):
+        room["finished"] = True
     save_room(room)
     return redirect(url_for("result"))
 
@@ -587,9 +593,12 @@ def result():
     battery = get_battery(room.get("battery_id", "")) if room else None
     if not room or not battery:
         return redirect(url_for("index"))
-    room["finished"] = True
-    save_room(room)
-    mark_battery_played(str(room.get("battery_id", "")))
+    # Merkitse peli päättyneeksi vain jos kaikki ovat pois tai peli on oikeasti lopussa.
+    if not any(not p.get("eliminated_battery") for p in room.get("players", [])):
+        room["finished"] = True
+        save_room(room)
+    if room.get("finished"):
+        mark_battery_played(str(room.get("battery_id", "")))
     return render_template("result.html", battery=battery, room=room, game=room, my_index=get_player_index(room))
 
 

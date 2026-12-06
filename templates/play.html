@@ -62,7 +62,7 @@
               <span>
                 {{ player.name }}
                 {% if loop.index0 == my_index %}(sinä){% endif %}
-                {% if player.eliminated_battery %}(pois pelistä tässä patterissa){% endif %}
+                {% if player.eliminated_battery %}({% if player.quit_battery %}lopetti patterin{% else %}pois pelistä tässä patterissa{% endif %}){% endif %}
                 {% if not player.eliminated_battery and loop.index0 == current_player %}(vastaamassa){% endif %}
               </span>
               <strong>{{ player.score }} pistettä</strong>
