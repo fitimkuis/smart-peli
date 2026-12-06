@@ -564,6 +564,16 @@ def next_question():
             return redirect(url_for("play"))
 
     room["position"] = position + 1
+    # Kierrä vuoro seuraavalle pelaajalle ennen kuin tyhjennetään vastaukset
+    current_player = int(room.get("current_player", 0))
+    players = room.get("players", [])
+    total_players = len(players)
+    # Etsi seuraava pelaaja joka ei ole poissa
+    for offset in range(1, total_players + 1):
+        idx = (current_player + offset) % total_players
+        if not players[idx].get("eliminated_battery"):
+            room["current_player"] = idx
+            break
     room["question_answers"] = []
     nxt = next_eligible_player(room, after_index=-1)
     if nxt is None:
@@ -576,7 +586,6 @@ def next_question():
         save_room(room)
         return redirect(url_for("result"))
 
-    room["current_player"] = nxt
     save_room(room)
     return redirect(url_for("play"))
 
