@@ -507,6 +507,7 @@ def reveal():
     finished = (not same_question_remaining and not has_next_question) or (not any_eligible_left)
 
     can_see_answer = (my_index == last.get("for_player_index"))
+    taken_options = sorted({idx for ans in room.get("question_answers", []) for idx in ans.get("selected", [])})
     return render_template(
         "reveal.html",
         battery=battery,
@@ -519,6 +520,7 @@ def reveal():
         can_see_answer=can_see_answer,
         finished=finished,
         same_question_remaining=same_question_remaining,
+        taken_options=taken_options,
         score=players[my_index]["score"] if my_index is not None else 0,
         max_score=players[my_index]["max_score"] if my_index is not None else 0,
     )
