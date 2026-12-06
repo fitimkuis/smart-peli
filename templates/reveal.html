@@ -30,9 +30,6 @@
           <div class="pill bad">Menetit vuorosi tässä patterissa</div>
         {% endif %}
       {% endif %}
-      <div class="pill neutral">Osumia: {{ last.result.hits }}</div>
-      <div class="pill neutral">Vääriä valintoja: {{ last.result.misses }}</div>
-      <div class="pill neutral">Oikeita jäi valitsematta: {{ last.result.missed_correct }}</div>
     </div>
 
     <div class="options reveal">
@@ -40,18 +37,15 @@
         {% set idx = loop.index0 %}
         {% set correct = option.correct %}
         {% set selected = idx in last.selected %}
-        {% if correct and selected %}
+        {% if selected and correct %}
           {% set state = "correct-picked" %}
-          {% set label = "Oikein valittu" %}
-        {% elif correct and not selected %}
-          {% set state = "correct-missed" %}
-          {% set label = "Oikea vastaus" %}
-        {% elif not correct and selected %}
+          {% set label = "Valitsit – oikein" %}
+        {% elif selected and not correct %}
           {% set state = "wrong-picked" %}
-          {% set label = "Väärin valittu" %}
+          {% set label = "Valitsit – väärin" %}
         {% else %}
           {% set state = "neutral" %}
-          {% set label = "Ei valittu" %}
+          {% set label = "Et valinnut" %}
         {% endif %}
         <div class="option {{ state }}">
           <span class="option-number">{{ loop.index }}</span>
