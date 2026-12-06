@@ -5,7 +5,7 @@
     "description": "Tunnista, mitkä vaihtoehdoista ovat maiden pääkaupunkeja.",
     "questions": [
       {
-        "prompt": "Mitkä näistä ovat Euroopan maiden pääkaupunkeja?",
+        "prompt": "Mikä näistä on Euroopan maan pääkaupunki?",
         "options": [
           {
             "text": "Helsinki",
@@ -13,7 +13,7 @@
           },
           {
             "text": "Tukholma",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Göteborg",
@@ -21,7 +21,7 @@
           },
           {
             "text": "Oslo",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Zürich",
@@ -29,7 +29,7 @@
           },
           {
             "text": "Varsova",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Milano",
@@ -37,7 +37,7 @@
           },
           {
             "text": "Praha",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Barcelona",
@@ -45,13 +45,13 @@
           },
           {
             "text": "Wien",
-            "correct": true
+            "correct": false
           }
         ],
-        "explanation": "Pääkaupunkeja ovat Helsinki, Tukholma, Oslo, Varsova, Praha ja Wien."
+        "explanation": "Helsinki on Suomen pääkaupunki."
       },
       {
-        "prompt": "Mitkä näistä ovat Aasian maiden pääkaupunkeja?",
+        "prompt": "Mikä näistä on Aasian maan pääkaupunki?",
         "options": [
           {
             "text": "Tokio",
@@ -63,7 +63,7 @@
           },
           {
             "text": "Bangkok",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Istanbul",
@@ -71,11 +71,11 @@
           },
           {
             "text": "New Delhi",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Jakarta",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Dubai",
@@ -83,7 +83,7 @@
           },
           {
             "text": "Seoul",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Osaka",
@@ -91,10 +91,10 @@
           },
           {
             "text": "Hanoi",
-            "correct": true
+            "correct": false
           }
         ],
-        "explanation": "Pääkaupunkeja ovat Tokio, Bangkok, New Delhi, Jakarta, Seoul ja Hanoi."
+        "explanation": "Tokio on Japanin pääkaupunki."
       }
     ]
   },
@@ -104,11 +104,11 @@
     "description": "Valitse väittämään sopivat eläimet.",
     "questions": [
       {
-        "prompt": "Mitkä näistä eläimistä ovat nisäkkäitä?",
+        "prompt": "Mikä näistä eläimistä on nisäkäs?",
         "options": [
           {
             "text": "Delfiini",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Hauki",
@@ -116,7 +116,7 @@
           },
           {
             "text": "Lepakko",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Pingviini",
@@ -124,7 +124,7 @@
           },
           {
             "text": "Kenguru",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Krokotiili",
@@ -140,17 +140,17 @@
           },
           {
             "text": "Siili",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Kotka",
             "correct": false
           }
         ],
-        "explanation": "Nisäkkäitä ovat delfiini, lepakko, kenguru, valas ja siili."
+        "explanation": "Valas on nisäkäs."
       },
       {
-        "prompt": "Mitkä näistä eläimistä elävät luonnostaan Suomessa?",
+        "prompt": "Mikä näistä eläimistä elää luonnostaan Suomessa?",
         "options": [
           {
             "text": "Karhu",
@@ -162,7 +162,7 @@
           },
           {
             "text": "Orava",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Kameli",
@@ -170,7 +170,7 @@
           },
           {
             "text": "Susi",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Virtahepo",
@@ -178,7 +178,7 @@
           },
           {
             "text": "Ilves",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Kirahvi",
@@ -186,14 +186,14 @@
           },
           {
             "text": "Hirvi",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Seepra",
             "correct": false
           }
         ],
-        "explanation": "Suomessa elävät luonnostaan mm. karhu, orava, susi, ilves ja hirvi."
+        "explanation": "Karhu elää luonnostaan Suomessa."
       }
     ]
   },
@@ -203,11 +203,11 @@
     "description": "Sekalaisia yleistietokysymyksiä.",
     "questions": [
       {
-        "prompt": "Mitkä näistä ovat planeettoja aurinkokunnassamme?",
+        "prompt": "Mikä näistä on planeetta aurinkokunnassamme?",
         "options": [
           {
             "text": "Merkurius",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Pluto",
@@ -223,7 +223,7 @@
           },
           {
             "text": "Jupiter",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Sirius",
@@ -231,7 +231,7 @@
           },
           {
             "text": "Venus",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Aurinko",
@@ -239,17 +239,17 @@
           },
           {
             "text": "Neptunus",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Andromeda",
             "correct": false
           }
         ],
-        "explanation": "Aurinkokunnan planeettoja ovat Merkurius, Mars, Jupiter, Venus ja Neptunus (myös Maa, Saturnus ja Uranus)."
+        "explanation": "Mars on aurinkokunnan planeetta."
       },
       {
-        "prompt": "Mitkä näistä ovat ohjelmointikieliä?",
+        "prompt": "Mikä näistä on ohjelmointikieli?",
         "options": [
           {
             "text": "Python",
@@ -261,7 +261,7 @@
           },
           {
             "text": "Java",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Linux",
@@ -269,7 +269,7 @@
           },
           {
             "text": "Rust",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Photoshop",
@@ -277,7 +277,7 @@
           },
           {
             "text": "Go",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Excel",
@@ -285,14 +285,14 @@
           },
           {
             "text": "C#",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Docker",
             "correct": false
           }
         ],
-        "explanation": "Ohjelmointikieliä ovat Python, Java, Rust, Go ja C#. HTML on merkintäkieli."
+        "explanation": "Python on ohjelmointikieli."
       }
     ]
   },
@@ -302,11 +302,11 @@
     "description": "Tunnista maat, meret ja maantieteelliset faktat.",
     "questions": [
       {
-        "prompt": "Mitkä näistä maista kuuluvat Pohjoismaihin?",
+        "prompt": "Mikä näistä maista kuuluu Pohjoismaihin?",
         "options": [
           {
             "text": "Suomi",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Viro",
@@ -314,7 +314,7 @@
           },
           {
             "text": "Ruotsi",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Latvia",
@@ -330,7 +330,7 @@
           },
           {
             "text": "Tanska",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Alankomaat",
@@ -338,17 +338,17 @@
           },
           {
             "text": "Islanti",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Irlanti",
             "correct": false
           }
         ],
-        "explanation": "Pohjoismaita ovat Suomi, Ruotsi, Norja, Tanska ja Islanti."
+        "explanation": "Norja kuuluu Pohjoismaihin."
       },
       {
-        "prompt": "Mitkä näistä ovat jokia?",
+        "prompt": "Mikä näistä on joki?",
         "options": [
           {
             "text": "Tonava",
@@ -360,7 +360,7 @@
           },
           {
             "text": "Niili",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Alpit",
@@ -368,7 +368,7 @@
           },
           {
             "text": "Amazon",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Välimeri",
@@ -376,7 +376,7 @@
           },
           {
             "text": "Rein",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Andit",
@@ -384,14 +384,14 @@
           },
           {
             "text": "Mississippi",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Grönlanti",
             "correct": false
           }
         ],
-        "explanation": "Jokia ovat Tonava, Niili, Amazon, Rein ja Mississippi."
+        "explanation": "Tonava on joki."
       }
     ]
   },
@@ -401,11 +401,11 @@
     "description": "Poimi oikeat historialliset väittämät ja henkilöt.",
     "questions": [
       {
-        "prompt": "Mitkä näistä henkilöistä olivat Rooman valtakunnan johtajia tai keisareita?",
+        "prompt": "Kuka näistä oli Rooman valtakunnan johtaja tai keisari?",
         "options": [
           {
             "text": "Julius Caesar",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Aleksanteri Suuri",
@@ -421,7 +421,7 @@
           },
           {
             "text": "Nero",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Kleopatra",
@@ -429,7 +429,7 @@
           },
           {
             "text": "Trajanus",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Tutankhamon",
@@ -437,17 +437,17 @@
           },
           {
             "text": "Marcus Aurelius",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Jeanne d'Arc",
             "correct": false
           }
         ],
-        "explanation": "Rooman johtajia/keisareita olivat mm. Julius Caesar, Augustus, Nero, Trajanus ja Marcus Aurelius."
+        "explanation": "Augustus oli Rooman ensimmäinen keisari."
       },
       {
-        "prompt": "Mitkä näistä tapahtumista sijoittuvat 1900-luvulle?",
+        "prompt": "Mikä näistä tapahtumista sijoittuu 1900-luvulle?",
         "options": [
           {
             "text": "Ensimmäinen maailmansota",
@@ -459,7 +459,7 @@
           },
           {
             "text": "Kuulento",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Kolumbuksen matka Amerikkaan",
@@ -467,7 +467,7 @@
           },
           {
             "text": "Suomen itsenäistyminen",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Viikingtien retket",
@@ -475,7 +475,7 @@
           },
           {
             "text": "Berliinin muurin murtuminen",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Musta surma Euroopassa",
@@ -483,14 +483,14 @@
           },
           {
             "text": "Toinen maailmansota",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Pyramideiden rakentaminen",
             "correct": false
           }
         ],
-        "explanation": "1900-luvulle kuuluvat mm. ensimmäinen ja toinen maailmansota, Suomen itsenäistyminen, kuulento ja Berliinin muurin murtuminen."
+        "explanation": "Ensimmäinen maailmansota käytiin 1900-luvulla (1914–1918)."
       }
     ]
   },
@@ -500,7 +500,7 @@
     "description": "Kirjallisuutta, musiikkia ja kieltä.",
     "questions": [
       {
-        "prompt": "Mitkä näistä ovat soittimia?",
+        "prompt": "Mikä näistä on soitin?",
         "options": [
           {
             "text": "Viulu",
@@ -512,7 +512,7 @@
           },
           {
             "text": "Piano",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Paletti",
@@ -520,7 +520,7 @@
           },
           {
             "text": "Huilu",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Teline",
@@ -528,7 +528,7 @@
           },
           {
             "text": "Rummut",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Vernissa",
@@ -536,17 +536,17 @@
           },
           {
             "text": "Kitara",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Kangas",
             "correct": false
           }
         ],
-        "explanation": "Soittimia ovat viulu, piano, huilu, rummut ja kitara."
+        "explanation": "Viulu on soitin."
       },
       {
-        "prompt": "Mitkä näistä teoksista on kirjoittanut suomalainen kirjailija?",
+        "prompt": "Minkä näistä teoksista on kirjoittanut suomalainen kirjailija?",
         "options": [
           {
             "text": "Tuntematon sotilas",
@@ -554,7 +554,7 @@
           },
           {
             "text": "Sinuhe egyptiläinen",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Harry Potter ja viisasten kivi",
@@ -562,7 +562,7 @@
           },
           {
             "text": "Seitsemän veljestä",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Taru sormusten herrasta",
@@ -570,7 +570,7 @@
           },
           {
             "text": "Kalevala",
-            "correct": true
+            "correct": false
           },
           {
             "text": "1984",
@@ -578,7 +578,7 @@
           },
           {
             "text": "Moominpeikko ja pyrstötähti",
-            "correct": true
+            "correct": false
           },
           {
             "text": "Don Quijote",
@@ -589,7 +589,7 @@
             "correct": false
           }
         ],
-        "explanation": "Suomalaisia teoksia/tekijöitä: Tuntematon sotilas (Linna), Sinuhe egyptiläinen (Waltari), Seitsemän veljestä (Kivi), Kalevala (Lönnrot) ja Muumit (Jansson)."
+        "explanation": "Tuntematon sotilas on Väinö Linnan romaani."
       }
     ]
   }

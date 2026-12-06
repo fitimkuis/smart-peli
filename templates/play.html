@@ -28,9 +28,9 @@
     <p class="question">{{ question.prompt }}</p>
     <p class="hint">
       {% if players|length > 1 %}
-        {{ players[current_player].name }}, valitse kaikki vaihtoehdot, jotka ovat mielestäsi oikeita. Älä näytä vastaustasi muille.
+        {{ players[current_player].name }}, valitse yksi vaihtoehto. Älä näytä vastaustasi muille.
       {% else %}
-        Valitse kaikki vaihtoehdot, jotka ovat mielestäsi oikeita.
+        Valitse yksi vaihtoehto.
       {% endif %}
     </p>
 
@@ -38,7 +38,7 @@
       <div class="options">
         {% for option in question.options %}
           <label class="option">
-            <input type="checkbox" name="selected" value="{{ loop.index0 }}">
+            <input type="radio" name="selected" value="{{ loop.index0 }}" required>
             <span class="option-number">{{ loop.index }}</span>
             <span class="option-text">{{ option.text }}</span>
           </label>
