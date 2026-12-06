@@ -17,7 +17,20 @@
     <p class="question">{{ last.prompt }}</p>
 
     {% if not can_see_answer %}
-      <p class="hint">{{ last.player_name }} vastasi. Odota seuraavaa vuoroa. (Näet vain oman vastauksesi.)</p>
+      <p class="hint">{{ last.player_name }} vastasi. Odota seuraavaa vuoroa. (Näet vain oman vastauksesi.) Alla näet jäljellä olevat vaihtoehdot.</p>
+
+      <div class="options reveal">
+        {% for option in last.options %}
+          {% set idx = loop.index0 %}
+          {% set is_taken = idx in taken_options %}
+          <div class="option {% if is_taken %}taken{% else %}neutral{% endif %}">
+            <span class="option-number">{{ loop.index }}</span>
+            <span class="option-text">{{ option.text }}</span>
+            {% if is_taken %}<span class="option-badge">Varattu</span>{% else %}<span class="option-badge">Vapaa</span>{% endif %}
+          </div>
+        {% endfor %}
+      </div>
+
       <div class="actions">
         <a class="button ghost" href="{{ url_for('play') }}">Päivitä</a>
       </div>
@@ -55,9 +68,7 @@
         {% endfor %}
       </div>
 
-      {% if last.explanation %}
-        <p class="explanation"><strong>Selitys:</strong> {{ last.explanation }}</p>
-      {% endif %}
+      {% if last.explanation %}{% endif %}
 
       <div class="actions">
         {% if finished %}
@@ -76,14 +87,12 @@
     {% endif %}
 
     <div class="scoreboard">
-      <h2>Pelitilanne</h2>
+      <h2>Sinun tilastosi</h2>
       <div class="scoreboard-list">
-        {% for player in players %}
-          <div class="scoreboard-item {% if player.eliminated_battery %}eliminated{% endif %} {% if loop.index0 == my_index %}active{% endif %}">
-            <span>{{ player.name }}{% if loop.index0 == my_index %} (sinä){% endif %} {% if player.eliminated_battery %} ({% if player.quit_battery %}lopetti patterin{% else %}pois pelistä tässä patterissa{% endif %}){% endif %}</span>
-            <strong>{{ player.score }} pistettä</strong>
-          </div>
-        {% endfor %}
+        <div class="scoreboard-item active">
+          <span>{{ players[my_index].name }} (sinä)</span>
+          <strong>{{ players[my_index].score }} pistettä</strong>
+        </div>
       </div>
     </div>
   </section>

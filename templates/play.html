@@ -23,51 +23,47 @@
     <p class="question">{{ question.prompt }}</p>
 
     {% if not is_my_turn %}
-      <p class="hint">Odota vuoroasi. Tämä sivu päivittyy automaattisesti.</p>
-      <div class="actions">
-        <a class="button ghost" href="{{ url_for('play') }}">Päivitä</a>
-      </div>
+      <p class="hint">Odota vuoroasi. Tämä sivu päivittyy automaattisesti. Näet alla jäljellä olevat vaihtoehdot.</p>
     {% else %}
       <p class="hint">{{ players[current_player].name }}, valitse yksi vaihtoehto. Älä näytä vastaustasi muille.</p>
+    {% endif %}
 
-      <form method="post" action="{{ url_for('answer') }}">
-        <div class="options">
-          {% for option in question.options %}
-            {% set is_taken = loop.index0 in taken_options %}
-            <label class="option {% if is_taken %}taken{% endif %}">
-              <input type="radio" name="selected" value="{{ loop.index0 }}" required {% if is_taken %}disabled{% endif %}>
-              <span class="option-number">{{ loop.index }}</span>
-              <span class="option-text">{{ option.text }}</span>
-              {% if is_taken %}<span class="option-badge">Varattu</span>{% endif %}
-            </label>
-          {% endfor %}
-        </div>
+    <form method="post" action="{{ url_for('answer') }}">
+      <div class="options">
+        {% for option in question.options %}
+          {% set is_taken = loop.index0 in taken_options %}
+          <label class="option {% if is_taken %}taken{% endif %}">
+            <input type="radio" name="selected" value="{{ loop.index0 }}" required {% if is_taken or not is_my_turn %}disabled{% endif %}>
+            <span class="option-number">{{ loop.index }}</span>
+            <span class="option-text">{{ option.text }}</span>
+            {% if is_taken %}<span class="option-badge">Varattu</span>{% endif %}
+          </label>
+        {% endfor %}
+      </div>
 
-        <div class="actions">
+      <div class="actions">
+        {% if is_my_turn %}
           <button class="button primary" type="submit">Paljasta vastaus</button>
-          <a class="button ghost" href="{{ url_for('lobby') }}">Aulaan</a>
-        </div>
-      </form>
+        {% else %}
+          <a class="button ghost" href="{{ url_for('play') }}">Päivitä</a>
+        {% endif %}
+        <a class="button ghost" href="{{ url_for('lobby') }}">Aulaan</a>
+      </div>
+    </form>
+    {% if is_my_turn %}
       <form method="post" action="{{ url_for('quit_battery') }}" class="actions" style="margin-top:8px;">
         <button class="button ghost" type="submit">Lopeta tämä patteri</button>
       </form>
     {% endif %}
 
-    {% if players|length > 1 %}
+    {% if players|length > 1 and is_my_turn %}
       <div class="scoreboard">
-        <h2>Pelitilanne</h2>
+        <h2>Sinun tilastosi</h2>
         <div class="scoreboard-list">
-          {% for player in players %}
-            <div class="scoreboard-item {% if loop.index0 == current_player %}active{% endif %} {% if player.eliminated_battery %}eliminated{% endif %}">
-              <span>
-                {{ player.name }}
-                {% if loop.index0 == my_index %}(sinä){% endif %}
-                {% if player.eliminated_battery %}({% if player.quit_battery %}lopetti patterin{% else %}pois pelistä tässä patterissa{% endif %}){% endif %}
-                {% if not player.eliminated_battery and loop.index0 == current_player %}(vastaamassa){% endif %}
-              </span>
-              <strong>{{ player.score }} pistettä</strong>
-            </div>
-          {% endfor %}
+          <div class="scoreboard-item active">
+            <span>{{ players[my_index].name }} (sinä)</span>
+            <strong>{{ players[my_index].score }} pistettä</strong>
+          </div>
         </div>
       </div>
     {% endif %}

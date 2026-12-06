@@ -10,14 +10,12 @@
 
     <p class="lead">{{ room.players|length }} pelaajaa.</p>
     <div class="scoreboard">
-      <h2>Tulostaulukko</h2>
+      <h2>Sinun tuloksesi</h2>
       <div class="scoreboard-list">
-        {% for player in room.players|sort(attribute='score', reverse=true) %}
-          <div class="scoreboard-item {% if loop.index0 == 0 %}winner{% endif %} {% if player.eliminated_battery %}eliminated{% endif %}">
-            <span>{{ loop.index }}. {{ player.name }}{% if loop.index0 == my_index %} (sinä){% endif %} {% if player.eliminated_battery %} ({% if player.quit_battery %}lopetti patterin{% else %}pois pelistä tässä patterissa{% endif %}){% endif %}</span>
-            <strong>{{ player.score }} pistettä</strong>
-          </div>
-        {% endfor %}
+        <div class="scoreboard-item active">
+          <span>{{ room.players[my_index].name }} (sinä)</span>
+          <strong>{{ room.players[my_index].score }} pistettä</strong>
+        </div>
       </div>
     </div>
 
