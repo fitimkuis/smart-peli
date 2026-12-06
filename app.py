@@ -226,6 +226,13 @@ def play():
 
     question = battery["questions"][order[position]]
     total = len(order)
+    taken_options = sorted(
+        {
+            idx
+            for ans in game.get("question_answers", [])
+            for idx in ans.get("selected", [])
+        }
+    )
     return render_template(
         "play.html",
         battery=battery,
@@ -235,6 +242,7 @@ def play():
         players=players,
         current_player=current_player,
         question_answers=game.get("question_answers", []),
+        taken_options=taken_options,
         score=game.get("score", 0),
         max_score=game.get("max_score", 0),
     )
@@ -276,6 +284,15 @@ def answer():
         if 0 <= index < len(question["options"]):
             selected.append(index)
     selected = sorted(set(selected))
+
+    # Estä valinta, jonka aiempi pelaaja on jo valinnut tässä kysymyksessä.
+    taken_options = {
+        idx
+        for ans in game.get("question_answers", [])
+        for idx in ans.get("selected", [])
+    }
+    if any(idx in taken_options for idx in selected):
+        return redirect(url_for("play"))
 
     result = question_score(selected, question["options"])
     is_correct = bool(result.get("perfect"))

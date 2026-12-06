@@ -37,10 +37,12 @@
     <form method="post" action="{{ url_for('answer') }}">
       <div class="options">
         {% for option in question.options %}
-          <label class="option">
-            <input type="radio" name="selected" value="{{ loop.index0 }}" required>
+          {% set is_taken = loop.index0 in taken_options %}
+          <label class="option {% if is_taken %}taken{% endif %}">
+            <input type="radio" name="selected" value="{{ loop.index0 }}" required {% if is_taken %}disabled{% endif %}>
             <span class="option-number">{{ loop.index }}</span>
             <span class="option-text">{{ option.text }}</span>
+            {% if is_taken %}<span class="option-badge">Varattu</span>{% endif %}
           </label>
         {% endfor %}
       </div>

@@ -129,6 +129,9 @@ label.option:hover { border-color: #9fbda9; background: #fbfefb; }
   text-align: right;
 }
 
+.option.taken { opacity: 0.55; background: #f3f1eb; cursor: not-allowed; }
+.option.taken input { cursor: not-allowed; }
+
 .option.correct-picked { background: var(--good); border-color: var(--good-line); }
 .option.correct-missed { background: var(--warn); border-color: var(--warn-line); }
 .option.wrong-picked { background: var(--bad); border-color: var(--bad-line); }
