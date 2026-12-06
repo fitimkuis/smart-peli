@@ -39,7 +39,6 @@
                 {% if ns2.names %}{{ ns2.names|join(', ') }}{% else %}(ei valintoja){% endif %}
               </p>
               <p><strong>Tulos:</strong> {% if item.result.perfect %}Oikein{% else %}Väärin{% endif %}</p>
-              {% if item.explanation %}<p>{{ item.explanation }}</p>{% endif %}
             </div>
           </details>
         {% endif %}
