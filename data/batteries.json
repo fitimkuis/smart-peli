@@ -5,7 +5,7 @@
     "description": "Tunnista, mitkä vaihtoehdoista ovat maiden pääkaupunkeja.",
     "questions": [
       {
-        "prompt": "Mikä näistä on Euroopan maan pääkaupunki?",
+        "prompt": "Mikä näistä on Suomen pääkaupunki?",
         "options": [
           {
             "text": "Helsinki",
@@ -51,7 +51,7 @@
         "explanation": "Helsinki on Suomen pääkaupunki."
       },
       {
-        "prompt": "Mikä näistä on Aasian maan pääkaupunki?",
+        "prompt": "Mikä näistä on Japanin pääkaupunki?",
         "options": [
           {
             "text": "Tokio",
@@ -104,7 +104,7 @@
     "description": "Valitse väittämään sopivat eläimet.",
     "questions": [
       {
-        "prompt": "Mikä näistä eläimistä on nisäkäs?",
+        "prompt": "Mikä näistä eläimistä on suuri meressä elävä nisäkäs?",
         "options": [
           {
             "text": "Delfiini",
@@ -147,10 +147,10 @@
             "correct": false
           }
         ],
-        "explanation": "Valas on nisäkäs."
+        "explanation": "Valas on suuri meressä elävä nisäkäs."
       },
       {
-        "prompt": "Mikä näistä eläimistä elää luonnostaan Suomessa?",
+        "prompt": "Mikä näistä on Suomen kansalliseläin?",
         "options": [
           {
             "text": "Karhu",
@@ -193,7 +193,7 @@
             "correct": false
           }
         ],
-        "explanation": "Karhu elää luonnostaan Suomessa."
+        "explanation": "Karhu on Suomen kansalliseläin."
       }
     ]
   },
@@ -401,7 +401,7 @@
     "description": "Poimi oikeat historialliset väittämät ja henkilöt.",
     "questions": [
       {
-        "prompt": "Kuka näistä oli Rooman valtakunnan johtaja tai keisari?",
+        "prompt": "Kuka näistä oli Rooman ensimmäinen keisari?",
         "options": [
           {
             "text": "Julius Caesar",
@@ -500,7 +500,7 @@
     "description": "Kirjallisuutta, musiikkia ja kieltä.",
     "questions": [
       {
-        "prompt": "Mikä näistä on soitin?",
+        "prompt": "Mikä näistä on jousisoitin?",
         "options": [
           {
             "text": "Viulu",
@@ -543,10 +543,10 @@
             "correct": false
           }
         ],
-        "explanation": "Viulu on soitin."
+        "explanation": "Viulu on jousisoitin."
       },
       {
-        "prompt": "Minkä näistä teoksista on kirjoittanut suomalainen kirjailija?",
+        "prompt": "Minkä näistä teoksista on kirjoittanut Väinö Linna?",
         "options": [
           {
             "text": "Tuntematon sotilas",
