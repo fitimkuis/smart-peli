@@ -5,7 +5,7 @@
     <p class="eyebrow">Python web-projekti</p>
     <h1>Smart Peli</h1>
     <p class="lead">
-      Luo huone, jaa linkki pelaajille ja pelatkaa omilta laitteiltanne.
+      Luo huone, jaa linkki tai huonekoodi pelaajille ja pelatkaa omilta laitteiltanne.
       Jokaisessa kysymyksessä näet 10 vaihtoehtoa. Valitse yksi vaihtoehto ja paljasta vastaus.
     </p>
   </section>
@@ -28,7 +28,7 @@
   <section class="card">
     <p class="eyebrow">Uusi peli</p>
     <h2>Luo huone (2–8 pelaajaa)</h2>
-    <p class="hint">Jokainen pelaaja liittyy omalla laitteellaan linkillä ja omalla nimellään.</p>
+    <p class="hint">Jokainen pelaaja liittyy omalla laitteellaan linkillä tai huonekoodilla ja omalla nimellään.</p>
 
     <form method="post" action="{{ url_for('create_room') }}" class="player-setup">
       <label class="field">
@@ -51,6 +51,21 @@
 
       <div class="actions">
         <button class="button primary" type="submit">Luo huone ja aloita</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <p class="eyebrow">Liity peliin</p>
+    <h2>Liity huoneeseen koodilla</h2>
+    <p class="hint">Jos toinen pelaaja loi huoneen, syötä huonekoodi tähän omalla laitteellasi.</p>
+    <form method="get" action="{{ url_for('index') }}" class="player-setup" onsubmit="event.preventDefault(); var c=document.getElementById('join-code').value.trim().toUpperCase(); if(c){ window.location.href='/join/'+encodeURIComponent(c); }">
+      <label class="field">
+        <span>Huonekoodi</span>
+        <input class="text-input" id="join-code" type="text" maxlength="10" placeholder="Esim. ABC12" required>
+      </label>
+      <div class="actions">
+        <button class="button primary" type="submit">Liity</button>
       </div>
     </form>
   </section>

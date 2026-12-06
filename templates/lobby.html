@@ -13,6 +13,7 @@
 
     <p><strong>Liittymislinkki:</strong></p>
     <p><a href="{{ join_url }}">{{ join_url }}</a></p>
+    <p class="hint">Jos toinen laite on samassa verkossa, varmista että linkissä on palvelimen IP-osoite (ei localhost). Vaihtoehtoisesti avaa toisella laitteella sama sivu ja syötä huonekoodi: <strong>{{ room.code }}</strong></p>
 
     <div class="scoreboard">
       <h2>Pelaajat</h2>
@@ -31,7 +32,7 @@
         <form method="post" action="{{ url_for('start_game') }}">
           <button class="button primary" type="submit">Aloita peli</button>
         </form>
-        <p class="hint">Voit aloittaa, kun pelaajat ovat liittyneet. (Jos joku puuttuu, peli merkitsee hänet liittyneeksi nimen perusteella.)</p>
+        <p class="hint">Voit aloittaa, kun pelaajat ovat liittyneet. (Jos joku puuttuu, aloita silti – puuttuvat merkitään mukaan.)</p>
       {% else %}
         <p class="hint">Odotetaan, että pelin luoja aloittaa pelin...</p>
       {% endif %}
