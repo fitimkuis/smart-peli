@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ battery.name }} – Smart Peli{% endblock %}
+{% block content %}
+  <section class="card">
+    <div class="status-row">
+      <div>
+        <p class="eyebrow">{{ battery.name }}</p>
+        <h1>Kysymys {{ position }} / {{ total }}</h1>
+        {% if players|length > 1 %}
+          <p class="turn-banner">Vuorossa: <strong>{{ players[current_player].name }}</strong> ({{ current_player + 1 }} / {{ players|length }})</p>
+        {% endif %}
+      </div>
+      <div class="score-box">
+        {% if players|length > 1 %}
+          <span class="score-label">Pelaajia</span>
+          <strong>{{ players|length }}</strong>
+        {% else %}
+          <span class="score-label">Pisteet</span>
+          <strong>{{ score }} / {{ max_score }}</strong>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="progress" aria-label="Edistyminen">
+      <div class="progress-bar" style="width: {{ (position - 1) / total * 100 }}%"></div>
+    </div>
+
+    <p class="question">{{ question.prompt }}</p>
+    <p class="hint">
+      {% if players|length > 1 %}
+        {{ players[current_player].name }}, valitse kaikki vaihtoehdot, jotka ovat mielestäsi oikeita. Älä näytä vastaustasi muille.
+      {% else %}
+        Valitse kaikki vaihtoehdot, jotka ovat mielestäsi oikeita.
+      {% endif %}
+    </p>
+
+    <form method="post" action="{{ url_for('answer') }}">
+      <div class="options">
+        {% for option in question.options %}
+          <label class="option">
+            <input type="checkbox" name="selected" value="{{ loop.index0 }}">
+            <span class="option-number">{{ loop.index }}</span>
+            <span class="option-text">{{ option.text }}</span>
+          </label>
+        {% endfor %}
+      </div>
+
+      <div class="actions">
+        <button class="button primary" type="submit">{% if players|length > 1 and current_player + 1 < players|length %}Lukitse vastaus{% else %}Paljasta vastaus{% endif %}</button>
+        <a class="button ghost" href="{{ url_for('index') }}">Keskeytä</a>
+      </div>
+    </form>
+
+    {% if players|length > 1 %}
+      <div class="scoreboard">
+        <h2>Pelitilanne</h2>
+        <div class="scoreboard-list">
+          {% for player in players %}
+            <div class="scoreboard-item {% if loop.index0 == current_player %}active{% endif %}">
+              <span>{{ player.name }}</span>
+              <strong>{{ player.score }} / {{ player.max_score }}</strong>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

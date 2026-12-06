@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Lopputulos – Smart Peli{% endblock %}
+{% block content %}
+  <section class="card">
+    <p class="eyebrow">{{ battery.name }}</p>
+    <h1>Peli päättyi</h1>
+
+    {% if game.players|length > 1 %}
+      <p class="lead">Moninpeli – {{ game.players|length }} pelaajaa.</p>
+      <div class="scoreboard">
+        <h2>Tulostaulukko</h2>
+        <div class="scoreboard-list">
+          {% for player in game.players|sort(attribute='score', reverse=true) %}
+            <div class="scoreboard-item {% if loop.index0 == 0 %}winner{% endif %}">
+              <span>{{ loop.index }}. {{ player.name }}</span>
+              <strong>{{ player.score }} / {{ player.max_score }}</strong>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% else %}
+      <p class="lead">Sait {{ game.score }} / {{ game.max_score }} pistettä.</p>
+      <div class="result-summary">
+        <div class="pill points">Patteri: {{ battery.name }}</div>
+        <div class="pill neutral">Kysymyksiä: {{ game.question_order|length }}</div>
+        {% if game.max_score > 0 %}
+          <div class="pill good">Tarkkuus: {{ ((game.score / game.max_score) * 100) | round(0) | int }} %</div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="history">
+      <h2>Kysymyskohtainen yhteenveto</h2>
+      {% for item in game.history %}
+        <details class="history-item">
+          <summary>
+            <span>{{ loop.index }}. {{ item.prompt }}</span>
+            {% if game.players|length > 1 %}
+              <span class="history-score">katso pisteet</span>
+            {% else %}
+              <span class="history-score">{{ item.result.points }} / {{ item.result.max_points }}</span>
+            {% endif %}
+          </summary>
+          <div class="history-body">
+            {% if game.players|length > 1 %}
+              {% for answer in item.answers %}
+                <p><strong>{{ answer.player_name }}:</strong> {{ answer.result.points }} / {{ answer.result.max_points }} (osumia {{ answer.result.hits }}, vääriä {{ answer.result.misses }}, puuttui {{ answer.result.missed_correct }})</p>
+              {% endfor %}
+            {% else %}
+              <p>Osumat: {{ item.result.hits }} · Väärät valinnat: {{ item.result.misses }} · Puuttuvat oikeat: {{ item.result.missed_correct }}</p>
+            {% endif %}
+            {% if item.explanation %}
+              <p>{{ item.explanation }}</p>
+            {% endif %}
+          </div>
+        </details>
+      {% endfor %}
+    </div>
+
+    <div class="actions">
+      <form method="post" action="{{ url_for('start_game') }}">
+        <input type="hidden" name="player_count" value="{{ game.players|length }}">
+        {% for player in game.players %}
+          <input type="hidden" name="player_name_{{ loop.index0 }}" value="{{ player.name }}">
+        {% endfor %}
+        <button class="button primary" type="submit">Seuraava satunnainen patteri</button>
+      </form>
+      <a class="button ghost" href="{{ url_for('index') }}">Etusivulle</a>
+    </div>
+  </section>
+{% endblock %}

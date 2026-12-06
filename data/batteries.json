@@ -1,0 +1,596 @@
+[
+  {
+    "id": "paakaupungit",
+    "name": "Pääkaupungit",
+    "description": "Tunnista, mitkä vaihtoehdoista ovat maiden pääkaupunkeja.",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat Euroopan maiden pääkaupunkeja?",
+        "options": [
+          {
+            "text": "Helsinki",
+            "correct": true
+          },
+          {
+            "text": "Tukholma",
+            "correct": true
+          },
+          {
+            "text": "Göteborg",
+            "correct": false
+          },
+          {
+            "text": "Oslo",
+            "correct": true
+          },
+          {
+            "text": "Zürich",
+            "correct": false
+          },
+          {
+            "text": "Varsova",
+            "correct": true
+          },
+          {
+            "text": "Milano",
+            "correct": false
+          },
+          {
+            "text": "Praha",
+            "correct": true
+          },
+          {
+            "text": "Barcelona",
+            "correct": false
+          },
+          {
+            "text": "Wien",
+            "correct": true
+          }
+        ],
+        "explanation": "Pääkaupunkeja ovat Helsinki, Tukholma, Oslo, Varsova, Praha ja Wien."
+      },
+      {
+        "prompt": "Mitkä näistä ovat Aasian maiden pääkaupunkeja?",
+        "options": [
+          {
+            "text": "Tokio",
+            "correct": true
+          },
+          {
+            "text": "Shanghai",
+            "correct": false
+          },
+          {
+            "text": "Bangkok",
+            "correct": true
+          },
+          {
+            "text": "Istanbul",
+            "correct": false
+          },
+          {
+            "text": "New Delhi",
+            "correct": true
+          },
+          {
+            "text": "Jakarta",
+            "correct": true
+          },
+          {
+            "text": "Dubai",
+            "correct": false
+          },
+          {
+            "text": "Seoul",
+            "correct": true
+          },
+          {
+            "text": "Osaka",
+            "correct": false
+          },
+          {
+            "text": "Hanoi",
+            "correct": true
+          }
+        ],
+        "explanation": "Pääkaupunkeja ovat Tokio, Bangkok, New Delhi, Jakarta, Seoul ja Hanoi."
+      }
+    ]
+  },
+  {
+    "id": "elaimet",
+    "name": "Eläimet",
+    "description": "Valitse väittämään sopivat eläimet.",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä eläimistä ovat nisäkkäitä?",
+        "options": [
+          {
+            "text": "Delfiini",
+            "correct": true
+          },
+          {
+            "text": "Hauki",
+            "correct": false
+          },
+          {
+            "text": "Lepakko",
+            "correct": true
+          },
+          {
+            "text": "Pingviini",
+            "correct": false
+          },
+          {
+            "text": "Kenguru",
+            "correct": true
+          },
+          {
+            "text": "Krokotiili",
+            "correct": false
+          },
+          {
+            "text": "Valas",
+            "correct": true
+          },
+          {
+            "text": "Sammakko",
+            "correct": false
+          },
+          {
+            "text": "Siili",
+            "correct": true
+          },
+          {
+            "text": "Kotka",
+            "correct": false
+          }
+        ],
+        "explanation": "Nisäkkäitä ovat delfiini, lepakko, kenguru, valas ja siili."
+      },
+      {
+        "prompt": "Mitkä näistä eläimistä elävät luonnostaan Suomessa?",
+        "options": [
+          {
+            "text": "Karhu",
+            "correct": true
+          },
+          {
+            "text": "Leijona",
+            "correct": false
+          },
+          {
+            "text": "Orava",
+            "correct": true
+          },
+          {
+            "text": "Kameli",
+            "correct": false
+          },
+          {
+            "text": "Susi",
+            "correct": true
+          },
+          {
+            "text": "Virtahepo",
+            "correct": false
+          },
+          {
+            "text": "Ilves",
+            "correct": true
+          },
+          {
+            "text": "Kirahvi",
+            "correct": false
+          },
+          {
+            "text": "Hirvi",
+            "correct": true
+          },
+          {
+            "text": "Seepra",
+            "correct": false
+          }
+        ],
+        "explanation": "Suomessa elävät luonnostaan mm. karhu, orava, susi, ilves ja hirvi."
+      }
+    ]
+  },
+  {
+    "id": "yleistieto",
+    "name": "Yleistieto",
+    "description": "Sekalaisia yleistietokysymyksiä.",
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat planeettoja aurinkokunnassamme?",
+        "options": [
+          {
+            "text": "Merkurius",
+            "correct": true
+          },
+          {
+            "text": "Pluto",
+            "correct": false
+          },
+          {
+            "text": "Mars",
+            "correct": true
+          },
+          {
+            "text": "Kuu",
+            "correct": false
+          },
+          {
+            "text": "Jupiter",
+            "correct": true
+          },
+          {
+            "text": "Sirius",
+            "correct": false
+          },
+          {
+            "text": "Venus",
+            "correct": true
+          },
+          {
+            "text": "Aurinko",
+            "correct": false
+          },
+          {
+            "text": "Neptunus",
+            "correct": true
+          },
+          {
+            "text": "Andromeda",
+            "correct": false
+          }
+        ],
+        "explanation": "Aurinkokunnan planeettoja ovat Merkurius, Mars, Jupiter, Venus ja Neptunus (myös Maa, Saturnus ja Uranus)."
+      },
+      {
+        "prompt": "Mitkä näistä ovat ohjelmointikieliä?",
+        "options": [
+          {
+            "text": "Python",
+            "correct": true
+          },
+          {
+            "text": "HTML",
+            "correct": false
+          },
+          {
+            "text": "Java",
+            "correct": true
+          },
+          {
+            "text": "Linux",
+            "correct": false
+          },
+          {
+            "text": "Rust",
+            "correct": true
+          },
+          {
+            "text": "Photoshop",
+            "correct": false
+          },
+          {
+            "text": "Go",
+            "correct": true
+          },
+          {
+            "text": "Excel",
+            "correct": false
+          },
+          {
+            "text": "C#",
+            "correct": true
+          },
+          {
+            "text": "Docker",
+            "correct": false
+          }
+        ],
+        "explanation": "Ohjelmointikieliä ovat Python, Java, Rust, Go ja C#. HTML on merkintäkieli."
+      }
+    ]
+  },
+  {
+    "id": "maantieto",
+    "name": "Maantieto",
+    "description": "Tunnista maat, meret ja maantieteelliset faktat.",
+    "questions": [
+      {
+        "prompt": "Mitk? n?ist? maista kuuluvat Pohjoismaihin?",
+        "options": [
+          {
+            "text": "Suomi",
+            "correct": true
+          },
+          {
+            "text": "Viro",
+            "correct": false
+          },
+          {
+            "text": "Ruotsi",
+            "correct": true
+          },
+          {
+            "text": "Latvia",
+            "correct": false
+          },
+          {
+            "text": "Norja",
+            "correct": true
+          },
+          {
+            "text": "Saksa",
+            "correct": false
+          },
+          {
+            "text": "Tanska",
+            "correct": true
+          },
+          {
+            "text": "Alankomaat",
+            "correct": false
+          },
+          {
+            "text": "Islanti",
+            "correct": true
+          },
+          {
+            "text": "Irlanti",
+            "correct": false
+          }
+        ],
+        "explanation": "Pohjoismaita ovat Suomi, Ruotsi, Norja, Tanska ja Islanti."
+      },
+      {
+        "prompt": "Mitk? n?ist? ovat jokia?",
+        "options": [
+          {
+            "text": "Tonava",
+            "correct": true
+          },
+          {
+            "text": "Sahara",
+            "correct": false
+          },
+          {
+            "text": "Niili",
+            "correct": true
+          },
+          {
+            "text": "Alpit",
+            "correct": false
+          },
+          {
+            "text": "Amazon",
+            "correct": true
+          },
+          {
+            "text": "V?limeri",
+            "correct": false
+          },
+          {
+            "text": "Rein",
+            "correct": true
+          },
+          {
+            "text": "Andit",
+            "correct": false
+          },
+          {
+            "text": "Mississippi",
+            "correct": true
+          },
+          {
+            "text": "Gr?nlanti",
+            "correct": false
+          }
+        ],
+        "explanation": "Jokia ovat Tonava, Niili, Amazon, Rein ja Mississippi."
+      }
+    ]
+  },
+  {
+    "id": "historia",
+    "name": "Historia",
+    "description": "Poimi oikeat historialliset v?itt?m?t ja henkil?t.",
+    "questions": [
+      {
+        "prompt": "Mitk? n?ist? henkil?ist? olivat Rooman valtakunnan johtajia tai keisareita?",
+        "options": [
+          {
+            "text": "Julius Caesar",
+            "correct": true
+          },
+          {
+            "text": "Aleksanteri Suuri",
+            "correct": false
+          },
+          {
+            "text": "Augustus",
+            "correct": true
+          },
+          {
+            "text": "Napoleon Bonaparte",
+            "correct": false
+          },
+          {
+            "text": "Nero",
+            "correct": true
+          },
+          {
+            "text": "Kleopatra",
+            "correct": false
+          },
+          {
+            "text": "Trajanus",
+            "correct": true
+          },
+          {
+            "text": "Tutankhamon",
+            "correct": false
+          },
+          {
+            "text": "Marcus Aurelius",
+            "correct": true
+          },
+          {
+            "text": "Jeanne d'Arc",
+            "correct": false
+          }
+        ],
+        "explanation": "Rooman johtajia/keisareita olivat mm. Julius Caesar, Augustus, Nero, Trajanus ja Marcus Aurelius."
+      },
+      {
+        "prompt": "Mitk? n?ist? tapahtumista sijoittuvat 1900-luvulle?",
+        "options": [
+          {
+            "text": "Ensimm?inen maailmansota",
+            "correct": true
+          },
+          {
+            "text": "Ranskan suuri vallankumous",
+            "correct": false
+          },
+          {
+            "text": "Kuulento",
+            "correct": true
+          },
+          {
+            "text": "Kolumbuksen matka Amerikkaan",
+            "correct": false
+          },
+          {
+            "text": "Suomen itsen?istyminen",
+            "correct": true
+          },
+          {
+            "text": "Viikingtien retket",
+            "correct": false
+          },
+          {
+            "text": "Berliinin muurin murtuminen",
+            "correct": true
+          },
+          {
+            "text": "Musta surma Euroopassa",
+            "correct": false
+          },
+          {
+            "text": "Toinen maailmansota",
+            "correct": true
+          },
+          {
+            "text": "Pyramideiden rakentaminen",
+            "correct": false
+          }
+        ],
+        "explanation": "1900-luvulle kuuluvat mm. ensimm?inen ja toinen maailmansota, Suomen itsen?istyminen, kuulento ja Berliinin muurin murtuminen."
+      }
+    ]
+  },
+  {
+    "id": "kieli-ja-kulttuuri",
+    "name": "Kieli ja kulttuuri",
+    "description": "Kirjallisuutta, musiikkia ja kielt?.",
+    "questions": [
+      {
+        "prompt": "Mitk? n?ist? ovat soittimia?",
+        "options": [
+          {
+            "text": "Viulu",
+            "correct": true
+          },
+          {
+            "text": "Sivellin",
+            "correct": false
+          },
+          {
+            "text": "Piano",
+            "correct": true
+          },
+          {
+            "text": "Paletti",
+            "correct": false
+          },
+          {
+            "text": "Huilu",
+            "correct": true
+          },
+          {
+            "text": "Teline",
+            "correct": false
+          },
+          {
+            "text": "Rummut",
+            "correct": true
+          },
+          {
+            "text": "Vernissa",
+            "correct": false
+          },
+          {
+            "text": "Kitara",
+            "correct": true
+          },
+          {
+            "text": "Kangas",
+            "correct": false
+          }
+        ],
+        "explanation": "Soittimia ovat viulu, piano, huilu, rummut ja kitara."
+      },
+      {
+        "prompt": "Mitk? n?ist? teoksista on kirjoittanut suomalainen kirjailija?",
+        "options": [
+          {
+            "text": "Tuntematon sotilas",
+            "correct": true
+          },
+          {
+            "text": "Sinuhe egyptil?inen",
+            "correct": true
+          },
+          {
+            "text": "Harry Potter ja viisasten kivi",
+            "correct": false
+          },
+          {
+            "text": "Seitsem?n veljest?",
+            "correct": true
+          },
+          {
+            "text": "Taru sormusten herrasta",
+            "correct": false
+          },
+          {
+            "text": "Kalevala",
+            "correct": true
+          },
+          {
+            "text": "1984",
+            "correct": false
+          },
+          {
+            "text": "Moominpeikko ja pyrst?t?hti",
+            "correct": true
+          },
+          {
+            "text": "Don Quijote",
+            "correct": false
+          },
+          {
+            "text": "Ylpeys ja ennakkoluulo",
+            "correct": false
+          }
+        ],
+        "explanation": "Suomalaisia teoksia/tekij?it?: Tuntematon sotilas (Linna), Sinuhe egyptil?inen (Waltari), Seitsem?n veljest? (Kivi), Kalevala (L?nnrot) ja Muumit (Jansson)."
+      }
+    ]
+  }
+]
