@@ -7,3 +7,7 @@ venv/
 *.log
 .DS_Store
 Thumbs.db
+
+smartpeli.db
+*.sqlite
+*.sqlite3

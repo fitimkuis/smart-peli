@@ -5,89 +5,60 @@
     <p class="eyebrow">Python web-projekti</p>
     <h1>Smart Peli</h1>
     <p class="lead">
-      Valitse kysymyspatteri. Jokaisessa kysymyksessä näet 10 vaihtoehtoa.
-      Valitse yksi vaihtoehto ja paljasta vastaus.
+      Luo huone, jaa linkki pelaajille ja pelatkaa omilta laitteiltanne.
+      Jokaisessa kysymyksessä näet 10 vaihtoehtoa. Valitse yksi vaihtoehto ja paljasta vastaus.
     </p>
   </section>
 
-  {% if game and not game.finished %}
+  {% if room and not room.finished %}
     <section class="card notice">
       <div>
         <h2>Kesken oleva peli</h2>
-        <p>
-          Patteri: <strong>{{ game.battery_name }}</strong>
-          {% if game.players and game.players|length > 1 %}
-            · {{ game.players|length }} pelaajaa
-          {% else %}
-            · Pisteet: {{ game.score }}
-          {% endif %}
-        </p>
+        <p>Patteri: <strong>{{ room.battery_name }}</strong> – Huone: <strong>{{ room.code }}</strong></p>
       </div>
       <div class="actions">
-        <a class="button primary" href="{{ url_for('play') }}">Jatka peliä</a>
+        <a class="button primary" href="{{ url_for('lobby') }}">Avaa huone</a>
         <form method="post" action="{{ url_for('reset') }}">
-          <button class="button ghost" type="submit">Aloita alusta</button>
+          <button class="button ghost" type="submit">Poistu huoneesta</button>
         </form>
       </div>
     </section>
   {% endif %}
 
   <section class="card">
-    <p class="eyebrow">Pelaajat</p>
-    <h2>Valitse pelaajien määrä</h2>
-    <p class="hint">1 = yksinpeli. 2–6 = vuoropeli samalta laitteelta (pass and play).</p>
-    <div class="player-setup">
+    <p class="eyebrow">Uusi peli</p>
+    <h2>Luo huone (2–8 pelaajaa)</h2>
+    <p class="hint">Jokainen pelaaja liittyy omalla laitteellaan linkillä ja omalla nimellään.</p>
+
+    <form method="post" action="{{ url_for('create_room') }}" class="player-setup">
       <label class="field">
         <span>Pelaajien määrä</span>
-        <select id="player-count" class="select-input">
-          {% for n in range(1, 7) %}
-            <option value="{{ n }}" {% if n == 1 %}selected{% endif %}>{{ n }}</option>
+        <select id="player-count" name="player_count" class="select-input">
+          {% for n in range(2, 9) %}
+            <option value="{{ n }}" {% if n == 2 %}selected{% endif %}>{{ n }}</option>
           {% endfor %}
         </select>
       </label>
+
       <div id="player-names" class="player-names">
-        {% for n in range(1, 7) %}
-          <label class="field player-name-field" data-player="{{ n }}" {% if n > 1 %}style="display:none"{% endif %}>
-            <span>Pelaaja {{ n }}</span>
-            <input class="text-input" type="text" id="player-name-{{ n }}" value="Pelaaja {{ n }}" maxlength="30">
+        {% for n in range(1, 9) %}
+          <label class="field player-name-field" data-player="{{ n }}" {% if n > 2 %}style="display:none"{% endif %}>
+            <span>Pelaaja {{ n }} (nimi)</span>
+            <input class="text-input" type="text" name="player_name_{{ n - 1 }}" id="player-name-{{ n }}" value="Pelaaja {{ n }}" maxlength="30">
           </label>
         {% endfor %}
       </div>
-    </div>
-  </section>
 
-  {% if batteries %}
-    <section class="card">
-      <p class="eyebrow">Satunnainen patteri</p>
-      {% if game and not game.finished %}
-        <h2>Nykyinen patteri</h2>
-        <p><strong>{{ batteries[0].name }}</strong> — {{ batteries[0].description }}</p>
-      {% else %}
-        <h2>Aloita peli</h2>
-        <p>Peli valitsee satunnaisen kysymyspatterin pelaamattomista pattereista.</p>
-        <form method="post" action="{{ url_for('start_game') }}" class="start-form">
-          <input type="hidden" name="player_count" value="1" class="player-count-input">
-          {% for n in range(1, 7) %}
-            <input type="hidden" name="player_name_{{ n - 1 }}" value="Pelaaja {{ n }}" class="player-name-input" data-player="{{ n }}">
-          {% endfor %}
-          <button class="button primary" type="submit">Aloita satunnainen patteri</button>
-        </form>
-      {% endif %}
-    </section>
-  {% else %}
-    <section class="card">
-      <h2>Kaikki patterit on pelattu</h2>
-      <p>Olet pelannut kaikki saatavilla olevat kysymyspatterit tässä istunnossa.</p>
-      <form method="post" action="{{ url_for('reset_played') }}">
-        <button class="button primary" type="submit">Palauta patterit näkyviin</button>
-      </form>
-    </section>
-  {% endif %}
+      <div class="actions">
+        <button class="button primary" type="submit">Luo huone ja aloita</button>
+      </div>
+    </form>
+  </section>
 
   {% if played_count > 0 %}
     <section class="card notice">
       <div>
-        <p class="meta">Pelattuja pattereita: {{ played_count }} / {{ total_count }}</p>
+        <p class="meta">Pelattuja pattereita tässä selaimessa: {{ played_count }} / {{ total_count }}</p>
       </div>
       <form method="post" action="{{ url_for('reset_played') }}">
         <button class="button ghost" type="submit">Nollaa pelatut</button>
@@ -99,31 +70,14 @@
     (function () {
       const countSelect = document.getElementById('player-count');
       const nameFields = Array.from(document.querySelectorAll('.player-name-field'));
-      const forms = Array.from(document.querySelectorAll('.start-form'));
-
       function sync() {
-        const count = parseInt(countSelect.value || '1', 10);
+        const count = parseInt(countSelect.value || '2', 10);
         nameFields.forEach((field) => {
           const n = parseInt(field.dataset.player, 10);
           field.style.display = n <= count ? '' : 'none';
         });
-        forms.forEach((form) => {
-          form.querySelector('.player-count-input').value = String(count);
-          nameFields.forEach((field) => {
-            const n = parseInt(field.dataset.player, 10);
-            const input = document.getElementById('player-name-' + n);
-            const hidden = form.querySelector('.player-name-input[data-player="' + n + '"]');
-            if (hidden && input) hidden.value = input.value || ('Pelaaja ' + n);
-          });
-        });
       }
-
       countSelect.addEventListener('change', sync);
-      nameFields.forEach((field) => {
-        const n = parseInt(field.dataset.player, 10);
-        const input = document.getElementById('player-name-' + n);
-        input.addEventListener('input', sync);
-      });
       sync();
     })();
   </script>

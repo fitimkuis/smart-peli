@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Liity peliin – Smart Peli{% endblock %}
+{% block content %}
+  <section class="card">
+    <p class="eyebrow">Liity huoneeseen</p>
+    <h1>Liity peliin</h1>
+
+    {% if not room %}
+      <p class="lead">{{ error or "Huonetta ei löytynyt." }}</p>
+      <a class="button primary" href="{{ url_for('index') }}">Etusivulle</a>
+    {% else %}
+      <p class="lead">Huonekoodi: <strong>{{ room.code }}</strong></p>
+      {% if error %}<p class="pill bad">{{ error }}</p>{% endif %}
+
+      <form method="post" action="{{ url_for('join_room_post', code=room.code) }}" class="player-setup">
+        <label class="field">
+          <span>Nimesi</span>
+          <input class="text-input" type="text" name="player_name" maxlength="30" placeholder="Kirjoita nimesi" required>
+        </label>
+
+        <label class="field">
+          <span>Valitse paikka (vapaa)</span>
+          <select class="select-input" name="slot">
+            <option value="">Automaattinen</option>
+            {% for player in room.players %}
+              {% if not player.joined %}
+                <option value="{{ loop.index0 }}">{{ player.name }} (vapaa)</option>
+              {% endif %}
+            {% endfor %}
+          </select>
+        </label>
+
+        <div class="actions">
+          <button class="button primary" type="submit">Liity peliin</button>
+        </div>
+      </form>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -4,89 +4,91 @@
   <section class="card">
     <div class="status-row">
       <div>
-        <p class="eyebrow">{{ battery.name }}</p>
+        <p class="eyebrow">{{ battery.name }} · Huone {{ room.code }}</p>
         <h1>Vastaus</h1>
-        <p class="turn-banner">Pelaaja: <strong>{{ last.player_name }}</strong></p>
+        <p class="turn-banner">Pelaaja: <strong>{{ last.player_name }}</strong>{% if my_index == last.answer.player_index %} (sinä){% endif %}</p>
       </div>
       <div class="score-box">
-        <span class="score-label">Pisteet yhteensä</span>
-        {% if players|length > 1 %}
-          <strong>{{ players[last.answer.player_index].score }}</strong>
-        {% else %}
-          <strong>{{ score }}</strong>
-        {% endif %}
+        <span class="score-label">Sinun pisteet</span>
+        <strong>{{ score }}</strong>
       </div>
     </div>
 
     <p class="question">{{ last.prompt }}</p>
 
-    <div class="result-summary">
-      {% if last.correct %}
-        <div class="pill good">Oikein! +1 piste</div>
-      {% else %}
-        <div class="pill bad">Väärin</div>
-        <div class="pill bad">Menetit kaikki pisteesi</div>
-        {% if players|length > 1 %}
+    {% if not can_see_answer %}
+      <p class="hint">{{ last.player_name }} vastasi. Odota seuraavaa vuoroa. (Näet vain oman vastauksesi.)</p>
+      <div class="actions">
+        <a class="button ghost" href="{{ url_for('play') }}">Päivitä</a>
+      </div>
+    {% else %}
+      <div class="result-summary">
+        {% if last.correct %}
+          <div class="pill good">Oikein! +1 piste</div>
+        {% else %}
+          <div class="pill bad">Väärin</div>
+          <div class="pill bad">Menetit kaikki pisteesi</div>
           <div class="pill bad">Menetit vuorosi tässä patterissa</div>
         {% endif %}
-      {% endif %}
-    </div>
+      </div>
 
-    <div class="options reveal">
-      {% for option in last.options %}
-        {% set idx = loop.index0 %}
-        {% set correct = option.correct %}
-        {% set selected = idx in last.selected %}
-        {% if selected and correct %}
-          {% set state = "correct-picked" %}
-          {% set label = "Valitsit – oikein" %}
-        {% elif selected and not correct %}
-          {% set state = "wrong-picked" %}
-          {% set label = "Valitsit – väärin" %}
+      <div class="options reveal">
+        {% for option in last.options %}
+          {% set idx = loop.index0 %}
+          {% set correct = option.correct %}
+          {% set selected = idx in last.selected %}
+          {% if selected and correct %}
+            {% set state = "correct-picked" %}
+            {% set label = "Valitsit – oikein" %}
+          {% elif selected and not correct %}
+            {% set state = "wrong-picked" %}
+            {% set label = "Valitsit – väärin" %}
+          {% else %}
+            {% set state = "neutral" %}
+            {% set label = "Et valinnut" %}
+          {% endif %}
+          <div class="option {{ state }}">
+            <span class="option-number">{{ loop.index }}</span>
+            <span class="option-text">{{ option.text }}</span>
+            <span class="option-badge">{{ label }}</span>
+          </div>
+        {% endfor %}
+      </div>
+
+      {% if last.explanation %}
+        <p class="explanation"><strong>Selitys:</strong> {{ last.explanation }}</p>
+      {% endif %}
+
+      <div class="actions">
+        {% if finished %}
+          <a class="button primary" href="{{ url_for('result') }}">Näytä lopputulos</a>
+        {% elif same_question_remaining %}
+          <a class="button primary" href="{{ url_for('next_question') }}">Seuraava pelaaja</a>
         {% else %}
-          {% set state = "neutral" %}
-          {% set label = "Et valinnut" %}
+          <a class="button primary" href="{{ url_for('next_question') }}">Seuraava kysymys</a>
         {% endif %}
-        <div class="option {{ state }}">
-          <span class="option-number">{{ loop.index }}</span>
-          <span class="option-text">{{ option.text }}</span>
-          <span class="option-badge">{{ label }}</span>
-        </div>
-      {% endfor %}
-    </div>
-
-    {% if last.explanation %}
-      <p class="explanation"><strong>Selitys:</strong> {{ last.explanation }}</p>
-    {% endif %}
-
-    <div class="actions">
-      {% if finished %}
-        <a class="button primary" href="{{ url_for('result') }}">Näytä lopputulos</a>
-      {% elif same_question_remaining %}
-        <a class="button primary" href="{{ url_for('next_question') }}">Seuraava pelaaja</a>
-      {% else %}
-        <a class="button primary" href="{{ url_for('next_question') }}">Seuraava kysymys</a>
-      {% endif %}
-      {% if not finished %}
-        <form method="post" action="{{ url_for('quit_battery') }}">
-          <button class="button ghost" type="submit">Lopeta tämä patteri</button>
-        </form>
-      {% endif %}
-      <a class="button ghost" href="{{ url_for('index') }}">Etusivulle</a>
-    </div>
-
-    {% if players|length > 1 %}
-      <div class="scoreboard">
-        <h2>Pelitilanne</h2>
-        <div class="scoreboard-list">
-          {% for player in players %}
-            <div class="scoreboard-item {% if player.eliminated_battery %}eliminated{% endif %}">
-              <span>{{ player.name }}{% if player.eliminated_battery %} (pois pelistä tässä patterissa){% endif %}</span>
-              <strong>{{ player.score }} pistettä</strong>
-            </div>
-          {% endfor %}
-        </div>
+        {% if not finished %}
+          <form method="post" action="{{ url_for('quit_battery') }}">
+            <button class="button ghost" type="submit">Lopeta tämä patteri</button>
+          </form>
+        {% endif %}
       </div>
     {% endif %}
+
+    <div class="scoreboard">
+      <h2>Pelitilanne</h2>
+      <div class="scoreboard-list">
+        {% for player in players %}
+          <div class="scoreboard-item {% if player.eliminated_battery %}eliminated{% endif %} {% if loop.index0 == my_index %}active{% endif %}">
+            <span>{{ player.name }}{% if loop.index0 == my_index %} (sinä){% endif %}{% if player.eliminated_battery %} (pois pelistä tässä patterissa){% endif %}</span>
+            <strong>{{ player.score }} pistettä</strong>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
   </section>
+
+  {% if not can_see_answer %}
+    <script>setTimeout(function(){ window.location.reload(); }, 3000);</script>
+  {% endif %}
 {% endblock %}

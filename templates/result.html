@@ -2,68 +2,54 @@
 {% block title %}Lopputulos – Smart Peli{% endblock %}
 {% block content %}
   <section class="card">
-    <p class="eyebrow">{{ battery.name }}</p>
+    <p class="eyebrow">{{ battery.name }} · Huone {{ room.code }}</p>
     <h1>Peli päättyi</h1>
 
-    {% if game.players|length > 1 %}
-      <p class="lead">Moninpeli – {{ game.players|length }} pelaajaa.</p>
-      <div class="scoreboard">
-        <h2>Tulostaulukko</h2>
-        <div class="scoreboard-list">
-          {% for player in game.players|sort(attribute='score', reverse=true) %}
-            <div class="scoreboard-item {% if loop.index0 == 0 %}winner{% endif %} {% if player.eliminated_battery %}eliminated{% endif %}">
-              <span>{{ loop.index }}. {{ player.name }}{% if player.eliminated_battery %} (pois pelistä tässä patterissa){% endif %}</span>
-              <strong>{{ player.score }} pistettä</strong>
-            </div>
-          {% endfor %}
-        </div>
+    <p class="lead">{{ room.players|length }} pelaajaa.</p>
+    <div class="scoreboard">
+      <h2>Tulostaulukko</h2>
+      <div class="scoreboard-list">
+        {% for player in room.players|sort(attribute='score', reverse=true) %}
+          <div class="scoreboard-item {% if loop.index0 == 0 %}winner{% endif %} {% if player.eliminated_battery %}eliminated{% endif %}">
+            <span>{{ loop.index }}. {{ player.name }}{% if loop.index0 == my_index %} (sinä){% endif %}{% if player.eliminated_battery %} (pois pelistä tässä patterissa){% endif %}</span>
+            <strong>{{ player.score }} pistettä</strong>
+          </div>
+        {% endfor %}
       </div>
-    {% else %}
-      <p class="lead">Sait {{ game.players[0].score }} pistettä.</p>
-      <div class="result-summary">
-        <div class="pill points">Patteri: {{ battery.name }}</div>
-        <div class="pill neutral">Kysymyksiä: {{ game.question_order|length }}</div>
-      </div>
-    {% endif %}
+    </div>
 
     <div class="history">
-      <h2>Vastaukset</h2>
-      {% for item in game.history %}
-        <details class="history-item">
-          <summary>
-            <span>{{ loop.index }}. {{ item.player_name }} – {{ item.prompt }}</span>
-            <span class="history-score">{% if item.result.perfect %}Oikein (+1){% else %}Väärin (pisteet nollattu){% endif %}</span>
-          </summary>
-          <div class="history-body">
-            <p><strong>Vastaus:</strong>
-              {% set ns = namespace(names=[]) %}
-              {% for idx in item.selected %}
-                {% set ns.names = ns.names + [item.options[idx].text] %}
-              {% endfor %}
-              {% if ns.names %}
-                {{ ns.names|join(', ') }}
-              {% else %}
-                (ei valintoja)
-              {% endif %}
-            </p>
-            <p><strong>Tulos:</strong> {% if item.result.perfect %}Oikein{% else %}Väärin{% endif %}</p>
-            {% if item.explanation %}
-              <p>{{ item.explanation }}</p>
-            {% endif %}
-          </div>
-        </details>
+      <h2>Omat vastauksesi</h2>
+      {% set ns = namespace(found=false) %}
+      {% for item in room.history %}
+        {% if item.player_index == my_index %}
+          {% set ns.found = true %}
+          <details class="history-item">
+            <summary>
+              <span>{{ loop.index }}. {{ item.prompt }}</span>
+              <span class="history-score">{% if item.result.perfect %}Oikein (+1){% else %}Väärin (pisteet nollattu){% endif %}</span>
+            </summary>
+            <div class="history-body">
+              <p><strong>Vastauksesi:</strong>
+                {% set ns2 = namespace(names=[]) %}
+                {% for idx in item.selected %}
+                  {% set ns2.names = ns2.names + [item.options[idx].text] %}
+                {% endfor %}
+                {% if ns2.names %}{{ ns2.names|join(', ') }}{% else %}(ei valintoja){% endif %}
+              </p>
+              <p><strong>Tulos:</strong> {% if item.result.perfect %}Oikein{% else %}Väärin{% endif %}</p>
+              {% if item.explanation %}<p>{{ item.explanation }}</p>{% endif %}
+            </div>
+          </details>
+        {% endif %}
       {% endfor %}
+      {% if not ns.found %}
+        <p class="hint">Et vastannut tähän patteriin.</p>
+      {% endif %}
     </div>
 
     <div class="actions">
-      <form method="post" action="{{ url_for('start_game') }}">
-        <input type="hidden" name="player_count" value="{{ game.players|length }}">
-        {% for player in game.players %}
-          <input type="hidden" name="player_name_{{ loop.index0 }}" value="{{ player.name }}">
-        {% endfor %}
-        <button class="button primary" type="submit">Seuraava satunnainen patteri</button>
-      </form>
-      <a class="button ghost" href="{{ url_for('index') }}">Etusivulle</a>
+      <a class="button primary" href="{{ url_for('index') }}">Uusi peli</a>
     </div>
   </section>
 {% endblock %}

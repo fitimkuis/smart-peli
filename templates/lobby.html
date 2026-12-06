@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Aula – Smart Peli{% endblock %}
+{% block content %}
+  <section class="card">
+    <p class="eyebrow">Pelihuone</p>
+    <h1>Aula</h1>
+    <p class="lead">Jaa linkki tai huonekoodi pelaajille. Jokainen liittyy omalla laitteellaan.</p>
+
+    <div class="result-summary">
+      <div class="pill points">Huonekoodi: {{ room.code }}</div>
+      <div class="pill neutral">Patteri: {{ room.battery_name }}</div>
+    </div>
+
+    <p><strong>Liittymislinkki:</strong></p>
+    <p><a href="{{ join_url }}">{{ join_url }}</a></p>
+
+    <div class="scoreboard">
+      <h2>Pelaajat</h2>
+      <div class="scoreboard-list">
+        {% for player in room.players %}
+          <div class="scoreboard-item {% if loop.index0 == player_index %}active{% endif %}">
+            <span>{{ player.name }}</span>
+            <strong>{% if player.joined %}Liittynyt{% else %}Odottaa liittymistä{% endif %}</strong>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="actions">
+      {% if player_index == 0 %}
+        <form method="post" action="{{ url_for('start_game') }}">
+          <button class="button primary" type="submit">Aloita peli</button>
+        </form>
+        <p class="hint">Voit aloittaa, kun pelaajat ovat liittyneet. (Jos joku puuttuu, peli merkitsee hänet liittyneeksi nimen perusteella.)</p>
+      {% else %}
+        <p class="hint">Odotetaan, että pelin luoja aloittaa pelin...</p>
+      {% endif %}
+      <a class="button ghost" href="{{ url_for('lobby') }}">Päivitä</a>
+    </div>
+  </section>
+
+  {% if not room.started %}
+    <script>
+      setTimeout(function () { window.location.reload(); }, 3000);
+    </script>
+  {% endif %}
+{% endblock %}

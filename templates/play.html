@@ -4,20 +4,15 @@
   <section class="card">
     <div class="status-row">
       <div>
-        <p class="eyebrow">{{ battery.name }}</p>
+        <p class="eyebrow">{{ battery.name }} · Huone {{ room.code }}</p>
         <h1>Kysymys {{ position }} / {{ total }}</h1>
         {% if players|length > 1 %}
-          <p class="turn-banner">Vuorossa: <strong>{{ players[current_player].name }}</strong></p>
+          <p class="turn-banner">Vuorossa: <strong>{{ players[current_player].name }}</strong>{% if is_my_turn %} (sinä){% endif %}</p>
         {% endif %}
       </div>
       <div class="score-box">
-        {% if players|length > 1 %}
-          <span class="score-label">Pelaajia pelissä</span>
-          <strong>{{ players|length }}</strong>
-        {% else %}
-          <span class="score-label">Pisteet</span>
-          <strong>{{ score }}</strong>
-        {% endif %}
+        <span class="score-label">Sinun pisteet</span>
+        <strong>{{ score }}</strong>
       </div>
     </div>
 
@@ -26,35 +21,37 @@
     </div>
 
     <p class="question">{{ question.prompt }}</p>
-    <p class="hint">
-      {% if players|length > 1 %}
-        {{ players[current_player].name }}, valitse yksi vaihtoehto. Älä näytä vastaustasi muille.
-      {% else %}
-        Valitse yksi vaihtoehto.
-      {% endif %}
-    </p>
 
-    <form method="post" action="{{ url_for('answer') }}">
-      <div class="options">
-        {% for option in question.options %}
-          {% set is_taken = loop.index0 in taken_options %}
-          <label class="option {% if is_taken %}taken{% endif %}">
-            <input type="radio" name="selected" value="{{ loop.index0 }}" required {% if is_taken %}disabled{% endif %}>
-            <span class="option-number">{{ loop.index }}</span>
-            <span class="option-text">{{ option.text }}</span>
-            {% if is_taken %}<span class="option-badge">Varattu</span>{% endif %}
-          </label>
-        {% endfor %}
-      </div>
-
+    {% if not is_my_turn %}
+      <p class="hint">Odota vuoroasi. Tämä sivu päivittyy automaattisesti.</p>
       <div class="actions">
-        <button class="button primary" type="submit">Paljasta vastaus</button>
-        <a class="button ghost" href="{{ url_for('index') }}">Keskeytä</a>
+        <a class="button ghost" href="{{ url_for('play') }}">Päivitä</a>
       </div>
-    </form>
-    <form method="post" action="{{ url_for('quit_battery') }}" class="actions" style="margin-top:8px;">
-      <button class="button ghost" type="submit">Lopeta tämä patteri</button>
-    </form>
+    {% else %}
+      <p class="hint">{{ players[current_player].name }}, valitse yksi vaihtoehto. Älä näytä vastaustasi muille.</p>
+
+      <form method="post" action="{{ url_for('answer') }}">
+        <div class="options">
+          {% for option in question.options %}
+            {% set is_taken = loop.index0 in taken_options %}
+            <label class="option {% if is_taken %}taken{% endif %}">
+              <input type="radio" name="selected" value="{{ loop.index0 }}" required {% if is_taken %}disabled{% endif %}>
+              <span class="option-number">{{ loop.index }}</span>
+              <span class="option-text">{{ option.text }}</span>
+              {% if is_taken %}<span class="option-badge">Varattu</span>{% endif %}
+            </label>
+          {% endfor %}
+        </div>
+
+        <div class="actions">
+          <button class="button primary" type="submit">Paljasta vastaus</button>
+          <a class="button ghost" href="{{ url_for('lobby') }}">Aulaan</a>
+        </div>
+      </form>
+      <form method="post" action="{{ url_for('quit_battery') }}" class="actions" style="margin-top:8px;">
+        <button class="button ghost" type="submit">Lopeta tämä patteri</button>
+      </form>
+    {% endif %}
 
     {% if players|length > 1 %}
       <div class="scoreboard">
@@ -64,6 +61,7 @@
             <div class="scoreboard-item {% if loop.index0 == current_player %}active{% endif %} {% if player.eliminated_battery %}eliminated{% endif %}">
               <span>
                 {{ player.name }}
+                {% if loop.index0 == my_index %}(sinä){% endif %}
                 {% if player.eliminated_battery %}(pois pelistä tässä patterissa){% endif %}
                 {% if not player.eliminated_battery and loop.index0 == current_player %}(vastaamassa){% endif %}
               </span>
@@ -74,4 +72,8 @@
       </div>
     {% endif %}
   </section>
+
+  {% if not is_my_turn %}
+    <script>setTimeout(function(){ window.location.reload(); }, 3000);</script>
+  {% endif %}
 {% endblock %}
