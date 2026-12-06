@@ -11,44 +11,42 @@
         <h2>Tulostaulukko</h2>
         <div class="scoreboard-list">
           {% for player in game.players|sort(attribute='score', reverse=true) %}
-            <div class="scoreboard-item {% if loop.index0 == 0 %}winner{% endif %}">
-              <span>{{ loop.index }}. {{ player.name }}</span>
-              <strong>{{ player.score }} / {{ player.max_score }}</strong>
+            <div class="scoreboard-item {% if loop.index0 == 0 %}winner{% endif %} {% if player.eliminated_battery %}eliminated{% endif %}">
+              <span>{{ loop.index }}. {{ player.name }}{% if player.eliminated_battery %} (pois pelistä tässä patterissa){% endif %}</span>
+              <strong>{{ player.score }} pistettä</strong>
             </div>
           {% endfor %}
         </div>
       </div>
     {% else %}
-      <p class="lead">Sait {{ game.score }} / {{ game.max_score }} pistettä.</p>
+      <p class="lead">Sait {{ game.players[0].score }} pistettä.</p>
       <div class="result-summary">
         <div class="pill points">Patteri: {{ battery.name }}</div>
         <div class="pill neutral">Kysymyksiä: {{ game.question_order|length }}</div>
-        {% if game.max_score > 0 %}
-          <div class="pill good">Tarkkuus: {{ ((game.score / game.max_score) * 100) | round(0) | int }} %</div>
-        {% endif %}
       </div>
     {% endif %}
 
     <div class="history">
-      <h2>Kysymyskohtainen yhteenveto</h2>
+      <h2>Vastaukset</h2>
       {% for item in game.history %}
         <details class="history-item">
           <summary>
-            <span>{{ loop.index }}. {{ item.prompt }}</span>
-            {% if game.players|length > 1 %}
-              <span class="history-score">katso pisteet</span>
-            {% else %}
-              <span class="history-score">{{ item.result.points }} / {{ item.result.max_points }}</span>
-            {% endif %}
+            <span>{{ loop.index }}. {{ item.player_name }} – {{ item.prompt }}</span>
+            <span class="history-score">{% if item.result.perfect %}Oikein (+1){% else %}Väärin (pisteet nollattu){% endif %}</span>
           </summary>
           <div class="history-body">
-            {% if game.players|length > 1 %}
-              {% for answer in item.answers %}
-                <p><strong>{{ answer.player_name }}:</strong> {{ answer.result.points }} / {{ answer.result.max_points }} (osumia {{ answer.result.hits }}, vääriä {{ answer.result.misses }}, puuttui {{ answer.result.missed_correct }})</p>
+            <p><strong>Vastaus:</strong>
+              {% set ns = namespace(names=[]) %}
+              {% for idx in item.selected %}
+                {% set ns.names = ns.names + [item.options[idx].text] %}
               {% endfor %}
-            {% else %}
-              <p>Osumat: {{ item.result.hits }} · Väärät valinnat: {{ item.result.misses }} · Puuttuvat oikeat: {{ item.result.missed_correct }}</p>
-            {% endif %}
+              {% if ns.names %}
+                {{ ns.names|join(', ') }}
+              {% else %}
+                (ei valintoja)
+              {% endif %}
+            </p>
+            <p><strong>Tulos:</strong> {% if item.result.perfect %}Oikein{% else %}Väärin{% endif %} (osumia {{ item.result.hits }}, vääriä {{ item.result.misses }}, puuttui {{ item.result.missed_correct }})</p>
             {% if item.explanation %}
               <p>{{ item.explanation }}</p>
             {% endif %}

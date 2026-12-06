@@ -5,81 +5,59 @@
     <div class="status-row">
       <div>
         <p class="eyebrow">{{ battery.name }}</p>
-        <h1>Tulos</h1>
+        <h1>Vastaus</h1>
+        <p class="turn-banner">Pelaaja: <strong>{{ last.player_name }}</strong></p>
       </div>
       <div class="score-box">
         <span class="score-label">Pisteet yhteensä</span>
-        <strong>{{ score }} / {{ max_score }}</strong>
+        {% if players|length > 1 %}
+          <strong>{{ players[last.answer.player_index].score }}</strong>
+        {% else %}
+          <strong>{{ score }} / {{ max_score }}</strong>
+        {% endif %}
       </div>
     </div>
 
     <p class="question">{{ last.prompt }}</p>
 
-    {% if players|length > 1 %}
-      <div class="player-results">
-        {% for answer in last.answers %}
-          <div class="player-result-card">
-            <div class="player-result-head">
-              <strong>{{ answer.player_name }}</strong>
-              <span class="pill points">{{ answer.result.points }} / {{ answer.result.max_points }} pistettä</span>
-            </div>
-            <div class="result-summary compact">
-              <div class="pill good">Osumia: {{ answer.result.hits }}</div>
-              <div class="pill bad">Vääriä: {{ answer.result.misses }}</div>
-              <div class="pill neutral">Puuttui: {{ answer.result.missed_correct }}</div>
-            </div>
-          </div>
-        {% endfor %}
-      </div>
-    {% else %}
-      <div class="result-summary">
-        <div class="pill good">Oikeita osumia: {{ last.result.hits }}</div>
-        <div class="pill bad">Vääriä valintoja: {{ last.result.misses }}</div>
-        <div class="pill neutral">Oikeita jäi valitsematta: {{ last.result.missed_correct }}</div>
-        <div class="pill points">Kierroksen pisteet: {{ last.result.points }} / {{ last.result.max_points }}</div>
-      </div>
-    {% endif %}
+    <div class="result-summary">
+      {% if last.correct %}
+        <div class="pill good">Oikein! +1 piste</div>
+      {% else %}
+        <div class="pill bad">Väärin</div>
+        <div class="pill bad">Menetit kaikki pisteesi</div>
+        {% if players|length > 1 %}
+          <div class="pill bad">Menetit vuorosi tässä patterissa</div>
+        {% endif %}
+      {% endif %}
+      <div class="pill neutral">Osumia: {{ last.result.hits }}</div>
+      <div class="pill neutral">Vääriä valintoja: {{ last.result.misses }}</div>
+      <div class="pill neutral">Oikeita jäi valitsematta: {{ last.result.missed_correct }}</div>
+    </div>
 
     <div class="options reveal">
       {% for option in last.options %}
         {% set idx = loop.index0 %}
         {% set correct = option.correct %}
-        {% if players|length > 1 %}
-          {% set ns = namespace(picked_by=[]) %}
-          {% for answer in last.answers %}
-            {% if idx in answer.selected %}
-              {% set ns.picked_by = ns.picked_by + [answer.player_name] %}
-            {% endif %}
-          {% endfor %}
-          <div class="option {% if correct %}correct-picked{% else %}neutral{% endif %}">
-            <span class="option-number">{{ loop.index }}</span>
-            <span class="option-text">{{ option.text }}</span>
-            <span class="option-badge">
-              {% if correct %}Oikea{% else %}Väärä{% endif %}
-              {% if ns.picked_by %} · Valitsi: {{ ns.picked_by|join(', ') }}{% endif %}
-            </span>
-          </div>
+        {% set selected = idx in last.selected %}
+        {% if correct and selected %}
+          {% set state = "correct-picked" %}
+          {% set label = "Oikein valittu" %}
+        {% elif correct and not selected %}
+          {% set state = "correct-missed" %}
+          {% set label = "Oikea vastaus" %}
+        {% elif not correct and selected %}
+          {% set state = "wrong-picked" %}
+          {% set label = "Väärin valittu" %}
         {% else %}
-          {% set selected = idx in last.selected %}
-          {% if correct and selected %}
-            {% set state = "correct-picked" %}
-            {% set label = "Oikein valittu" %}
-          {% elif correct and not selected %}
-            {% set state = "correct-missed" %}
-            {% set label = "Oikea vastaus" %}
-          {% elif not correct and selected %}
-            {% set state = "wrong-picked" %}
-            {% set label = "Väärin valittu" %}
-          {% else %}
-            {% set state = "neutral" %}
-            {% set label = "Ei valittu" %}
-          {% endif %}
-          <div class="option {{ state }}">
-            <span class="option-number">{{ loop.index }}</span>
-            <span class="option-text">{{ option.text }}</span>
-            <span class="option-badge">{{ label }}</span>
-          </div>
+          {% set state = "neutral" %}
+          {% set label = "Ei valittu" %}
         {% endif %}
+        <div class="option {{ state }}">
+          <span class="option-number">{{ loop.index }}</span>
+          <span class="option-text">{{ option.text }}</span>
+          <span class="option-badge">{{ label }}</span>
+        </div>
       {% endfor %}
     </div>
 
@@ -90,10 +68,26 @@
     <div class="actions">
       {% if finished %}
         <a class="button primary" href="{{ url_for('result') }}">Näytä lopputulos</a>
+      {% elif same_question_remaining %}
+        <a class="button primary" href="{{ url_for('next_question') }}">Seuraava pelaaja</a>
       {% else %}
         <a class="button primary" href="{{ url_for('next_question') }}">Seuraava kysymys</a>
       {% endif %}
       <a class="button ghost" href="{{ url_for('index') }}">Etusivulle</a>
     </div>
+
+    {% if players|length > 1 %}
+      <div class="scoreboard">
+        <h2>Pelitilanne</h2>
+        <div class="scoreboard-list">
+          {% for player in players %}
+            <div class="scoreboard-item {% if player.eliminated_battery %}eliminated{% endif %}">
+              <span>{{ player.name }}{% if player.eliminated_battery %} (pois pelistä tässä patterissa){% endif %}</span>
+              <strong>{{ player.score }} pistettä</strong>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
   </section>
 {% endblock %}

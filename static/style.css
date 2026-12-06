@@ -176,6 +176,7 @@ label.option:hover { border-color: #9fbda9; background: #fbfefb; }
 }
 .scoreboard-item.active { border-color: #8fc2a6; background: #f3faf6; }
 .scoreboard-item.winner { border-color: #d8b34a; background: #fff9df; }
+.scoreboard-item.eliminated { opacity: 0.7; background: #f9f3f2; border-color: #efc7c0; }
 .player-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
 .player-result-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #fbfaf6; }
 .player-result-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }

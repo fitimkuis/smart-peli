@@ -302,7 +302,7 @@
     "description": "Tunnista maat, meret ja maantieteelliset faktat.",
     "questions": [
       {
-        "prompt": "Mitk? n?ist? maista kuuluvat Pohjoismaihin?",
+        "prompt": "Mitkä näistä maista kuuluvat Pohjoismaihin?",
         "options": [
           {
             "text": "Suomi",
@@ -348,7 +348,7 @@
         "explanation": "Pohjoismaita ovat Suomi, Ruotsi, Norja, Tanska ja Islanti."
       },
       {
-        "prompt": "Mitk? n?ist? ovat jokia?",
+        "prompt": "Mitkä näistä ovat jokia?",
         "options": [
           {
             "text": "Tonava",
@@ -371,7 +371,7 @@
             "correct": true
           },
           {
-            "text": "V?limeri",
+            "text": "Välimeri",
             "correct": false
           },
           {
@@ -387,7 +387,7 @@
             "correct": true
           },
           {
-            "text": "Gr?nlanti",
+            "text": "Grönlanti",
             "correct": false
           }
         ],
@@ -398,10 +398,10 @@
   {
     "id": "historia",
     "name": "Historia",
-    "description": "Poimi oikeat historialliset v?itt?m?t ja henkil?t.",
+    "description": "Poimi oikeat historialliset väittämät ja henkilöt.",
     "questions": [
       {
-        "prompt": "Mitk? n?ist? henkil?ist? olivat Rooman valtakunnan johtajia tai keisareita?",
+        "prompt": "Mitkä näistä henkilöistä olivat Rooman valtakunnan johtajia tai keisareita?",
         "options": [
           {
             "text": "Julius Caesar",
@@ -447,10 +447,10 @@
         "explanation": "Rooman johtajia/keisareita olivat mm. Julius Caesar, Augustus, Nero, Trajanus ja Marcus Aurelius."
       },
       {
-        "prompt": "Mitk? n?ist? tapahtumista sijoittuvat 1900-luvulle?",
+        "prompt": "Mitkä näistä tapahtumista sijoittuvat 1900-luvulle?",
         "options": [
           {
-            "text": "Ensimm?inen maailmansota",
+            "text": "Ensimmäinen maailmansota",
             "correct": true
           },
           {
@@ -466,7 +466,7 @@
             "correct": false
           },
           {
-            "text": "Suomen itsen?istyminen",
+            "text": "Suomen itsenäistyminen",
             "correct": true
           },
           {
@@ -490,17 +490,17 @@
             "correct": false
           }
         ],
-        "explanation": "1900-luvulle kuuluvat mm. ensimm?inen ja toinen maailmansota, Suomen itsen?istyminen, kuulento ja Berliinin muurin murtuminen."
+        "explanation": "1900-luvulle kuuluvat mm. ensimmäinen ja toinen maailmansota, Suomen itsenäistyminen, kuulento ja Berliinin muurin murtuminen."
       }
     ]
   },
   {
     "id": "kieli-ja-kulttuuri",
     "name": "Kieli ja kulttuuri",
-    "description": "Kirjallisuutta, musiikkia ja kielt?.",
+    "description": "Kirjallisuutta, musiikkia ja kieltä.",
     "questions": [
       {
-        "prompt": "Mitk? n?ist? ovat soittimia?",
+        "prompt": "Mitkä näistä ovat soittimia?",
         "options": [
           {
             "text": "Viulu",
@@ -546,14 +546,14 @@
         "explanation": "Soittimia ovat viulu, piano, huilu, rummut ja kitara."
       },
       {
-        "prompt": "Mitk? n?ist? teoksista on kirjoittanut suomalainen kirjailija?",
+        "prompt": "Mitkä näistä teoksista on kirjoittanut suomalainen kirjailija?",
         "options": [
           {
             "text": "Tuntematon sotilas",
             "correct": true
           },
           {
-            "text": "Sinuhe egyptil?inen",
+            "text": "Sinuhe egyptiläinen",
             "correct": true
           },
           {
@@ -561,7 +561,7 @@
             "correct": false
           },
           {
-            "text": "Seitsem?n veljest?",
+            "text": "Seitsemän veljestä",
             "correct": true
           },
           {
@@ -577,7 +577,7 @@
             "correct": false
           },
           {
-            "text": "Moominpeikko ja pyrst?t?hti",
+            "text": "Moominpeikko ja pyrstötähti",
             "correct": true
           },
           {
@@ -589,7 +589,7 @@
             "correct": false
           }
         ],
-        "explanation": "Suomalaisia teoksia/tekij?it?: Tuntematon sotilas (Linna), Sinuhe egyptil?inen (Waltari), Seitsem?n veljest? (Kivi), Kalevala (L?nnrot) ja Muumit (Jansson)."
+        "explanation": "Suomalaisia teoksia/tekijöitä: Tuntematon sotilas (Linna), Sinuhe egyptiläinen (Waltari), Seitsemän veljestä (Kivi), Kalevala (Lönnrot) ja Muumit (Jansson)."
       }
     ]
   }

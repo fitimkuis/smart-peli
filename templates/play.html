@@ -7,16 +7,16 @@
         <p class="eyebrow">{{ battery.name }}</p>
         <h1>Kysymys {{ position }} / {{ total }}</h1>
         {% if players|length > 1 %}
-          <p class="turn-banner">Vuorossa: <strong>{{ players[current_player].name }}</strong> ({{ current_player + 1 }} / {{ players|length }})</p>
+          <p class="turn-banner">Vuorossa: <strong>{{ players[current_player].name }}</strong></p>
         {% endif %}
       </div>
       <div class="score-box">
         {% if players|length > 1 %}
-          <span class="score-label">Pelaajia</span>
+          <span class="score-label">Pelaajia pelissä</span>
           <strong>{{ players|length }}</strong>
         {% else %}
           <span class="score-label">Pisteet</span>
-          <strong>{{ score }} / {{ max_score }}</strong>
+          <strong>{{ score }}</strong>
         {% endif %}
       </div>
     </div>
@@ -46,7 +46,7 @@
       </div>
 
       <div class="actions">
-        <button class="button primary" type="submit">{% if players|length > 1 and current_player + 1 < players|length %}Lukitse vastaus{% else %}Paljasta vastaus{% endif %}</button>
+        <button class="button primary" type="submit">Paljasta vastaus</button>
         <a class="button ghost" href="{{ url_for('index') }}">Keskeytä</a>
       </div>
     </form>
@@ -56,9 +56,13 @@
         <h2>Pelitilanne</h2>
         <div class="scoreboard-list">
           {% for player in players %}
-            <div class="scoreboard-item {% if loop.index0 == current_player %}active{% endif %}">
-              <span>{{ player.name }}</span>
-              <strong>{{ player.score }} / {{ player.max_score }}</strong>
+            <div class="scoreboard-item {% if loop.index0 == current_player %}active{% endif %} {% if player.eliminated_battery %}eliminated{% endif %}">
+              <span>
+                {{ player.name }}
+                {% if player.eliminated_battery %}(pois pelistä tässä patterissa){% endif %}
+                {% if not player.eliminated_battery and loop.index0 == current_player %}(vastaamassa){% endif %}
+              </span>
+              <strong>{{ player.score }} pistettä</strong>
             </div>
           {% endfor %}
         </div>

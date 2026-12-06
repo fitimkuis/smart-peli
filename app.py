@@ -15,6 +15,14 @@ app = Flask(__name__)
 app.secret_key = "smart-peli-dev-secret"
 
 
+@app.after_request
+def ensure_utf8_charset(response):
+    content_type = response.headers.get("Content-Type", "")
+    if content_type.startswith("text/html") and "charset=" not in content_type.lower():
+        response.headers["Content-Type"] = "text/html; charset=utf-8"
+    return response
+
+
 def load_batteries() -> list[dict[str, Any]]:
     with DATA_FILE.open(encoding="utf-8") as handle:
         return json.load(handle)
@@ -59,23 +67,53 @@ def mark_battery_played(battery_id: str) -> None:
         session["played_batteries"] = played
 
 
-def question_score(selected: list[int], options: list[dict[str, Any]]) -> dict[str, int]:
+def question_score(selected: list[int], options: list[dict[str, Any]]) -> dict[str, int | bool]:
     correct_indexes = {i for i, option in enumerate(options) if option["correct"]}
     selected_indexes = set(selected)
     hits = len(correct_indexes & selected_indexes)
     misses = len(selected_indexes - correct_indexes)
     missed_correct = len(correct_indexes - selected_indexes)
     total_correct = len(correct_indexes)
-    # Pisteet: osuma +1, väärä valinta -1, minimi 0.
-    points = max(0, hits - misses)
+    perfect = misses == 0 and missed_correct == 0 and total_correct > 0
+    # Pisteytys: täysin oikein = +1 piste, muuten pelaaja menettää kaikki pisteensä.
+    points = 1 if perfect else 0
     return {
         "hits": hits,
         "misses": misses,
         "missed_correct": missed_correct,
         "total_correct": total_correct,
         "points": points,
-        "max_points": total_correct,
+        "max_points": 1,
+        "perfect": perfect,
     }
+
+
+def eligible_player_indexes(game: dict[str, Any], for_question: bool = False) -> list[int]:
+    players = game.get("players", [])
+    answered = {a.get("player_index") for a in game.get("question_answers", [])}
+    result: list[int] = []
+    for idx, player in enumerate(players):
+        if player.get("eliminated_battery"):
+            continue
+        if for_question and idx in answered:
+            continue
+        result.append(idx)
+    return result
+
+
+def next_eligible_player(game: dict[str, Any], after_index: int = -1) -> int | None:
+    players = game.get("players", [])
+    answered = {a.get("player_index") for a in game.get("question_answers", [])}
+    total = len(players)
+    for offset in range(1, total + 1):
+        idx = (after_index + offset) % total
+        player = players[idx]
+        if player.get("eliminated_battery"):
+            continue
+        if idx in answered:
+            continue
+        return idx
+    return None
 
 
 @app.get("/")
@@ -124,7 +162,9 @@ def start_game():
     for i in range(player_count):
         raw_name = (request.form.get(f"player_name_{i}") or "").strip()
         name = raw_name[:30] if raw_name else f"Pelaaja {i + 1}"
-        players.append({"name": name, "score": 0, "max_score": 0})
+        players.append(
+            {"name": name, "score": 0, "max_score": 0, "eliminated_battery": False}
+        )
 
     question_order = list(range(len(battery["questions"])))
     random.shuffle(question_order)
@@ -159,10 +199,30 @@ def play():
         return redirect(url_for("result"))
 
     players = game.get("players", [])
+
+    # Jos kukaan ei ole enää mukana tässä patterissa, lopeta.
+    if players and not any(not p.get("eliminated_battery") for p in players):
+        game["finished"] = True
+        session["game"] = game
+        return redirect(url_for("result"))
+
+    # Valitse seuraava pelaaja, joka ei ole vastannut tähän kysymykseen
+    # eikä ole pudonnut patterista.
     current_player = int(game.get("current_player", 0))
-    if current_player >= len(players):
-        current_player = 0
-        game["current_player"] = 0
+    answered = {a.get("player_index") for a in game.get("question_answers", [])}
+    if (
+        current_player >= len(players)
+        or players[current_player].get("eliminated_battery")
+        or current_player in answered
+    ):
+        nxt = next_eligible_player(game, after_index=current_player - 1)
+        if nxt is None:
+            # Kaikki kelvolliset ovat vastanneet tähän kysymykseen.
+            session["game"] = game
+            return redirect(url_for("next_question"))
+        current_player = nxt
+        game["current_player"] = current_player
+        session["game"] = game
 
     question = battery["questions"][order[position]]
     total = len(order)
@@ -194,11 +254,17 @@ def answer():
 
     players = game.get("players", [])
     if not players:
-        players = [{"name": "Pelaaja 1", "score": 0, "max_score": 0}]
+        players = [{"name": "Pelaaja 1", "score": 0, "max_score": 0, "eliminated_battery": False}]
         game["players"] = players
+
     current_player = int(game.get("current_player", 0))
-    if current_player >= len(players):
-        current_player = 0
+    if current_player < 0 or current_player >= len(players):
+        return redirect(url_for("play"))
+
+    # Estä uudelleenvastaus / pudonneen pelaajan vastaus.
+    answered = {a.get("player_index") for a in game.get("question_answers", [])}
+    if current_player in answered or players[current_player].get("eliminated_battery"):
+        return redirect(url_for("play"))
 
     question = battery["questions"][order[position]]
     selected = []
@@ -212,56 +278,69 @@ def answer():
     selected = sorted(set(selected))
 
     result = question_score(selected, question["options"])
-    answers = list(game.get("question_answers", []))
-    # Korvaa saman pelaajan vastaus, jos sivu lähetetään uudelleen.
-    answers = [a for a in answers if a.get("player_index") != current_player]
-    answers.append(
-        {
-            "player_index": current_player,
-            "player_name": players[current_player]["name"],
-            "selected": selected,
-            "result": result,
-        }
-    )
-    answers.sort(key=lambda item: item.get("player_index", 0))
-    game["question_answers"] = answers
+    is_correct = bool(result.get("perfect"))
 
-    # Jos kaikki pelaajat ovat vastanneet, lukitaan kierros.
-    if len(answers) < len(players):
-        game["current_player"] = current_player + 1
-        session["game"] = game
-        return redirect(url_for("play"))
+    # Pisteytys: oikein +1 piste, väärin nollaa kaikki aiemmat pisteet.
+    if is_correct:
+        players[current_player]["score"] = int(players[current_player].get("score", 0)) + 1
+    else:
+        players[current_player]["score"] = 0
+        players[current_player]["eliminated_battery"] = True
 
-    # Laske pisteet kaikille pelaajille.
-    for entry in answers:
-        idx = entry["player_index"]
-        if 0 <= idx < len(players):
-            players[idx]["score"] = int(players[idx].get("score", 0)) + int(
-                entry["result"]["points"]
-            )
-            players[idx]["max_score"] = int(players[idx].get("max_score", 0)) + int(
-                entry["result"]["max_points"]
-            )
+    players[current_player]["max_score"] = int(players[current_player].get("max_score", 0)) + 1
 
     # Yhden pelaajan yhteensopivuuskentät.
     if len(players) == 1:
         game["score"] = players[0]["score"]
         game["max_score"] = players[0]["max_score"]
 
-    history_entry = {
+    answer_entry = {
+        "player_index": current_player,
+        "player_name": players[current_player]["name"],
+        "selected": selected,
+        "result": result,
+        "correct": is_correct,
+        "eliminated_now": (not is_correct),
+    }
+
+    answers = list(game.get("question_answers", []))
+    answers = [a for a in answers if a.get("player_index") != current_player]
+    answers.append(answer_entry)
+    answers.sort(key=lambda item: item.get("player_index", 0))
+    game["question_answers"] = answers
+
+    # Tallenna vastauksen paljastus (vain tämän pelaajan vastaus näkyy).
+    last_result = {
         "prompt": question["prompt"],
         "options": question["options"],
         "explanation": question.get("explanation", ""),
-        "answers": answers,
-        # Yhteensopivuus vanhalle yhden pelaajan näkymälle.
-        "selected": answers[0]["selected"] if answers else [],
-        "result": answers[0]["result"] if answers else question_score([], question["options"]),
+        "answer": answer_entry,
+        "answers": [answer_entry],
+        "selected": selected,
+        "result": result,
+        "player_name": players[current_player]["name"],
+        "correct": is_correct,
+        "eliminated_now": (not is_correct),
     }
-    game["history"].append(history_entry)
-    game["position"] = position + 1
-    game["current_player"] = 0
-    game["question_answers"] = []
-    game["last_result"] = history_entry
+    game["last_result"] = last_result
+
+    # Lisää historian merkintä (yksi rivi per vastaus) tulossivua varten.
+    history = list(game.get("history", []))
+    history.append(
+        {
+            "prompt": question["prompt"],
+            "options": question["options"],
+            "explanation": question.get("explanation", ""),
+            "answers": [answer_entry],
+            "selected": selected,
+            "result": result,
+            "player_name": players[current_player]["name"],
+        }
+    )
+    game["history"] = history
+
+    # Merkitse tämä pelaaja käsitellyksi tässä kysymyksessä.
+    game["current_player"] = current_player
     session["game"] = game
     return redirect(url_for("reveal"))
 
@@ -279,8 +358,19 @@ def reveal():
 
     position = int(game.get("position", 0))
     total = len(game.get("question_order", []))
-    finished = position >= total
     players = game.get("players", [])
+    current_player = int(game.get("current_player", 0))
+
+    # Onko samaan kysymykseen vielä vastaamattomia (ei-pudonneita) pelaajia?
+    nxt_same = next_eligible_player(game, after_index=current_player)
+    same_question_remaining = nxt_same is not None
+
+    # Jos sama kysymys jatkuu, ei olla valmiita. Jos ei, tarkista onko seuraavaa kysymystä.
+    next_position = position if same_question_remaining else position + 1
+    has_next_question = next_position < total
+    any_eligible_left = any(not p.get("eliminated_battery") for p in players) if players else True
+    finished = (not same_question_remaining and not has_next_question) or (not any_eligible_left)
+
     return render_template(
         "reveal.html",
         battery=battery,
@@ -291,6 +381,7 @@ def reveal():
         score=game.get("score", 0),
         max_score=game.get("max_score", 0),
         finished=finished,
+        same_question_remaining=same_question_remaining,
     )
 
 
@@ -299,14 +390,36 @@ def next_question():
     game = ensure_game()
     if not game.get("battery_id"):
         return redirect(url_for("index"))
+
     position = int(game.get("position", 0))
     total = len(game.get("question_order", []))
-    if position >= total:
+    players = game.get("players", [])
+    current_player = int(game.get("current_player", 0))
+
+    # Jos samaan kysymykseen on vielä vastaamattomia kelvollisia pelaajia, jatka samaa kysymystä.
+    nxt_same = next_eligible_player(game, after_index=current_player)
+    if nxt_same is not None:
+        game["current_player"] = nxt_same
+        session["game"] = game
+        return redirect(url_for("play"))
+
+    # Kysymys valmis -> siirry seuraavaan.
+    game["position"] = position + 1
+    game["question_answers"] = []
+    # Seuraavan kysymyksen aloittaa seuraava kelvollinen pelaaja.
+    nxt = next_eligible_player(game, after_index=-1)
+    if nxt is None:
+        # Ei ketään jäljellä (kaikki pudonneet) tai ei pelaajia.
         game["finished"] = True
         session["game"] = game
         return redirect(url_for("result"))
-    game["current_player"] = 0
-    game["question_answers"] = []
+
+    if int(game.get("position", 0)) >= total:
+        game["finished"] = True
+        session["game"] = game
+        return redirect(url_for("result"))
+
+    game["current_player"] = nxt
     session["game"] = game
     return redirect(url_for("play"))
 
