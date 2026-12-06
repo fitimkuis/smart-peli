@@ -415,7 +415,8 @@ def answer():
         return redirect(url_for("play"))
 
     result = question_score(selected, question["options"])
-    is_correct = bool(result.get("perfect"))
+    correct_indexes = {i for i, option in enumerate(question["options"]) if option["correct"]}
+    is_correct = len(selected) == 1 and selected[0] in correct_indexes
 
     if is_correct:
         players[current_player]["score"] = int(players[current_player].get("score", 0)) + 1
@@ -423,6 +424,9 @@ def answer():
         players[current_player]["score"] = 0
         players[current_player]["eliminated_battery"] = True
     players[current_player]["max_score"] = int(players[current_player].get("max_score", 0)) + 1
+
+    result["perfect"] = is_correct
+    result["points"] = 1 if is_correct else 0
 
     answer_entry = {
         "player_index": current_player,
@@ -492,9 +496,9 @@ def reveal():
         question = battery["questions"][order[position]] if position < len(order) else None
         taken = {idx for ans in room.get("question_answers", []) for idx in ans.get("selected", [])}
         correct_indexes = {i for i, o in enumerate(question["options"]) if o["correct"]} if question else set()
-        correct_already_found = bool(correct_indexes & taken)
+        all_correct_found = correct_indexes.issubset(taken) if correct_indexes else False
         options_left = question and len(taken) < len(question["options"])
-        if correct_already_found or not options_left:
+        if all_correct_found or not options_left:
             same_question_remaining = False
 
     next_position = position if same_question_remaining else position + 1
@@ -546,9 +550,9 @@ def next_question():
         question = battery["questions"][order[position]] if battery and position < len(order) else None
         taken = {idx for ans in room.get("question_answers", []) for idx in ans.get("selected", [])}
         correct_indexes = {i for i, o in enumerate(question["options"]) if o["correct"]} if question else set()
-        correct_already_found = bool(correct_indexes & taken)
+        all_correct_found = correct_indexes.issubset(taken) if correct_indexes else False
         options_left = question and len(taken) < len(question["options"])
-        if (not correct_already_found) and options_left:
+        if (not all_correct_found) and options_left:
             room["current_player"] = nxt_same
             save_room(room)
             return redirect(url_for("play"))
