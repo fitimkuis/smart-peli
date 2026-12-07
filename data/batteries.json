@@ -3231,5 +3231,2125 @@
       }
     ],
     "level": 3
+  },
+  {
+    "id": "l1-paakaupungit",
+    "name": "Pääkaupungit",
+    "level": 1,
+    "questions": [
+      {
+        "prompt": "Mikä on kyseisen maan pääkaupunki? Valitse oikeat parit.",
+        "explanation": "Pääkaupungit: Helsinki, Oslo, Tallinna, Riika, Reykjavik ja Pariisi.",
+        "options": [
+          {
+            "text": "Suomi – Helsinki",
+            "correct": true
+          },
+          {
+            "text": "Ruotsi – Göteborg",
+            "correct": false
+          },
+          {
+            "text": "Norja – Oslo",
+            "correct": true
+          },
+          {
+            "text": "Tanska – Aarhus",
+            "correct": false
+          },
+          {
+            "text": "Viro – Tallinna",
+            "correct": true
+          },
+          {
+            "text": "Latvia – Riika",
+            "correct": true
+          },
+          {
+            "text": "Liettua – Kaunas",
+            "correct": false
+          },
+          {
+            "text": "Islanti – Reykjavik",
+            "correct": true
+          },
+          {
+            "text": "Saksa – München",
+            "correct": false
+          },
+          {
+            "text": "Ranska – Pariisi",
+            "correct": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l1-vari-sekoitus",
+    "name": "Värien sekoitukset",
+    "level": 1,
+    "questions": [
+      {
+        "prompt": "Mitkä värisekoitukset pitävät paikkansa?",
+        "explanation": "Perusvärien sekoitukset antavat toissijaisia värejä kuten vihreän, oranssin ja violetin.",
+        "options": [
+          {
+            "text": "Sininen + keltainen = vihreä",
+            "correct": true
+          },
+          {
+            "text": "Punainen + sininen = oranssi",
+            "correct": false
+          },
+          {
+            "text": "Punainen + keltainen = oranssi",
+            "correct": true
+          },
+          {
+            "text": "Musta + valkoinen = harmaa",
+            "correct": true
+          },
+          {
+            "text": "Sininen + punainen = violetti",
+            "correct": true
+          },
+          {
+            "text": "Keltainen + valkoinen = musta",
+            "correct": false
+          },
+          {
+            "text": "Punainen + valkoinen = pinkki",
+            "correct": true
+          },
+          {
+            "text": "Sininen + vihreä = punainen",
+            "correct": false
+          },
+          {
+            "text": "Keltainen + punainen = ruskea",
+            "correct": false
+          },
+          {
+            "text": "Vihreä + punainen = ruskea sävy",
+            "correct": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l1-elaimet",
+    "name": "Eläinten nimet",
+    "level": 1,
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat nisäkkäitä?",
+        "explanation": "Nisäkkäitä ovat muun muassa koira, kissa, hevonen, valas ja lehmä.",
+        "options": [
+          {
+            "text": "Koira",
+            "correct": true
+          },
+          {
+            "text": "Hauki",
+            "correct": false
+          },
+          {
+            "text": "Kissa",
+            "correct": true
+          },
+          {
+            "text": "Varis",
+            "correct": false
+          },
+          {
+            "text": "Hevonen",
+            "correct": true
+          },
+          {
+            "text": "Sammakko",
+            "correct": false
+          },
+          {
+            "text": "Valas",
+            "correct": true
+          },
+          {
+            "text": "Kärme",
+            "correct": false
+          },
+          {
+            "text": "Lehmä",
+            "correct": true
+          },
+          {
+            "text": "Mehiläinen",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l1-viikonpaivat",
+    "name": "Viikonpäivät",
+    "level": 1,
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat viikonpäiviä suomeksi?",
+        "explanation": "Viikonpäivät ovat maanantai, tiistai, keskiviikko, torstai, perjantai, lauantai ja sunnuntai.",
+        "options": [
+          {
+            "text": "Maanantai",
+            "correct": true
+          },
+          {
+            "text": "Keskiviikko",
+            "correct": true
+          },
+          {
+            "text": "Huhtikuu",
+            "correct": false
+          },
+          {
+            "text": "Lauantai",
+            "correct": true
+          },
+          {
+            "text": "Tammikuu",
+            "correct": false
+          },
+          {
+            "text": "Perjantai",
+            "correct": true
+          },
+          {
+            "text": "Syyskuu",
+            "correct": false
+          },
+          {
+            "text": "Sunnuntai",
+            "correct": true
+          },
+          {
+            "text": "Toukokuu",
+            "correct": false
+          },
+          {
+            "text": "Tiistai",
+            "correct": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l1-matikka",
+    "name": "Helppo matematiikka",
+    "level": 1,
+    "questions": [
+      {
+        "prompt": "Mitkä laskut ovat oikein?",
+        "explanation": "Peruslaskut: 2+2=4, 10-4=6, 6/2=3, 8-3=5, 9+1=10.",
+        "options": [
+          {
+            "text": "2 + 2 = 4",
+            "correct": true
+          },
+          {
+            "text": "5 + 3 = 9",
+            "correct": false
+          },
+          {
+            "text": "10 - 4 = 6",
+            "correct": true
+          },
+          {
+            "text": "3 x 3 = 6",
+            "correct": false
+          },
+          {
+            "text": "6 / 2 = 3",
+            "correct": true
+          },
+          {
+            "text": "7 + 5 = 11",
+            "correct": false
+          },
+          {
+            "text": "8 - 3 = 5",
+            "correct": true
+          },
+          {
+            "text": "4 x 2 = 10",
+            "correct": false
+          },
+          {
+            "text": "9 + 1 = 10",
+            "correct": true
+          },
+          {
+            "text": "12 - 5 = 6",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l1-ruoka",
+    "name": "Ruoka-aineet",
+    "level": 1,
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat hedelmiä?",
+        "explanation": "Hedelmiä ovat esimerkiksi omena, banaani, appelsiini, mansikka ja päärynä.",
+        "options": [
+          {
+            "text": "Omena",
+            "correct": true
+          },
+          {
+            "text": "Porkkana",
+            "correct": false
+          },
+          {
+            "text": "Banaani",
+            "correct": true
+          },
+          {
+            "text": "Peruna",
+            "correct": false
+          },
+          {
+            "text": "Appelsiini",
+            "correct": true
+          },
+          {
+            "text": "Sipuli",
+            "correct": false
+          },
+          {
+            "text": "Mansikka",
+            "correct": true
+          },
+          {
+            "text": "Kurpitsa",
+            "correct": false
+          },
+          {
+            "text": "Päärynä",
+            "correct": true
+          },
+          {
+            "text": "Kaali",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l1-keho",
+    "name": "Ihmiskeho",
+    "level": 1,
+    "questions": [
+      {
+        "prompt": "Mitkä kuuluvat ihmisen aisteihin?",
+        "explanation": "Perinteiset viisi aistia ovat näkö, kuulo, haju, maku ja tunto.",
+        "options": [
+          {
+            "text": "Näkö",
+            "correct": true
+          },
+          {
+            "text": "Ajattelu",
+            "correct": false
+          },
+          {
+            "text": "Kuulo",
+            "correct": true
+          },
+          {
+            "text": "Muisti",
+            "correct": false
+          },
+          {
+            "text": "Haju",
+            "correct": true
+          },
+          {
+            "text": "Uni",
+            "correct": false
+          },
+          {
+            "text": "Maku",
+            "correct": true
+          },
+          {
+            "text": "Tasapaino",
+            "correct": false
+          },
+          {
+            "text": "Tunto",
+            "correct": true
+          },
+          {
+            "text": "Puhe",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l1-suomi",
+    "name": "Suomi-perustietoja",
+    "level": 1,
+    "questions": [
+      {
+        "prompt": "Mitkä väittämät Suomesta pitävät paikkansa?",
+        "explanation": "Suomi: Helsinki, itsenäisyys 6.12., euro, naapurimaita mm. Ruotsi ja Viro.",
+        "options": [
+          {
+            "text": "Pääkaupunki on Helsinki",
+            "correct": true
+          },
+          {
+            "text": "Valuutta on kruunu",
+            "correct": false
+          },
+          {
+            "text": "Itsenäisyyspäivä on 6.12.",
+            "correct": true
+          },
+          {
+            "text": "Naapurimaa on Espanja",
+            "correct": false
+          },
+          {
+            "text": "Suomessa on paljon järviä",
+            "correct": true
+          },
+          {
+            "text": "Virallinen kieli on vain ruotsi",
+            "correct": false
+          },
+          {
+            "text": "Presidentti valitaan vaaleilla",
+            "correct": true
+          },
+          {
+            "text": "Suomi sijaitsee Afrikassa",
+            "correct": false
+          },
+          {
+            "text": "Euro on valuutta",
+            "correct": true
+          },
+          {
+            "text": "Pohjoinen maa",
+            "correct": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l1-kellonaika",
+    "name": "Kellonajat",
+    "level": 1,
+    "questions": [
+      {
+        "prompt": "Mitkä ajanilmaukset ovat oikein?",
+        "explanation": "Ajan perusyksiköt: 60 s = 1 min, 60 min = 1 h, 24 h = vuorokausi, 7 päivää = viikko.",
+        "options": [
+          {
+            "text": "60 sekuntia = 1 minuutti",
+            "correct": true
+          },
+          {
+            "text": "100 minuuttia = 1 tunti",
+            "correct": false
+          },
+          {
+            "text": "24 tuntia = 1 vuorokausi",
+            "correct": true
+          },
+          {
+            "text": "30 päivää = 1 vuosi",
+            "correct": false
+          },
+          {
+            "text": "7 päivää = 1 viikko",
+            "correct": true
+          },
+          {
+            "text": "10 kuukautta = 1 vuosi",
+            "correct": false
+          },
+          {
+            "text": "12 kuukautta = 1 vuosi",
+            "correct": true
+          },
+          {
+            "text": "60 minuuttia = 1 tunti",
+            "correct": true
+          },
+          {
+            "text": "5 päivää = 1 viikko",
+            "correct": false
+          },
+          {
+            "text": "360 päivää = tasan 1 vuosi aina",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l1-saa",
+    "name": "Sää ja vuodenajat",
+    "level": 1,
+    "questions": [
+      {
+        "prompt": "Mitkä väittämät ovat yleensä totta Suomessa?",
+        "explanation": "Suomessa on neljä vuodenaikaa: kevät, kesä, syksy ja talvi.",
+        "options": [
+          {
+            "text": "Talvella voi sataa lunta",
+            "correct": true
+          },
+          {
+            "text": "Kesällä on yleensä kylmintä",
+            "correct": false
+          },
+          {
+            "text": "Keväällä lumi sulaa",
+            "correct": true
+          },
+          {
+            "text": "Syksyllä lehdet putoavat",
+            "correct": true
+          },
+          {
+            "text": "Joulukuu on kesäkuukausi",
+            "correct": false
+          },
+          {
+            "text": "Heinäkuu on kesällä",
+            "correct": true
+          },
+          {
+            "text": "Tammikuu on usein kylmä",
+            "correct": true
+          },
+          {
+            "text": "Maaliskuu on aina kuumin",
+            "correct": false
+          },
+          {
+            "text": "Syksy tulee kesän jälkeen",
+            "correct": true
+          },
+          {
+            "text": "Vuodessa on neljä vuodenaikaa",
+            "correct": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l1-kotielaimet",
+    "name": "Kotieläimet",
+    "level": 1,
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat yleisiä kotieläimiä?",
+        "explanation": "Yleisiä kotieläimiä ovat koira, kissa, kana, lammas ja hevonen.",
+        "options": [
+          {
+            "text": "Koira",
+            "correct": true
+          },
+          {
+            "text": "Leijona",
+            "correct": false
+          },
+          {
+            "text": "Kissa",
+            "correct": true
+          },
+          {
+            "text": "Hai",
+            "correct": false
+          },
+          {
+            "text": "Kana",
+            "correct": true
+          },
+          {
+            "text": "Karhu",
+            "correct": false
+          },
+          {
+            "text": "Lammas",
+            "correct": true
+          },
+          {
+            "text": "Kotka",
+            "correct": false
+          },
+          {
+            "text": "Hevonen",
+            "correct": true
+          },
+          {
+            "text": "Hirvi",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l1-liikenne",
+    "name": "Liikennesäännöt",
+    "level": 1,
+    "questions": [
+      {
+        "prompt": "Mitkä väittämät liikenteestä ovat oikein?",
+        "explanation": "Perusliikennesäännöt: punainen pysäyttää, vihreä antaa luvan, stop vaatii pysähtymisen.",
+        "options": [
+          {
+            "text": "Punainen valo tarkoittaa pysähdy",
+            "correct": true
+          },
+          {
+            "text": "Vihreä tarkoittaa aja",
+            "correct": true
+          },
+          {
+            "text": "Keltainen on aina sama kuin vihreä",
+            "correct": false
+          },
+          {
+            "text": "Suojatiellä väistetään jalankulkijaa",
+            "correct": true
+          },
+          {
+            "text": "Turvavyö on turha",
+            "correct": false
+          },
+          {
+            "text": "Pyöräilijällä kannattaa käyttää kypärää",
+            "correct": true
+          },
+          {
+            "text": "Punaisella saa ajaa aina",
+            "correct": false
+          },
+          {
+            "text": "Stop-merkki tarkoittaa pysähdytä",
+            "correct": true
+          },
+          {
+            "text": "Autoa saa ajaa ilman ajokorttia",
+            "correct": false
+          },
+          {
+            "text": "Liikennevaloissa on kolme väriä",
+            "correct": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l1-kouluaineet",
+    "name": "Kouluaineet",
+    "level": 1,
+    "questions": [
+      {
+        "prompt": "Mitkä näistä ovat tyypillisiä kouluaineita?",
+        "explanation": "Kouluaineita ovat mm. matematiikka, historia, liikunta, äidinkieli ja musiikki.",
+        "options": [
+          {
+            "text": "Matematiikka",
+            "correct": true
+          },
+          {
+            "text": "Nukkuminen",
+            "correct": false
+          },
+          {
+            "text": "Historia",
+            "correct": true
+          },
+          {
+            "text": "Ruokailu",
+            "correct": false
+          },
+          {
+            "text": "Liikunta",
+            "correct": true
+          },
+          {
+            "text": "Pelaaminen",
+            "correct": false
+          },
+          {
+            "text": "Äidinkieli",
+            "correct": true
+          },
+          {
+            "text": "Television katselu",
+            "correct": false
+          },
+          {
+            "text": "Musiikki",
+            "correct": true
+          },
+          {
+            "text": "Ostos",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l2-maantieto",
+    "name": "Euroopan maantieto",
+    "level": 2,
+    "questions": [
+      {
+        "prompt": "Mitkä väittämät Euroopasta ovat totta?",
+        "explanation": "Euroopan maantietoa: Rein, Donau, Alpit, Välimeri, Brexit.",
+        "options": [
+          {
+            "text": "Rein virtaa Saksassa",
+            "correct": true
+          },
+          {
+            "text": "Alpit ovat vain Suomessa",
+            "correct": false
+          },
+          {
+            "text": "Donau virtaa usean maan läpi",
+            "correct": true
+          },
+          {
+            "text": "Islanti kuuluu Etelä-Eurooppaan",
+            "correct": false
+          },
+          {
+            "text": "Välimeri on Euroopan eteläpuolella",
+            "correct": true
+          },
+          {
+            "text": "Norjalla on pitkä rannikko",
+            "correct": true
+          },
+          {
+            "text": "Puola on saari",
+            "correct": false
+          },
+          {
+            "text": "Alankomaat on tunnettu tulppaaneista",
+            "correct": true
+          },
+          {
+            "text": "Sveitsi on EU:n jäsenvaltio (EU)",
+            "correct": false
+          },
+          {
+            "text": "Iso-Britannia erosi EU:sta",
+            "correct": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l2-historia",
+    "name": "Suomen historia",
+    "level": 2,
+    "questions": [
+      {
+        "prompt": "Mitkä tapahtumat liittyvät Suomen historiaan?",
+        "explanation": "Suomen historiaan kuuluu mm. 1917 itsenäisyys, talvisota, jatkosota, EU 1995, euro 2002.",
+        "options": [
+          {
+            "text": "Suomi itsenäistyi 1917",
+            "correct": true
+          },
+          {
+            "text": "Talvisota käytiin 1939-1940",
+            "correct": true
+          },
+          {
+            "text": "Suomi oli Ruotsin osa vuosisatoja",
+            "correct": true
+          },
+          {
+            "text": "Helsinki oli aina pääkaupunki",
+            "correct": false
+          },
+          {
+            "text": "Jatkosota alkoi 1941",
+            "correct": true
+          },
+          {
+            "text": "Euro otettiin käyttöön 2002",
+            "correct": true
+          },
+          {
+            "text": "Suomi liittyi EU:hun 1970",
+            "correct": false
+          },
+          {
+            "text": "Mannerheim oli presidentti",
+            "correct": true
+          },
+          {
+            "text": "Turku on ollut pääkaupunki",
+            "correct": true
+          },
+          {
+            "text": "Suomi itsenäistyi Venäjästä 1809",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l2-tiede",
+    "name": "Perustiede",
+    "level": 2,
+    "questions": [
+      {
+        "prompt": "Mitkä tiedeväittämät ovat oikein?",
+        "explanation": "Perustiedettä: veden jäätymispiste, luusto, happi, maapallo, fotosynteesi.",
+        "options": [
+          {
+            "text": "Vesi jäätyy 0 °C:ssa",
+            "correct": true
+          },
+          {
+            "text": "Aurinko on planeetta",
+            "correct": false
+          },
+          {
+            "text": "Ihmisellä on 206 luuta (aikuisena)",
+            "correct": true
+          },
+          {
+            "text": "Valon nopeus on pienempi kuin äänen",
+            "correct": false
+          },
+          {
+            "text": "Happi on tärkeää hengitykselle",
+            "correct": true
+          },
+          {
+            "text": "Maa kiertää Aurinkoa",
+            "correct": true
+          },
+          {
+            "text": "Kuu on tähti",
+            "correct": false
+          },
+          {
+            "text": "Sähköä mitataan ampeereissa",
+            "correct": true
+          },
+          {
+            "text": "Kasvit tuottavat happea fotosynteesissä",
+            "correct": true
+          },
+          {
+            "text": "Rauta kelluu vedessä aina",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l2-kulttuuri",
+    "name": "Kulttuuri ja taide",
+    "level": 2,
+    "questions": [
+      {
+        "prompt": "Mitkä väittämät kulttuurista pitävät paikkansa?",
+        "explanation": "Kulttuuria: Sibelius, Kalevala, Edelfelt, Muumit, Picasso.",
+        "options": [
+          {
+            "text": "Sibelius oli suomalainen säveltäjä",
+            "correct": true
+          },
+          {
+            "text": "Mona Lisa on veistos",
+            "correct": false
+          },
+          {
+            "text": "Kalevala on Suomen kansalliseepos",
+            "correct": true
+          },
+          {
+            "text": "Shakespeare oli ruotsalainen",
+            "correct": false
+          },
+          {
+            "text": "Edelfelt oli taidemaalari",
+            "correct": true
+          },
+          {
+            "text": "Ooppera on urheilulaji",
+            "correct": false
+          },
+          {
+            "text": "Tove Jansson loi Muumit",
+            "correct": true
+          },
+          {
+            "text": "Picasso oli espanjalainen taiteilija",
+            "correct": true
+          },
+          {
+            "text": "Baletti on soittimen nimi",
+            "correct": false
+          },
+          {
+            "text": "Runo on kirjallisuuden muoto",
+            "correct": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l2-urheilu",
+    "name": "Urheilu",
+    "level": 2,
+    "questions": [
+      {
+        "prompt": "Mitkä väittämät urheilusta ovat totta?",
+        "explanation": "Urheilutietoa: jalkapallo 11, olympialaiset 4 välein, maraton ~42 km, pesäpallo.",
+        "options": [
+          {
+            "text": "Jalkapallojoukkueessa on 11 pelaajaa kentällä",
+            "correct": true
+          },
+          {
+            "text": "Koripallossa maali on katossa",
+            "correct": false
+          },
+          {
+            "text": "Olympialaiset järjestetään neljän vuoden välein",
+            "correct": true
+          },
+          {
+            "text": "Jääkiekko-ottelussa on viisi erää",
+            "correct": false
+          },
+          {
+            "text": "Maratonin pituus on noin 42 km",
+            "correct": true
+          },
+          {
+            "text": "Tennis pelataan aina 11 vastaan 11",
+            "correct": false
+          },
+          {
+            "text": "Suomi on menestynyt hiihdossa",
+            "correct": true
+          },
+          {
+            "text": "Uinti on olympialaji",
+            "correct": true
+          },
+          {
+            "text": "Shakki on juoksulaji",
+            "correct": false
+          },
+          {
+            "text": "Pesäpallo on suomalainen laji",
+            "correct": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l2-kieli",
+    "name": "Suomen kieli",
+    "level": 2,
+    "questions": [
+      {
+        "prompt": "Mitkä väittämät suomen kielestä ovat oikein?",
+        "explanation": "Suomen kieli: vokaalisointu, sijamuodot, uralilainen kieli, ä ja ö.",
+        "options": [
+          {
+            "text": "Suomessa on vokaalisointu",
+            "correct": true
+          },
+          {
+            "text": "Suomessa ei ole sijamuotoja",
+            "correct": false
+          },
+          {
+            "text": "Suomi kuuluu uralilaisiin kieliin",
+            "correct": true
+          },
+          {
+            "text": "Suomi on sukua ruotsille",
+            "correct": false
+          },
+          {
+            "text": "Sanassa voi olla monta liitettä",
+            "correct": true
+          },
+          {
+            "text": "Aakkosissa on ä ja ö",
+            "correct": true
+          },
+          {
+            "text": "Suomessa ei ole verbejä",
+            "correct": false
+          },
+          {
+            "text": "Objekti voi olla lauseessa",
+            "correct": true
+          },
+          {
+            "text": "Kaikissa sanoissa on kirjain f",
+            "correct": false
+          },
+          {
+            "text": "Suomea puhutaan Suomessa",
+            "correct": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l2-luonto",
+    "name": "Suomen luonto",
+    "level": 2,
+    "questions": [
+      {
+        "prompt": "Mitkä kuuluvat Suomen luontoon tyypillisesti?",
+        "explanation": "Suomen luontoa: saimaannorppa, joutsen, koivu, ahven, kuusi.",
+        "options": [
+          {
+            "text": "Saimaannorppa",
+            "correct": true
+          },
+          {
+            "text": "Kenguru",
+            "correct": false
+          },
+          {
+            "text": "Joutsen",
+            "correct": true
+          },
+          {
+            "text": "Leijona",
+            "correct": false
+          },
+          {
+            "text": "Koivu",
+            "correct": true
+          },
+          {
+            "text": "Kaktus (luonnonvarainen)",
+            "correct": false
+          },
+          {
+            "text": "Ahven",
+            "correct": true
+          },
+          {
+            "text": "Apina",
+            "correct": false
+          },
+          {
+            "text": "Kuusi",
+            "correct": true
+          },
+          {
+            "text": "Kameli",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l2-politiikka",
+    "name": "Yhteiskunta",
+    "level": 2,
+    "questions": [
+      {
+        "prompt": "Mitkä väittämät Suomen yhteiskunnasta ovat oikein?",
+        "explanation": "Suomen järjestelmä: eduskunta, hallitus, presidentti, tuomioistuimet, vaalit.",
+        "options": [
+          {
+            "text": "Eduskunta säätää lakeja",
+            "correct": true
+          },
+          {
+            "text": "Kuntavaalit järjestetään",
+            "correct": true
+          },
+          {
+            "text": "Suomessa ei ole presidenttiä",
+            "correct": false
+          },
+          {
+            "text": "Tuomioistuimet käyttävät tuomiovaltaa",
+            "correct": true
+          },
+          {
+            "text": "Pääministeri johtaa hallitusta",
+            "correct": true
+          },
+          {
+            "text": "Laki säädetään aina arvalla",
+            "correct": false
+          },
+          {
+            "text": "Kansalaisilla on äänioikeus",
+            "correct": true
+          },
+          {
+            "text": "Veroja ei kerätä lainkaan",
+            "correct": false
+          },
+          {
+            "text": "Suomi on demokratia",
+            "correct": true
+          },
+          {
+            "text": "Ministeriöt kuuluvat hallintoon",
+            "correct": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l2-talous",
+    "name": "Talousperusteet",
+    "level": 2,
+    "questions": [
+      {
+        "prompt": "Mitkä talousväittämät ovat yleensä totta?",
+        "explanation": "Talousperusteita: budjetti, inflaatio, verot, korko, laina, osake, ALV.",
+        "options": [
+          {
+            "text": "Budjetti on tulo- ja menoarvio",
+            "correct": true
+          },
+          {
+            "text": "Inflaatio tarkoittaa hintojen nousua yleisesti",
+            "correct": true
+          },
+          {
+            "text": "Palkasta voidaan maksaa veroa",
+            "correct": true
+          },
+          {
+            "text": "Säästäminen tarkoittaa kaiken kuluttamista heti",
+            "correct": false
+          },
+          {
+            "text": "Korko on rahan hinta",
+            "correct": true
+          },
+          {
+            "text": "Laina maksetaan aina takaisin ilman ehtoja",
+            "correct": false
+          },
+          {
+            "text": "Verkkopankki on pankkipalvelu",
+            "correct": true
+          },
+          {
+            "text": "Osake voi muuttua arvossa",
+            "correct": true
+          },
+          {
+            "text": "Alv on vero",
+            "correct": true
+          },
+          {
+            "text": "Tiliote on ruokaresepti",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l2-teknologia",
+    "name": "Teknologia",
+    "level": 2,
+    "questions": [
+      {
+        "prompt": "Mitkä väittämät teknologiasta pitävät paikkansa?",
+        "explanation": "Teknologiaa: internet, selain, CPU, pilvi, USB, näppäimistö.",
+        "options": [
+          {
+            "text": "Internet yhdistää verkkoja",
+            "correct": true
+          },
+          {
+            "text": "Sähköposti on paperikirje",
+            "correct": false
+          },
+          {
+            "text": "Selain on ohjelma verkkosivuille",
+            "correct": true
+          },
+          {
+            "text": "CPU on tietokoneen suoritin",
+            "correct": true
+          },
+          {
+            "text": "Hiiri on näyttölaite",
+            "correct": false
+          },
+          {
+            "text": "Pilvipalvelu voi tallentaa tietoja verkossa",
+            "correct": true
+          },
+          {
+            "text": "Salasana kannattaa pitää salassa",
+            "correct": true
+          },
+          {
+            "text": "USB on liitäntä",
+            "correct": true
+          },
+          {
+            "text": "Näppäimistö on syöttölaite",
+            "correct": true
+          },
+          {
+            "text": "Tulostin tekee aina kahvia",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l2-maailma",
+    "name": "Maailman faktat",
+    "level": 2,
+    "questions": [
+      {
+        "prompt": "Mitkä väittämät maailmasta ovat totta?",
+        "explanation": "Maailman faktat: Afrikka, Amazon, Everest, Sahara, Tyynimeri, Japani.",
+        "options": [
+          {
+            "text": "Afrikka on maanosa",
+            "correct": true
+          },
+          {
+            "text": "Amazon on joki Etelä-Amerikassa",
+            "correct": true
+          },
+          {
+            "text": "Mount Everest on korkea vuori",
+            "correct": true
+          },
+          {
+            "text": "Australia on myös maanosa",
+            "correct": true
+          },
+          {
+            "text": "Sahara on aavikko",
+            "correct": true
+          },
+          {
+            "text": "Antarktis on lämmin manner",
+            "correct": false
+          },
+          {
+            "text": "Niili on joki",
+            "correct": true
+          },
+          {
+            "text": "Tyynimeri on valtameri",
+            "correct": true
+          },
+          {
+            "text": "Grönlanti on pieni kaupunki",
+            "correct": false
+          },
+          {
+            "text": "Japani on saarivaltio",
+            "correct": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l2-elokuvat",
+    "name": "Elokuvat ja sarjat",
+    "level": 2,
+    "questions": [
+      {
+        "prompt": "Mitkä väittämät elokuvista ovat oikein?",
+        "explanation": "Elokuvan perusteet: ohjaaja, käsikirjoitus, leikkaus, genre, traileri.",
+        "options": [
+          {
+            "text": "Ohjaaja johtaa elokuvan tekoa",
+            "correct": true
+          },
+          {
+            "text": "Käsikirjoitus kertoo tarinan rakenteen",
+            "correct": true
+          },
+          {
+            "text": "Dokumentti voi perustua tositapahtumiin",
+            "correct": true
+          },
+          {
+            "text": "Animaatio voi olla piirrettyä",
+            "correct": true
+          },
+          {
+            "text": "Elokuva koostuu kohtauksista",
+            "correct": true
+          },
+          {
+            "text": "Näyttelijä ei esiinny lainkaan",
+            "correct": false
+          },
+          {
+            "text": "Leikkaus tehdään jälkitöissä",
+            "correct": true
+          },
+          {
+            "text": "Genrillä tarkoitetaan lajityyppiä",
+            "correct": true
+          },
+          {
+            "text": "Trailereita käytetään mainontaan",
+            "correct": true
+          },
+          {
+            "text": "Elokuvassa ei ole ääntä koskaan",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l2-musiikki",
+    "name": "Musiikin perusteet",
+    "level": 2,
+    "questions": [
+      {
+        "prompt": "Mitkä väittämät musiikista ovat totta?",
+        "explanation": "Musiikkia: piano, rummut, tempo, kitara, kuoro, säveltäjä.",
+        "options": [
+          {
+            "text": "Oktaavissa on 8 sävelaskelta (perinteisesti)",
+            "correct": true
+          },
+          {
+            "text": "Piano on kosketinsoitin",
+            "correct": true
+          },
+          {
+            "text": "Viulu on puhallinsoitin",
+            "correct": false
+          },
+          {
+            "text": "Rumpu kuuluu lyömäsoittimiin",
+            "correct": true
+          },
+          {
+            "text": "Tempo tarkoittaa nopeutta",
+            "correct": true
+          },
+          {
+            "text": "Nuotti on ruokaa",
+            "correct": false
+          },
+          {
+            "text": "Kitara on kielisoitin",
+            "correct": true
+          },
+          {
+            "text": "Kuoro koostuu laulajista",
+            "correct": true
+          },
+          {
+            "text": "Säveltäjä tekee musiikkia",
+            "correct": true
+          },
+          {
+            "text": "Kapellimestari soittaa vain triangelia aina",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l2-terveys",
+    "name": "Terveys ja hyvinvointi",
+    "level": 2,
+    "questions": [
+      {
+        "prompt": "Mitkä väittämät terveydestä ovat yleensä oikein?",
+        "explanation": "Hyvinvointi: uni, liikunta, hygienia, ravinto, rokotteet.",
+        "options": [
+          {
+            "text": "Uni on tärkeää palautumiselle",
+            "correct": true
+          },
+          {
+            "text": "Liikunta tukee terveyttä",
+            "correct": true
+          },
+          {
+            "text": "Käsien pesu vähentää tauteja",
+            "correct": true
+          },
+          {
+            "text": "Vesi on tärkeä juoma",
+            "correct": true
+          },
+          {
+            "text": "Tupakka on terveellistä",
+            "correct": false
+          },
+          {
+            "text": "Kasvikset sisältävät vitamiineja",
+            "correct": true
+          },
+          {
+            "text": "Auringonsuoja voi suojata iholta",
+            "correct": true
+          },
+          {
+            "text": "Hammasta ei tarvitse pestä",
+            "correct": false
+          },
+          {
+            "text": "Rokotteet ehkäisevät tauteja",
+            "correct": true
+          },
+          {
+            "text": "Stressiä ei voi koskaan hallita millään keinoin",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l3-tiede",
+    "name": "Tiede ja fysiikka",
+    "level": 3,
+    "questions": [
+      {
+        "prompt": "Mitkä tiedeväittämät ovat oikein?",
+        "explanation": "Tiedettä: DNA, fotonit, Mendelejev, E=mc^2, mitosi, painovoima.",
+        "options": [
+          {
+            "text": "DNA:n rakenne on kaksoiskierre",
+            "correct": true
+          },
+          {
+            "text": "Newton muotoili liikennelait",
+            "correct": false
+          },
+          {
+            "text": "Valosähköilmiö liittyy fotoneihin",
+            "correct": true
+          },
+          {
+            "text": "Absoluuttinen nollapiste on 0 °C",
+            "correct": false
+          },
+          {
+            "text": "Mendelejev loi alkuaineiden jaksollisen järjestelmän pohjan",
+            "correct": true
+          },
+          {
+            "text": "Einsteinin kuuluisa kaava on E=mc^2",
+            "correct": true
+          },
+          {
+            "text": "Mitoosi on solun jakautuminen",
+            "correct": true
+          },
+          {
+            "text": "Vety on alkuaine numero 2",
+            "correct": false
+          },
+          {
+            "text": "Painovoima vetää kappaleita puoleensa",
+            "correct": true
+          },
+          {
+            "text": "Fotosynteesissä syntyy sokeria",
+            "correct": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l3-historia",
+    "name": "Maailmanhistoria",
+    "level": 3,
+    "questions": [
+      {
+        "prompt": "Mitkä historialliset väittämät pitävät paikkansa?",
+        "explanation": "Historiaa: 1789, 1914, 476, 1492, 1989, musta surma, 1945, teollinen vallankumous.",
+        "options": [
+          {
+            "text": "Ranskan vallankumous alkoi 1789",
+            "correct": true
+          },
+          {
+            "text": "Ensimmäinen maailmansota alkoi 1914",
+            "correct": true
+          },
+          {
+            "text": "Rooman valtakunta hajosi lopullisesti läntisestä 476",
+            "correct": true
+          },
+          {
+            "text": "Kolumbus purjehti Amerikkaan 1492",
+            "correct": true
+          },
+          {
+            "text": "Berliinin muuri murtui 1989",
+            "correct": true
+          },
+          {
+            "text": "Musta surma levisi 1300-luvulla",
+            "correct": true
+          },
+          {
+            "text": "Toinen maailmansota päättyi 1945",
+            "correct": true
+          },
+          {
+            "text": "Kylmä sota oli suora aseellinen sota USA:n ja Neuvostoliiton välillä",
+            "correct": false
+          },
+          {
+            "text": "Teollinen vallankumous alkoi Britanniassa",
+            "correct": true
+          },
+          {
+            "text": "Napoleon voitti Waterloon",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l3-maantieto",
+    "name": "Vaikeampi maantieto",
+    "level": 3,
+    "questions": [
+      {
+        "prompt": "Mitkä maantiedon väittämät ovat oikein?",
+        "explanation": "Maantietoa: Kaspianmeri, Andit, Baikal, Gobi, Niger, Tasmania, Madagaskar.",
+        "options": [
+          {
+            "text": "Kaspianmeri on suurin järvi",
+            "correct": true
+          },
+          {
+            "text": "Andit sijaitsevat Etelä-Amerikassa",
+            "correct": true
+          },
+          {
+            "text": "Uusi-Seelanti on kahdella pääsaarella",
+            "correct": true
+          },
+          {
+            "text": "Baikal on syvä järvi",
+            "correct": true
+          },
+          {
+            "text": "Gobi on aavikko Aasiassa",
+            "correct": true
+          },
+          {
+            "text": "Niger on joki Afrikassa",
+            "correct": true
+          },
+          {
+            "text": "Himalaja on Euroopassa",
+            "correct": false
+          },
+          {
+            "text": "Tasmania kuuluu Australiaan",
+            "correct": true
+          },
+          {
+            "text": "Madagaskar on Afrikan itäpuolella",
+            "correct": true
+          },
+          {
+            "text": "Panaman kanava yhdistää Intian valtameren ja Välimeren",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l3-kirjallisuus",
+    "name": "Kirjallisuus",
+    "level": 3,
+    "questions": [
+      {
+        "prompt": "Mitkä väittämät kirjallisuudesta ovat oikein?",
+        "explanation": "Kirjallisuutta: Dostojevski, Homeros, Kafka, Tolkien, Orwell, Kivi, Dante, Proust.",
+        "options": [
+          {
+            "text": "Dostojevski oli venäläinen kirjailija",
+            "correct": true
+          },
+          {
+            "text": "Homeros kirjoitti Odysseian",
+            "correct": true
+          },
+          {
+            "text": "Franz Kafka kirjoitti Muodonmuutoksen",
+            "correct": true
+          },
+          {
+            "text": "J.R.R. Tolkien kirjoitti Taru sormusten herrasta",
+            "correct": true
+          },
+          {
+            "text": "George Orwell kirjoitti 1984",
+            "correct": true
+          },
+          {
+            "text": "Aleksis Kivi kirjoitti Seitsemän veljestä",
+            "correct": true
+          },
+          {
+            "text": "Dante kirjoitti Jumalaisen näytelmän",
+            "correct": true
+          },
+          {
+            "text": "Hemingway oli keksijä eikä kirjailija",
+            "correct": false
+          },
+          {
+            "text": "Proust tunnetaan Kadonnutta aikaa etsimässä -teoksesta",
+            "correct": true
+          },
+          {
+            "text": "Shakespeare kirjoitti Hamletin",
+            "correct": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l3-filosofia",
+    "name": "Filosofia",
+    "level": 3,
+    "questions": [
+      {
+        "prompt": "Mitkä väittämät filosofiasta ovat totta?",
+        "explanation": "Filosofiaa: Sokrates, Platon, Aristoteles, Descartes, Kant, Nietzsche.",
+        "options": [
+          {
+            "text": "Sokrates oli antiikin kreikkalainen filosofi",
+            "correct": true
+          },
+          {
+            "text": "Platon oli Sokrateen oppilas",
+            "correct": true
+          },
+          {
+            "text": "Aristoteles tutki logiikkaa",
+            "correct": true
+          },
+          {
+            "text": "Descartes sanoi 'Ajattelen, siis olen'",
+            "correct": true
+          },
+          {
+            "text": "Kant oli saksalainen filosofi",
+            "correct": true
+          },
+          {
+            "text": "Nietzsche kirjoitti myös moraalista",
+            "correct": true
+          },
+          {
+            "text": "Empirismi korostaa kokemusta",
+            "correct": true
+          },
+          {
+            "text": "Rationalismi korostaa järkeä",
+            "correct": true
+          },
+          {
+            "text": "Epikurolaisuus liittyi antiikin filosofiaan",
+            "correct": true
+          },
+          {
+            "text": "Machiavelli oli keskiajan säveltäjä",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l3-biologia",
+    "name": "Biologia",
+    "level": 3,
+    "questions": [
+      {
+        "prompt": "Mitkä biologian väittämät ovat oikein?",
+        "explanation": "Biologiaa: ribosomi, mitokondrio, homeostaasi, evoluutio, entsyymit, DNA.",
+        "options": [
+          {
+            "text": "Ribosomi osallistuu proteiinisynteesiin",
+            "correct": true
+          },
+          {
+            "text": "Mitokondrio on solun energian tuotantoon liittyvä elin",
+            "correct": true
+          },
+          {
+            "text": "Homeostaasi tarkoittaa tasapainotilaa",
+            "correct": true
+          },
+          {
+            "text": "Evoluutio selittää lajien kehitystä",
+            "correct": true
+          },
+          {
+            "text": "Ekosysteemi koostuu eliöistä ja ympäristöstä",
+            "correct": true
+          },
+          {
+            "text": "Entsyymit nopeuttavat reaktioita",
+            "correct": true
+          },
+          {
+            "text": "Kromosomit sisältävät DNA:ta",
+            "correct": true
+          },
+          {
+            "text": "Veriryhmät liittyvät ihmisen vereen",
+            "correct": true
+          },
+          {
+            "text": "Fotosynteesi tapahtuu viherhiukkasissa",
+            "correct": true
+          },
+          {
+            "text": "Bakteerit ovat aina monisoluisia",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l3-taloustiede",
+    "name": "Taloustiede ja yhteiskunta",
+    "level": 3,
+    "questions": [
+      {
+        "prompt": "Mitkä väittämät ovat oikein?",
+        "explanation": "Taloustiedettä: BKT, rahapolitiikka, deflaatio, monopoli, kysyntä ja tarjonta.",
+        "options": [
+          {
+            "text": "BKT mittaa talouden tuotantoa",
+            "correct": true
+          },
+          {
+            "text": "Keskuspankki vaikuttaa rahapolitiikkaan",
+            "correct": true
+          },
+          {
+            "text": "Deflaatio tarkoittaa yleistä hintatason laskua",
+            "correct": true
+          },
+          {
+            "text": "Vaihtotase liittyy ulkomaankauppaan",
+            "correct": true
+          },
+          {
+            "text": "Progressiivinen vero kasvaa tulojen mukaan",
+            "correct": true
+          },
+          {
+            "text": "Monopoli tarkoittaa yhtä myyjää",
+            "correct": true
+          },
+          {
+            "text": "Inflaatio heikentää rahan ostovoimaa",
+            "correct": true
+          },
+          {
+            "text": "Kysyntä ja tarjonta vaikuttavat hintoihin",
+            "correct": true
+          },
+          {
+            "text": "Bruttotulo on aina sama kuin netotulo",
+            "correct": false
+          },
+          {
+            "text": "Devalvaatio liittyy valuutan arvoon",
+            "correct": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l3-taide",
+    "name": "Taidehistoria",
+    "level": 3,
+    "questions": [
+      {
+        "prompt": "Mitkä taidehistorialliset väittämät ovat oikein?",
+        "explanation": "Taidehistoriaa: impressionismi, Leonardo, Michelangelo, Van Gogh, renessanssi, kubismi.",
+        "options": [
+          {
+            "text": "Impressionismi syntyi Ranskassa",
+            "correct": true
+          },
+          {
+            "text": "Leonardo da Vinci maalasi Mona Lisan",
+            "correct": true
+          },
+          {
+            "text": "Michelangelo maalasi Sikstiiniläiskappelin kattoa",
+            "correct": true
+          },
+          {
+            "text": "Van Gogh oli alankomaalainen taiteilija",
+            "correct": true
+          },
+          {
+            "text": "Renessanssi alkoi Italiassa",
+            "correct": true
+          },
+          {
+            "text": "Kubismia edusti Picasso",
+            "correct": true
+          },
+          {
+            "text": "Rembrandt oli hollantilainen mestari",
+            "correct": true
+          },
+          {
+            "text": "Barokki seurasi renessanssia",
+            "correct": true
+          },
+          {
+            "text": "Salvador Dali liittyi surrealismiin",
+            "correct": true
+          },
+          {
+            "text": "Gotiikka oli antiikin Kreikan tyyli",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l3-kemia",
+    "name": "Kemia",
+    "level": 3,
+    "questions": [
+      {
+        "prompt": "Mitkä kemian väittämät pitävät paikkansa?",
+        "explanation": "Kemiaa: H2O, kulta, NaCl, pH, CO2, atomi, orgaaninen kemia.",
+        "options": [
+          {
+            "text": "Veden kemiallinen kaava on H2O",
+            "correct": true
+          },
+          {
+            "text": "Kulta on alkuaine",
+            "correct": true
+          },
+          {
+            "text": "Natriumkloridi on ruokasuolaa",
+            "correct": true
+          },
+          {
+            "text": "pH mittaa happamuutta",
+            "correct": true
+          },
+          {
+            "text": "Hiilidioksidi on CO2",
+            "correct": true
+          },
+          {
+            "text": "Happi on alkuaine O",
+            "correct": true
+          },
+          {
+            "text": "Jalokaasut ovat reaktiivisimpia aineita aina",
+            "correct": false
+          },
+          {
+            "text": "Atomissa on ydin",
+            "correct": true
+          },
+          {
+            "text": "Hapetus-pelkistysreaktiossa siirtyy elektroneja",
+            "correct": true
+          },
+          {
+            "text": "Orgaaninen kemia tutkii hiiliyhdisteitä",
+            "correct": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l3-teknologia",
+    "name": "Tietotekniikka",
+    "level": 3,
+    "questions": [
+      {
+        "prompt": "Mitkä tietotekniikan väittämät ovat oikein?",
+        "explanation": "Tietotekniikkaa: bitti, tavu, HTTP, DNS, RAM, SSD, Linux, SQL, GPU.",
+        "options": [
+          {
+            "text": "Bitti on tiedon perusyksikkä",
+            "correct": true
+          },
+          {
+            "text": "Tavu on yleensä 8 bittiä",
+            "correct": true
+          },
+          {
+            "text": "HTTP on verkkoprotokolla",
+            "correct": true
+          },
+          {
+            "text": "DNS muuntaa nimiä IP-osoitteiksi",
+            "correct": true
+          },
+          {
+            "text": "RAM on työmuistia",
+            "correct": true
+          },
+          {
+            "text": "SSD on tallennuslaite",
+            "correct": true
+          },
+          {
+            "text": "Linux on käyttöjärjestelmä",
+            "correct": true
+          },
+          {
+            "text": "SQL käytetään tietokannoissa",
+            "correct": true
+          },
+          {
+            "text": "GPU on suunniteltu grafiikkaan/laskentaan",
+            "correct": true
+          },
+          {
+            "text": "IPv4-osoite on aina 256 bittiä pitkä",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l3-oikeus",
+    "name": "Laki ja oikeus",
+    "level": 3,
+    "questions": [
+      {
+        "prompt": "Mitkä väittämät oikeudesta ovat yleisesti oikein (Suomi)?",
+        "explanation": "Oikeusperusteita: perustuslaki, rikosoikeus, sopimus, oikeusvaltio, eduskunta.",
+        "options": [
+          {
+            "text": "Laki on hierarkkisesti korkea säädös",
+            "correct": true
+          },
+          {
+            "text": "Perustuslaki on Suomen korkein laki",
+            "correct": true
+          },
+          {
+            "text": "Rikosoikeudessa käsitellään rikoksia",
+            "correct": true
+          },
+          {
+            "text": "Sopimus voi sitoa osapuolia",
+            "correct": true
+          },
+          {
+            "text": "Tuomari on puolueeton",
+            "correct": true
+          },
+          {
+            "text": "Oikeusvaltiossa julkinen valta on lain alaista",
+            "correct": true
+          },
+          {
+            "text": "Syyttäjä ajaa syytettä",
+            "correct": true
+          },
+          {
+            "text": "Yleinen tuomioistuin käsittelee riita- ja rikosasioita",
+            "correct": true
+          },
+          {
+            "text": "Lainsäädäntö kuuluu eduskunnalle",
+            "correct": true
+          },
+          {
+            "text": "Asiakirjajulkisuus on Suomessa tuntematon",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l3-avaruus",
+    "name": "Avaruus",
+    "level": 3,
+    "questions": [
+      {
+        "prompt": "Mitkä avaruusväittämät ovat totta?",
+        "explanation": "Avaruus: Jupiter, Saturnus, Mars, Venus, Linnunrata, Neptunus, Merkurius.",
+        "options": [
+          {
+            "text": "Jupiter on aurinkokunnan suurin planeetta",
+            "correct": true
+          },
+          {
+            "text": "Saturnuksella on renkaat",
+            "correct": true
+          },
+          {
+            "text": "Mars on punainen planeetta",
+            "correct": true
+          },
+          {
+            "text": "Venus on kuuma planeetta",
+            "correct": true
+          },
+          {
+            "text": "Linnunrata on galaksi",
+            "correct": true
+          },
+          {
+            "text": "Aurinko on tähti",
+            "correct": true
+          },
+          {
+            "text": "Kuu kiertää Maata",
+            "correct": true
+          },
+          {
+            "text": "Neptunus on kaukana Auringosta",
+            "correct": true
+          },
+          {
+            "text": "Merkurius on lähimpänä Aurinkoa",
+            "correct": true
+          },
+          {
+            "text": "Pluto on edelleen pääplaneetta",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l3-musiikki",
+    "name": "Musiikin historia",
+    "level": 3,
+    "questions": [
+      {
+        "prompt": "Mitkä väittämät musiikista ovat oikein?",
+        "explanation": "Musiikin historiaa: Bach, Mozart, Beethoven, jazz, ooppera, Chopin, blues.",
+        "options": [
+          {
+            "text": "Bach oli barokin ajan säveltäjä",
+            "correct": true
+          },
+          {
+            "text": "Mozart eli klassismin ajalla",
+            "correct": true
+          },
+          {
+            "text": "Beethoven oli säveltäjä",
+            "correct": true
+          },
+          {
+            "text": "Jazz syntyi Yhdysvalloissa",
+            "correct": true
+          },
+          {
+            "text": "Oopperalla on pitkä historia Italiassa",
+            "correct": true
+          },
+          {
+            "text": "Sinfonia on orkesteriteos",
+            "correct": true
+          },
+          {
+            "text": "Stradivarius on kuuluisa viulunrakentaja",
+            "correct": true
+          },
+          {
+            "text": "Chopin tunnetaan pianoteoksista",
+            "correct": true
+          },
+          {
+            "text": "Blues vaikutti rockiin",
+            "correct": true
+          },
+          {
+            "text": "Punk syntyi 1700-luvulla",
+            "correct": false
+          }
+        ]
+      }
+    ]
   }
 ]
