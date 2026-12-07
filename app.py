@@ -170,6 +170,11 @@ def advance_to_next_battery(room: dict[str, Any]) -> bool:
         all_batteries = [b for b in all_batteries if int(b.get("level", 1)) == int(room_level)]
     available = [b for b in all_batteries if str(b["id"]) not in played]
     if not available:
+        # Tason patterit pelattu läpi mutta tavoitetta ei saavutettu -> aloitetaan kierros alusta
+        played = {current_bid} if current_bid else set()
+        room["played_batteries"] = list(played)
+        available = [b for b in all_batteries if str(b["id"]) not in played]
+    if not available:
         room["finished"] = True
         return False
 
