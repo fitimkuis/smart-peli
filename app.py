@@ -301,6 +301,14 @@ def inject_ui_and_polling(response):
         window.location.href = '/play';
         return;
       }}
+      if (data.started && data.battery_over_pending && !data.finished) {{
+        if (window.location.pathname === '/reveal') {{
+          window.location.href = '/next';
+        }} else {{
+          window.location.href = '/play';
+        }}
+        return;
+      }}
       if (data.started && data.is_my_turn && !data.battery_over_pending) {{
         if (window.location.pathname !== '/play') {{
           window.location.href = '/play';
