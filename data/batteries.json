@@ -1,5 +1,58 @@
 [
   {
+    "id": "test-skenaariot",
+    "name": "TESTI: Skenaariopatteri",
+    "level": 1,
+    "questions": [
+      {
+        "prompt": "Testikysymys: valitse vaihtoehtoja vuorotellen (oikea/v??r?) testataksesi pelin tilanteita.",
+        "explanation": "T?m? patteri on testaukseen: oikea antaa +1, v??r? nollaa pisteet ja pudottaa patterista.",
+        "options": [
+          {
+            "text": "Oikea A",
+            "correct": true
+          },
+          {
+            "text": "V??r? 1",
+            "correct": false
+          },
+          {
+            "text": "Oikea B",
+            "correct": true
+          },
+          {
+            "text": "V??r? 2",
+            "correct": false
+          },
+          {
+            "text": "Oikea C",
+            "correct": true
+          },
+          {
+            "text": "V??r? 3",
+            "correct": false
+          },
+          {
+            "text": "Oikea D",
+            "correct": true
+          },
+          {
+            "text": "V??r? 4",
+            "correct": false
+          },
+          {
+            "text": "Oikea E",
+            "correct": true
+          },
+          {
+            "text": "V??r? 5",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "patteri-1",
     "name": "Suomen kaupungit #1",
     "questions": [

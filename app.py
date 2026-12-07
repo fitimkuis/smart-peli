@@ -179,6 +179,10 @@ def advance_to_next_battery(room: dict[str, Any]) -> bool:
         return False
 
     battery = random.choice(available)
+    if room.get("test_mode"):
+        test_battery = next((b for b in load_batteries() if str(b.get("id")) == "test-skenaariot"), None)
+        if test_battery:
+            battery = test_battery
     question_order = list(range(len(battery["questions"])))
     random.shuffle(question_order)
 
@@ -382,10 +386,16 @@ def create_room():
     if level not in (1, 2, 3):
         level = 1
 
+    test_mode = request.form.get("test_mode") == "1"
+    test_battery = next((b for b in all_batteries if str(b.get("id")) == "test-skenaariot"), None)
+
     level_batteries = [b for b in all_batteries if int(b.get("level", 1)) == level]
     if not level_batteries:
         level_batteries = all_batteries
     battery = random.choice(level_batteries)
+    if test_mode and test_battery:
+        battery = test_battery
+        level = int(test_battery.get("level", level))
 
     try:
         player_count = int(request.form.get("player_count", "2"))
@@ -422,6 +432,7 @@ def create_room():
         "battery_id": battery["id"],
         "battery_name": battery["name"],
         "level": level,
+        "test_mode": bool(test_mode),
         "question_order": question_order,
         "position": 0,
         "players": players,
