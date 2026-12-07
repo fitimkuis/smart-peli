@@ -712,7 +712,6 @@ def answer():
     new_taken = {idx for ans in room.get("question_answers", []) for idx in ans.get("selected", [])}
     options_left = len(new_taken) < len(question["options"])
     nxt = next_eligible_player(room, after_index=current_player)
-    active_count = sum(1 for p in players if is_player_active(p))
 
     if nxt is None:
         # Kukaan ei ole enää mukana tässä patterissa -> näytetään väärän vastauksen tulos ennen seuraavaa patteria
@@ -730,20 +729,8 @@ def answer():
                     p["eliminated_battery"] = False
             nxt_q = next_eligible_player(room, after_index=current_player)
             room["current_player"] = nxt_q if nxt_q is not None else next_eligible_player(room, after_index=-1) or 0
-    elif active_count <= 1:
-        # Vain yksi (tai ei kukaan muu) aktiivinen jäljellä -> ei jatketa yksin, siirrytään eteenpäin
-        if position + 1 >= len(order):
-            room["battery_over_pending"] = True
-        else:
-            room["position"] = position + 1
-            room["question_answers"] = []
-            for p in players:
-                if not p.get("quit_battery"):
-                    p["eliminated_battery"] = False
-            nxt_q = next_eligible_player(room, after_index=current_player)
-            room["current_player"] = nxt_q if nxt_q is not None else next_eligible_player(room, after_index=-1) or 0
     else:
-        # Kysymyksessä on vielä vaihtoehtoja ja aktiivisia pelaajia -> vuoro siirtyy seuraavalle
+        # Kysymyksessä on vielä vaihtoehtoja ja aktiivisia pelaajia -> vuoro siirtyy seuraavalle (myös sama pelaaja, jos muut putosivat)
         room["current_player"] = nxt
 
     save_room(room)
