@@ -291,7 +291,7 @@ def inject_ui_and_polling(response):
         window.location.href = '/play';
         return;
       }}
-      if (data.is_my_turn && !data.battery_over_pending) {{
+      if (data.started && data.is_my_turn && !data.battery_over_pending) {{
         if (window.location.pathname !== '/play') {{
           window.location.href = '/play';
         }} else if (data.sig !== initialSig) {{
