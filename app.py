@@ -279,7 +279,7 @@ def inject_ui_and_polling(response):
             if my_index is not None and int(room.get("current_player", 0)) != my_index:
                 should_poll = True
         elif path == "/reveal" and room.get("started"):
-            if my_index is not None and int(room.get("current_player", 0)) != my_index:
+            if room.get("battery_over_pending") or (my_index is not None and int(room.get("current_player", 0)) != my_index):
                 should_poll = True
 
     if should_poll and room and "</body>" in html:
