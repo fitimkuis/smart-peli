@@ -585,6 +585,13 @@ def play():
         room["current_player"] = current_player
         save_room(room)
 
+    # Jos vain yksi aktiivinen pelaaja on jäljellä, varmista että vuoro on hänellä
+    active_indexes = [i for i, p in enumerate(players) if is_player_active(p)]
+    if len(active_indexes) == 1 and current_player != active_indexes[0]:
+        current_player = active_indexes[0]
+        room["current_player"] = current_player
+        save_room(room)
+
     total = len(order)
     return render_template(
         "play.html",
