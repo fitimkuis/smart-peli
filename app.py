@@ -195,6 +195,11 @@ def advance_to_next_battery(room: dict[str, Any]) -> bool:
 
 
 def room_state_signature(room: dict[str, Any], my_index: int | None) -> str:
+    players = room.get("players", [])
+    players_sig = ",".join(
+        f"{p.get('joined')}:{p.get('eliminated_battery')}:{p.get('quit_battery')}:{p.get('score')}"
+        for p in players
+    )
     return (
         f"{room.get('battery_id')}|"
         f"{room.get('started')}|"
@@ -203,7 +208,8 @@ def room_state_signature(room: dict[str, Any], my_index: int | None) -> str:
         f"{room.get('position')}|"
         f"{room.get('current_player')}|"
         f"{len(room.get('question_answers', []))}|"
-        f"{my_index}"
+        f"{my_index}|"
+        f"{players_sig}"
     )
 
 
