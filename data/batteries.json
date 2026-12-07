@@ -5,15 +5,15 @@
     "level": 1,
     "questions": [
       {
-        "prompt": "Testikysymys: valitse vaihtoehtoja vuorotellen (oikea/v??r?) testataksesi pelin tilanteita.",
-        "explanation": "T?m? patteri on testaukseen: oikea antaa +1, v??r? nollaa pisteet ja pudottaa patterista.",
+        "prompt": "Testikysymys: valitse vaihtoehtoja vuorotellen (oikea/väärä) testataksesi pelin tilanteita.",
+        "explanation": "Tämä patteri on testaukseen: oikea antaa +1, väärä nollaa pisteet ja pudottaa patterista.",
         "options": [
           {
             "text": "Oikea A",
             "correct": true
           },
           {
-            "text": "V??r? 1",
+            "text": "Väärä 1",
             "correct": false
           },
           {
@@ -21,7 +21,7 @@
             "correct": true
           },
           {
-            "text": "V??r? 2",
+            "text": "Väärä 2",
             "correct": false
           },
           {
@@ -29,7 +29,7 @@
             "correct": true
           },
           {
-            "text": "V??r? 3",
+            "text": "Väärä 3",
             "correct": false
           },
           {
@@ -37,7 +37,7 @@
             "correct": true
           },
           {
-            "text": "V??r? 4",
+            "text": "Väärä 4",
             "correct": false
           },
           {
@@ -45,7 +45,7 @@
             "correct": true
           },
           {
-            "text": "V??r? 5",
+            "text": "Väärä 5",
             "correct": false
           }
         ]
