@@ -187,8 +187,8 @@ def advance_to_next_battery(room: dict[str, Any]) -> bool:
         p["eliminated_battery"] = False
         p["quit_battery"] = False
 
-    # Uusi patteri alkaa seuraavasta pelaajasta (ei siitä, johon edellinen patteri päättyi)
-    prev_player = int(room.get("current_player", 0))
+    # Uusi patteri alkaa seuraavasta vuorossa olevasta pelaajasta
+    prev_player = int(room.get("last_actor", room.get("current_player", 0)))
     total_players = len(room.get("players", []))
     start_player = (prev_player + 1) % total_players if total_players > 0 else 0
 
@@ -679,6 +679,7 @@ def answer():
 
     result["perfect"] = is_correct
     result["points"] = 1 if is_correct else 0
+    room["last_actor"] = current_player
 
     answer_entry = {
         "player_index": current_player,
@@ -838,6 +839,7 @@ def quit_battery():
     if my_index is not None and 0 <= my_index < len(players):
         players[my_index]["quit_battery"] = True
         players[my_index]["battery_score"] = 0
+        room["last_actor"] = my_index
 
     nxt = next_eligible_player(room, after_index=my_index if my_index is not None else -1)
     if nxt is None:
