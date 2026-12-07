@@ -4,7 +4,7 @@
   <section class="card">
     <div class="status-row">
       <div>
-        <p class="eyebrow">{{ battery.name }} · Huone {{ room.code }}</p>
+        <p class="eyebrow">{{ battery.name }} · Huone {{ room.code }}{% if room.level %} – Taso {{ room.level }}{% endif %}</p>
         <h1>Kysymys {{ position }} / {{ total }}</h1>
         {% if players|length > 1 %}
           <p class="turn-banner">Vuorossa: <strong>{{ players[current_player].name }}</strong>{% if is_my_turn %} (sinä){% endif %}</p>

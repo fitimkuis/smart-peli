@@ -9,6 +9,7 @@
     <div class="result-summary">
       <div class="pill points">Huonekoodi: {{ room.code }}</div>
       <div class="pill neutral">Patteri: {{ room.battery_name }}</div>
+      {% if room.level %}<div class="pill neutral">Taso {{ room.level }} {% if room.level == 1 %}(Helpot){% elif room.level == 2 %}(Keskivaikeat){% else %}(Vaikeat){% endif %}</div>{% endif %}
     </div>
 
     <p><strong>Liittymislinkki:</strong></p>

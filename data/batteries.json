@@ -49,7 +49,8 @@
         ],
         "explanation": "Suomen kaupunkeja ovat esimerkiksi Tampere, Oulu, Kuopio, Jyväskylä, Lahti, Porvoo, Rovaniemi ja Vaasa."
       }
-    ]
+    ],
+    "level": 1
   },
   {
     "id": "patteri-2",
@@ -101,7 +102,8 @@
         ],
         "explanation": "Euroopan pääkaupungeiksi luetaan esimerkiksi Wien, Praha, Lissabon, Varsova, Ateena, Dublin, Bern ja Oslo."
       }
-    ]
+    ],
+    "level": 1
   },
   {
     "id": "patteri-3",
@@ -153,7 +155,8 @@
         ],
         "explanation": "Alkuaineet koostuvat vain yhdenlaisista atomeista, toisin kuin seokset (messinki, pronssi, teräs) ja yhdisteet."
       }
-    ]
+    ],
+    "level": 1
   },
   {
     "id": "patteri-4",
@@ -205,7 +208,8 @@
         ],
         "explanation": "Aurinkokunnassa on kahdeksan planeettaa; Pluto ja Ceres ovat kääpiöplaneettoja ja Europa sekä Titan kuita."
       }
-    ]
+    ],
+    "level": 1
   },
   {
     "id": "patteri-5",
@@ -257,7 +261,8 @@
         ],
         "explanation": "Saimaa, Päijänne, Inarijärvi, Pielinen, Oulujärvi, Näsijärvi ja Kallavesi sijaitsevat Suomessa."
       }
-    ]
+    ],
+    "level": 1
   },
   {
     "id": "patteri-6",
@@ -309,7 +314,8 @@
         ],
         "explanation": "Valaat, delfiinit, lepakot ja vesinokkaeläimet ovat nisäkkäitä, vaikka ne lentävät tai elävät vedessä."
       }
-    ]
+    ],
+    "level": 1
   },
   {
     "id": "patteri-7",
@@ -361,7 +367,8 @@
         ],
         "explanation": "Pohjoismaihin kuuluvat vain Suomi, Ruotsi, Norja, Tanska ja Islanti."
       }
-    ]
+    ],
+    "level": 1
   },
   {
     "id": "patteri-8",
@@ -413,7 +420,8 @@
         ],
         "explanation": "Python, JavaScript, Rust, C++, Java, Go, Kotlin ja Ruby ovat varsinaisia ohjelmointikieliä."
       }
-    ]
+    ],
+    "level": 1
   },
   {
     "id": "patteri-9",
@@ -465,7 +473,8 @@
         ],
         "explanation": "Aleksis Kivi, Väinö Linna, Tove Jansson, Mika Waltari, Minna Canth, Sofi Oksanen ja Eino Leino ovat suomalaisia kirjailijoita."
       }
-    ]
+    ],
+    "level": 1
   },
   {
     "id": "patteri-10",
@@ -517,7 +526,8 @@
         ],
         "explanation": "Espanja, Italia, Kreikka, Ranska, Kroatia, Turkki, Egypti ja Marokko sijaitsevat Välimeren rannalla."
       }
-    ]
+    ],
+    "level": 1
   },
   {
     "id": "patteri-11",
@@ -569,7 +579,8 @@
         ],
         "explanation": "Viulu, alttoviulu, sello, kontrabasso ja perinteinen jouhikko ovat jousisoittimia."
       }
-    ]
+    ],
+    "level": 1
   },
   {
     "id": "patteri-12",
@@ -621,7 +632,8 @@
         ],
         "explanation": "Ampumahiihto, curling, mäkihyppy, pikaluistelu, lumilautailu, alppihiihto ja jääkiekko ovat talviolympialajeja."
       }
-    ]
+    ],
+    "level": 1
   },
   {
     "id": "patteri-13",
@@ -673,7 +685,8 @@
         ],
         "explanation": "Nuuksio, Koli, Urho Kekkosen kansallispuisto, Pallas-Yllästunturi, Repovesi, Oulanka ja Seitseminen sijaitsevat Suomessa."
       }
-    ]
+    ],
+    "level": 1
   },
   {
     "id": "patteri-14",
@@ -725,7 +738,8 @@
         ],
         "explanation": "Jalokaasuja ovat helium, neon, argon, krypton, ksenon ja radon."
       }
-    ]
+    ],
+    "level": 1
   },
   {
     "id": "patteri-15",
@@ -777,7 +791,8 @@
         ],
         "explanation": "Brasilia, Argentiina, Chile, Peru, Kolumbia, Uruguay ja Ecuador ovat Etelä-Amerikan valtioita."
       }
-    ]
+    ],
+    "level": 1
   },
   {
     "id": "patteri-16",
@@ -829,7 +844,8 @@
         ],
         "explanation": "Jean Sibelius, Kaija Saariaho, Einojuhani Rautavaara, Aulis Sallinen, Oskar Merikanto ja Toivo Kuula ovat suomalaisia säveltäjiä."
       }
-    ]
+    ],
+    "level": 1
   },
   {
     "id": "patteri-17",
@@ -881,7 +897,8 @@
         ],
         "explanation": "Japani, Etelä-Korea, Thaimaa, Vietnam, Intia, Indonesia, Malesia ja Mongolia sijaitsevat Aasiassa."
       }
-    ]
+    ],
+    "level": 1
   },
   {
     "id": "patteri-18",
@@ -933,7 +950,8 @@
         ],
         "explanation": "Omena, päärynä, mansikka, vadelma, kirsikka, luumu ja persikka kuuluvat kaikki ruusukasvien heimoon."
       }
-    ]
+    ],
+    "level": 1
   },
   {
     "id": "patteri-19",
@@ -985,7 +1003,8 @@
         ],
         "explanation": "Niili, Amazon, Jangtse, Mississippi-Missouri, Jenisei, Keltainenjoki ja Kongo ylittävät 4 000 kilometrin pituuden."
       }
-    ]
+    ],
+    "level": 1
   },
   {
     "id": "patteri-20",
@@ -1037,7 +1056,8 @@
         ],
         "explanation": "Ahvenanmanner, Kemiönsaari, Hailuoto, Suomenlinna, Lauttasaari, Ruissalo ja Soisalo sijaitsevat Suomessa."
       }
-    ]
+    ],
+    "level": 1
   },
   {
     "id": "patteri-21",
@@ -1089,7 +1109,8 @@
         ],
         "explanation": "Suomen kaupunkeja ovat esimerkiksi Tampere, Oulu, Kuopio, Jyväskylä, Lahti, Porvoo, Rovaniemi ja Vaasa."
       }
-    ]
+    ],
+    "level": 2
   },
   {
     "id": "patteri-22",
@@ -1141,7 +1162,8 @@
         ],
         "explanation": "Euroopan pääkaupungeiksi luetaan esimerkiksi Wien, Praha, Lissabon, Varsova, Ateena, Dublin, Bern ja Oslo."
       }
-    ]
+    ],
+    "level": 2
   },
   {
     "id": "patteri-23",
@@ -1193,7 +1215,8 @@
         ],
         "explanation": "Alkuaineet koostuvat vain yhdenlaisista atomeista, toisin kuin seokset (messinki, pronssi, teräs) ja yhdisteet."
       }
-    ]
+    ],
+    "level": 2
   },
   {
     "id": "patteri-24",
@@ -1245,7 +1268,8 @@
         ],
         "explanation": "Aurinkokunnassa on kahdeksan planeettaa; Pluto ja Ceres ovat kääpiöplaneettoja ja Europa sekä Titan kuita."
       }
-    ]
+    ],
+    "level": 2
   },
   {
     "id": "patteri-25",
@@ -1297,7 +1321,8 @@
         ],
         "explanation": "Saimaa, Päijänne, Inarijärvi, Pielinen, Oulujärvi, Näsijärvi ja Kallavesi sijaitsevat Suomessa."
       }
-    ]
+    ],
+    "level": 2
   },
   {
     "id": "patteri-26",
@@ -1349,7 +1374,8 @@
         ],
         "explanation": "Valaat, delfiinit, lepakot ja vesinokkaeläimet ovat nisäkkäitä, vaikka ne lentävät tai elävät vedessä."
       }
-    ]
+    ],
+    "level": 2
   },
   {
     "id": "patteri-27",
@@ -1401,7 +1427,8 @@
         ],
         "explanation": "Pohjoismaihin kuuluvat vain Suomi, Ruotsi, Norja, Tanska ja Islanti."
       }
-    ]
+    ],
+    "level": 2
   },
   {
     "id": "patteri-28",
@@ -1453,7 +1480,8 @@
         ],
         "explanation": "Python, JavaScript, Rust, C++, Java, Go, Kotlin ja Ruby ovat varsinaisia ohjelmointikieliä."
       }
-    ]
+    ],
+    "level": 2
   },
   {
     "id": "patteri-29",
@@ -1505,7 +1533,8 @@
         ],
         "explanation": "Aleksis Kivi, Väinö Linna, Tove Jansson, Mika Waltari, Minna Canth, Sofi Oksanen ja Eino Leino ovat suomalaisia kirjailijoita."
       }
-    ]
+    ],
+    "level": 2
   },
   {
     "id": "patteri-30",
@@ -1557,7 +1586,8 @@
         ],
         "explanation": "Espanja, Italia, Kreikka, Ranska, Kroatia, Turkki, Egypti ja Marokko sijaitsevat Välimeren rannalla."
       }
-    ]
+    ],
+    "level": 2
   },
   {
     "id": "patteri-31",
@@ -1609,7 +1639,8 @@
         ],
         "explanation": "Viulu, alttoviulu, sello, kontrabasso ja perinteinen jouhikko ovat jousisoittimia."
       }
-    ]
+    ],
+    "level": 2
   },
   {
     "id": "patteri-32",
@@ -1661,7 +1692,8 @@
         ],
         "explanation": "Ampumahiihto, curling, mäkihyppy, pikaluistelu, lumilautailu, alppihiihto ja jääkiekko ovat talviolympialajeja."
       }
-    ]
+    ],
+    "level": 2
   },
   {
     "id": "patteri-33",
@@ -1713,7 +1745,8 @@
         ],
         "explanation": "Nuuksio, Koli, Urho Kekkosen kansallispuisto, Pallas-Yllästunturi, Repovesi, Oulanka ja Seitseminen sijaitsevat Suomessa."
       }
-    ]
+    ],
+    "level": 2
   },
   {
     "id": "patteri-34",
@@ -1765,7 +1798,8 @@
         ],
         "explanation": "Jalokaasuja ovat helium, neon, argon, krypton, ksenon ja radon."
       }
-    ]
+    ],
+    "level": 2
   },
   {
     "id": "patteri-35",
@@ -1817,7 +1851,8 @@
         ],
         "explanation": "Brasilia, Argentiina, Chile, Peru, Kolumbia, Uruguay ja Ecuador ovat Etelä-Amerikan valtioita."
       }
-    ]
+    ],
+    "level": 2
   },
   {
     "id": "patteri-36",
@@ -1869,7 +1904,8 @@
         ],
         "explanation": "Jean Sibelius, Kaija Saariaho, Einojuhani Rautavaara, Aulis Sallinen, Oskar Merikanto ja Toivo Kuula ovat suomalaisia säveltäjiä."
       }
-    ]
+    ],
+    "level": 2
   },
   {
     "id": "patteri-37",
@@ -1921,7 +1957,8 @@
         ],
         "explanation": "Japani, Etelä-Korea, Thaimaa, Vietnam, Intia, Indonesia, Malesia ja Mongolia sijaitsevat Aasiassa."
       }
-    ]
+    ],
+    "level": 2
   },
   {
     "id": "patteri-38",
@@ -1973,7 +2010,8 @@
         ],
         "explanation": "Omena, päärynä, mansikka, vadelma, kirsikka, luumu ja persikka kuuluvat kaikki ruusukasvien heimoon."
       }
-    ]
+    ],
+    "level": 2
   },
   {
     "id": "patteri-39",
@@ -2025,7 +2063,8 @@
         ],
         "explanation": "Niili, Amazon, Jangtse, Mississippi-Missouri, Jenisei, Keltainenjoki ja Kongo ylittävät 4 000 kilometrin pituuden."
       }
-    ]
+    ],
+    "level": 2
   },
   {
     "id": "patteri-40",
@@ -2077,7 +2116,8 @@
         ],
         "explanation": "Ahvenanmanner, Kemiönsaari, Hailuoto, Suomenlinna, Lauttasaari, Ruissalo ja Soisalo sijaitsevat Suomessa."
       }
-    ]
+    ],
+    "level": 2
   },
   {
     "id": "patteri-41",
@@ -2129,7 +2169,8 @@
         ],
         "explanation": "Suomen kaupunkeja ovat esimerkiksi Tampere, Oulu, Kuopio, Jyväskylä, Lahti, Porvoo, Rovaniemi ja Vaasa."
       }
-    ]
+    ],
+    "level": 3
   },
   {
     "id": "patteri-42",
@@ -2181,7 +2222,8 @@
         ],
         "explanation": "Euroopan pääkaupungeiksi luetaan esimerkiksi Wien, Praha, Lissabon, Varsova, Ateena, Dublin, Bern ja Oslo."
       }
-    ]
+    ],
+    "level": 3
   },
   {
     "id": "patteri-43",
@@ -2233,7 +2275,8 @@
         ],
         "explanation": "Alkuaineet koostuvat vain yhdenlaisista atomeista, toisin kuin seokset (messinki, pronssi, teräs) ja yhdisteet."
       }
-    ]
+    ],
+    "level": 3
   },
   {
     "id": "patteri-44",
@@ -2285,7 +2328,8 @@
         ],
         "explanation": "Aurinkokunnassa on kahdeksan planeettaa; Pluto ja Ceres ovat kääpiöplaneettoja ja Europa sekä Titan kuita."
       }
-    ]
+    ],
+    "level": 3
   },
   {
     "id": "patteri-45",
@@ -2337,7 +2381,8 @@
         ],
         "explanation": "Saimaa, Päijänne, Inarijärvi, Pielinen, Oulujärvi, Näsijärvi ja Kallavesi sijaitsevat Suomessa."
       }
-    ]
+    ],
+    "level": 3
   },
   {
     "id": "patteri-46",
@@ -2389,7 +2434,8 @@
         ],
         "explanation": "Valaat, delfiinit, lepakot ja vesinokkaeläimet ovat nisäkkäitä, vaikka ne lentävät tai elävät vedessä."
       }
-    ]
+    ],
+    "level": 3
   },
   {
     "id": "patteri-47",
@@ -2441,7 +2487,8 @@
         ],
         "explanation": "Pohjoismaihin kuuluvat vain Suomi, Ruotsi, Norja, Tanska ja Islanti."
       }
-    ]
+    ],
+    "level": 3
   },
   {
     "id": "patteri-48",
@@ -2493,7 +2540,8 @@
         ],
         "explanation": "Python, JavaScript, Rust, C++, Java, Go, Kotlin ja Ruby ovat varsinaisia ohjelmointikieliä."
       }
-    ]
+    ],
+    "level": 3
   },
   {
     "id": "patteri-49",
@@ -2545,7 +2593,8 @@
         ],
         "explanation": "Aleksis Kivi, Väinö Linna, Tove Jansson, Mika Waltari, Minna Canth, Sofi Oksanen ja Eino Leino ovat suomalaisia kirjailijoita."
       }
-    ]
+    ],
+    "level": 3
   },
   {
     "id": "patteri-50",
@@ -2597,7 +2646,8 @@
         ],
         "explanation": "Espanja, Italia, Kreikka, Ranska, Kroatia, Turkki, Egypti ja Marokko sijaitsevat Välimeren rannalla."
       }
-    ]
+    ],
+    "level": 3
   },
   {
     "id": "patteri-51",
@@ -2649,7 +2699,8 @@
         ],
         "explanation": "Viulu, alttoviulu, sello, kontrabasso ja perinteinen jouhikko ovat jousisoittimia."
       }
-    ]
+    ],
+    "level": 3
   },
   {
     "id": "patteri-52",
@@ -2701,7 +2752,8 @@
         ],
         "explanation": "Ampumahiihto, curling, mäkihyppy, pikaluistelu, lumilautailu, alppihiihto ja jääkiekko ovat talviolympialajeja."
       }
-    ]
+    ],
+    "level": 3
   },
   {
     "id": "patteri-53",
@@ -2753,7 +2805,8 @@
         ],
         "explanation": "Nuuksio, Koli, Urho Kekkosen kansallispuisto, Pallas-Yllästunturi, Repovesi, Oulanka ja Seitseminen sijaitsevat Suomessa."
       }
-    ]
+    ],
+    "level": 3
   },
   {
     "id": "patteri-54",
@@ -2805,7 +2858,8 @@
         ],
         "explanation": "Jalokaasuja ovat helium, neon, argon, krypton, ksenon ja radon."
       }
-    ]
+    ],
+    "level": 3
   },
   {
     "id": "patteri-55",
@@ -2857,7 +2911,8 @@
         ],
         "explanation": "Brasilia, Argentiina, Chile, Peru, Kolumbia, Uruguay ja Ecuador ovat Etelä-Amerikan valtioita."
       }
-    ]
+    ],
+    "level": 3
   },
   {
     "id": "patteri-56",
@@ -2909,7 +2964,8 @@
         ],
         "explanation": "Jean Sibelius, Kaija Saariaho, Einojuhani Rautavaara, Aulis Sallinen, Oskar Merikanto ja Toivo Kuula ovat suomalaisia säveltäjiä."
       }
-    ]
+    ],
+    "level": 3
   },
   {
     "id": "patteri-57",
@@ -2961,7 +3017,8 @@
         ],
         "explanation": "Japani, Etelä-Korea, Thaimaa, Vietnam, Intia, Indonesia, Malesia ja Mongolia sijaitsevat Aasiassa."
       }
-    ]
+    ],
+    "level": 3
   },
   {
     "id": "patteri-58",
@@ -3013,7 +3070,8 @@
         ],
         "explanation": "Omena, päärynä, mansikka, vadelma, kirsikka, luumu ja persikka kuuluvat kaikki ruusukasvien heimoon."
       }
-    ]
+    ],
+    "level": 3
   },
   {
     "id": "patteri-59",
@@ -3065,7 +3123,8 @@
         ],
         "explanation": "Niili, Amazon, Jangtse, Mississippi-Missouri, Jenisei, Keltainenjoki ja Kongo ylittävät 4 000 kilometrin pituuden."
       }
-    ]
+    ],
+    "level": 3
   },
   {
     "id": "patteri-60",
@@ -3117,6 +3176,7 @@
         ],
         "explanation": "Ahvenanmanner, Kemiönsaari, Hailuoto, Suomenlinna, Lauttasaari, Ruissalo ja Soisalo sijaitsevat Suomessa."
       }
-    ]
+    ],
+    "level": 3
   }
 ]

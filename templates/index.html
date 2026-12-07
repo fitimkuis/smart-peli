@@ -40,6 +40,15 @@
         </select>
       </label>
 
+      <label class="field">
+        <span>Taso</span>
+        <select id="level" name="level" class="select-input">
+          <option value="1" selected>Taso 1 – Helpot</option>
+          <option value="2">Taso 2 – Keskivaikeat</option>
+          <option value="3">Taso 3 – Vaikeat</option>
+        </select>
+      </label>
+
       <div id="player-names" class="player-names">
         {% for n in range(1, 9) %}
           <label class="field player-name-field" data-player="{{ n }}" {% if n > 2 %}style="display:none"{% endif %}>

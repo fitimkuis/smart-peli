@@ -165,6 +165,9 @@ def advance_to_next_battery(room: dict[str, Any]) -> bool:
         return False
 
     all_batteries = load_batteries()
+    room_level = room.get("level")
+    if room_level in (1, 2, 3):
+        all_batteries = [b for b in all_batteries if int(b.get("level", 1)) == int(room_level)]
     available = [b for b in all_batteries if str(b["id"]) not in played]
     if not available:
         room["finished"] = True
@@ -347,7 +350,18 @@ def create_room():
     all_batteries = load_batteries()
     if not all_batteries:
         return redirect(url_for("index"))
-    battery = random.choice(all_batteries)
+
+    try:
+        level = int(request.form.get("level", "1"))
+    except ValueError:
+        level = 1
+    if level not in (1, 2, 3):
+        level = 1
+
+    level_batteries = [b for b in all_batteries if int(b.get("level", 1)) == level]
+    if not level_batteries:
+        level_batteries = all_batteries
+    battery = random.choice(level_batteries)
 
     try:
         player_count = int(request.form.get("player_count", "2"))
@@ -383,6 +397,7 @@ def create_room():
         "code": code,
         "battery_id": battery["id"],
         "battery_name": battery["name"],
+        "level": level,
         "question_order": question_order,
         "position": 0,
         "players": players,
@@ -697,6 +712,7 @@ def answer():
     new_taken = {idx for ans in room.get("question_answers", []) for idx in ans.get("selected", [])}
     options_left = len(new_taken) < len(question["options"])
     nxt = next_eligible_player(room, after_index=current_player)
+    active_count = sum(1 for p in players if is_player_active(p))
 
     if nxt is None:
         # Kukaan ei ole enää mukana tässä patterissa -> näytetään väärän vastauksen tulos ennen seuraavaa patteria
@@ -708,7 +724,24 @@ def answer():
         else:
             room["position"] = position + 1
             room["question_answers"] = []
-            room["current_player"] = nxt
+            # Uusi kysymys: kaikki patterissa mukana olevat (ei luovuttaneet) palaavat vuoroon
+            for p in players:
+                if not p.get("quit_battery"):
+                    p["eliminated_battery"] = False
+            nxt_q = next_eligible_player(room, after_index=current_player)
+            room["current_player"] = nxt_q if nxt_q is not None else next_eligible_player(room, after_index=-1) or 0
+    elif active_count <= 1:
+        # Vain yksi (tai ei kukaan muu) aktiivinen jäljellä -> ei jatketa yksin, siirrytään eteenpäin
+        if position + 1 >= len(order):
+            room["battery_over_pending"] = True
+        else:
+            room["position"] = position + 1
+            room["question_answers"] = []
+            for p in players:
+                if not p.get("quit_battery"):
+                    p["eliminated_battery"] = False
+            nxt_q = next_eligible_player(room, after_index=current_player)
+            room["current_player"] = nxt_q if nxt_q is not None else next_eligible_player(room, after_index=-1) or 0
     else:
         # Kysymyksessä on vielä vaihtoehtoja ja aktiivisia pelaajia -> vuoro siirtyy seuraavalle
         room["current_player"] = nxt
