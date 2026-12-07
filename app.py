@@ -264,7 +264,7 @@ def inject_ui_and_polling(response):
             banner = (
                 '<div style="margin:14px 0; padding:14px 16px; border-radius:10px; '
                 'background:#fee2e2; border:2px solid #dc2626; color:#991b1b; font-weight:700; font-size:16px;">'
-                f'Väärin! Patterin pisteet nollautuivat (-{lost} p) ja putosit tästä patterista.'
+                f'Väärin! Kaikki pisteesi nollautuivat (-{lost} p) ja putosit tästä patterista.'
                 '</div>'
             )
             if "<h1" in html:
@@ -671,8 +671,8 @@ def answer():
         players[current_player]["score"] = int(players[current_player].get("score", 0)) + 1
         players[current_player]["battery_score"] = int(players[current_player].get("battery_score", 0)) + 1
     else:
-        lost_points = int(players[current_player].get("battery_score", 0))
-        players[current_player]["score"] = max(0, int(players[current_player].get("score", 0)) - lost_points)
+        lost_points = int(players[current_player].get("score", 0))
+        players[current_player]["score"] = 0
         players[current_player]["battery_score"] = 0
         players[current_player]["eliminated_battery"] = True
     players[current_player]["max_score"] = int(players[current_player].get("max_score", 0)) + 1
