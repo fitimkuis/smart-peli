@@ -182,6 +182,11 @@ def advance_to_next_battery(room: dict[str, Any]) -> bool:
         p["eliminated_battery"] = False
         p["quit_battery"] = False
 
+    # Uusi patteri alkaa seuraavasta pelaajasta (ei siitä, johon edellinen patteri päättyi)
+    prev_player = int(room.get("current_player", 0))
+    total_players = len(room.get("players", []))
+    start_player = (prev_player + 1) % total_players if total_players > 0 else 0
+
     room["battery_id"] = battery["id"]
     room["battery_name"] = battery["name"]
     room["question_order"] = question_order
@@ -190,7 +195,7 @@ def advance_to_next_battery(room: dict[str, Any]) -> bool:
     room["last_result"] = None
     room["player_results"] = {}
     room["battery_over_pending"] = False
-    room["current_player"] = 0
+    room["current_player"] = start_player
     return True
 
 
